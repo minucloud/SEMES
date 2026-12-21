@@ -1,39 +1,66 @@
+import json
+from collections import Counter
 
 import ezdxf
 import matplotlib.pyplot as plt
-from ezdxf import path
+from matplotlib.collections import LineCollection
+from matplotlib.patches import Circle
 
-doc = ezdxf.readfile("sample.dxf")
-msp = doc.modelspace()
+# 한글 깨짐 방지 (Windows: Malgun Gothic / Mac: AppleGothic)
+plt.rcParams["font.family"] = "Malgun Gothic"
+plt.rcParams["axes.unicode_minus"] = False
 
-fig, ax = plt.subplots(figsize=(16, 10))
+with open("cad_data.json", encoding="utf-8") as f:
+    objects = json.load(f)
 
-# CAD 객체별 시각화
-for entity in msp:
-    try:
-        paths = path.make_path(entity)
+# 레이어별 색상 지정
+layers = sorted({o["layer"] for o in objects})
+cmap = plt.get_cmap("tab20")
+color_of = {l: cmap(i % 20) for i, l in enumerate(layers)}
 
-        for p in paths.flattening(distance=1.0):
-            if len(p) >= 2:
-                xs = [v.x for v in p]
-                ys = [v.y for v in p]
-                ax.plot(xs, ys, linewidth=0.5)
+fig, ax = plt.subplots(figsize=(14, 10))
 
-    except Exception:
-        continue
+for layer in layers:
+    c = color_of[layer]
+    items = [o for o in objects if o["layer"] == layer]
 
-# 텍스트는 별도로 표시
-for entity in msp:
-    if entity.dxftype() == "TEXT":
-        pos = entity.dxf.insert
-        ax.text(pos.x, pos.y, entity.dxf.text, fontsize=3)
+    # LINE
+    segs = [
+        [(o["start"][0], o["start"][1]), (o["end"][0], o["end"][1])]
+        for o in items if o["type"] == "LINE"
+    ]
+    if segs:
+        ax.add_collection(LineCollection(segs, colors=[c], linewidths=0.8, label=layer))
 
-    elif entity.dxftype() == "MTEXT":
-        pos = entity.dxf.insert
-        ax.text(pos.x, pos.y, entity.text, fontsize=3)
+    # CIRCLE
+    for o in items:
+        if o["type"] == "CIRCLE":
+            ax.add_patch(Circle(o["center"][:2], o["radius"], fill=False, ec=c, lw=0.8))
 
-ax.set_aspect("equal", adjustable="datalim")
+    # TEXT / MTEXT
+    for o in items:
+        if o["type"] in ("TEXT", "MTEXT"):
+            x, y = o["position"][:2]
+            ax.plot(x, y, ".", color=c, ms=3)
+            ax.text(x, y, o["text"], color=c, fontsize=7)
+
+ax.set_aspect("equal")
 ax.autoscale()
-ax.grid(False)
+ax.grid(alpha=0.2)
+ax.legend(loc="upper right", fontsize=8, title="Layer")
+ax.set_title(f"추출 결과 시각화 ({len(objects)}개 객체)")
 
+# 타입별 개수 출력
+print("추출된 타입별 개수:", dict(Counter(o["type"] for o in objects)))
+
+# 원본 DXF와 비교: 추출 코드가 처리하지 않은 타입 확인
+doc = ezdxf.readfile("sample.dxf")
+orig = Counter(e.dxftype() for e in doc.modelspace())
+handled = {"LINE", "TEXT", "MTEXT", "CIRCLE"}
+missing = {t: n for t, n in orig.items() if t not in handled}
+print("원본 전체:", dict(orig))
+print("미처리 타입(그림에 안 나옴):", missing)
+
+plt.tight_layout()
+plt.savefig("cad_preview.png", dpi=200)
 plt.show()

@@ -1,37 +1,43 @@
 
 import ezdxf
-import json
+import matplotlib.pyplot as plt
 
 doc = ezdxf.readfile("sample.dxf")
 msp = doc.modelspace()
 
-objects = []
+fig, ax = plt.subplots()
 
 for entity in msp:
-    data = {
-        "type": entity.dxftype(),
-        "layer": entity.dxf.layer
-    }
 
     if entity.dxftype() == "LINE":
-        data["start"] = list(entity.dxf.start)
-        data["end"] = list(entity.dxf.end)
+        start = entity.dxf.start
+        end = entity.dxf.end
 
-    elif entity.dxftype() == "TEXT":
-        data["text"] = entity.dxf.text
-        data["position"] = list(entity.dxf.insert)
-
-    elif entity.dxftype() == "MTEXT":
-        data["text"] = entity.text
-        data["position"] = list(entity.dxf.insert)
+        ax.plot(
+            [start.x, end.x],
+            [start.y, end.y]
+        )
 
     elif entity.dxftype() == "CIRCLE":
-        data["center"] = list(entity.dxf.center)
-        data["radius"] = entity.dxf.radius
+        center = entity.dxf.center
+        radius = entity.dxf.radius
 
-    objects.append(data)
+        circle = plt.Circle(
+            (center.x, center.y),
+            radius,
+            fill=False
+        )
+        ax.add_patch(circle)
 
-with open("cad_data.json", "w", encoding="utf-8") as f:
-    json.dump(objects, f, ensure_ascii=False, indent=4)
+    elif entity.dxftype() == "TEXT":
+        pos = entity.dxf.insert
+        ax.text(pos.x, pos.y, entity.dxf.text, fontsize=6)
 
-print(f"분석 완료: 총 {len(objects)}개 객체 추출")
+    elif entity.dxftype() == "MTEXT":
+        pos = entity.dxf.insert
+        ax.text(pos.x, pos.y, entity.text, fontsize=6)
+
+ax.set_aspect("equal")
+ax.grid(True)
+ax.autoscale()
+plt.show()

@@ -1,0 +1,163 @@
+"""
+PDF 보기 위젯 (tkinter)
+  - 페이지 이동, 확대/축소, 스크롤
+  - 도면 위에 사각형(Overlay) 표시: 일반 / 기준 영역(점선) / 강조
+  - 좌표는 PyMuPDF 원본 페이지 좌표(pt). 회전된 페이지도 화면에 맞게 변환해서 그림.
+"""
+
+import tkinter as tk
+from tkinter import ttk
+
+import pymupdf
+
+HILITE_COLOR = "#f08c00"
+
+
+class PdfViewer(ttk.Frame):
+    def __init__(self, master, on_page_change=None, on_mouse=None):
+        super().__init__(master)
+        self.doc = None
+        self.page_index = 0
+        self.zoom = 1.0
+        self._img = None
+        self.overlays = []        # 검토 결과 표시
+        self.references = []      # 기준 영역 (점선)
+        self.highlights = []      # 선택한 항목 강조
+        self.show_references = True
+        self.on_page_change = on_page_change
+        self.on_mouse = on_mouse
+
+        self.canvas = tk.Canvas(self, bg="#808080", highlightthickness=0)
+        vbar = ttk.Scrollbar(self, orient=tk.VERTICAL, command=self.canvas.yview)
+        hbar = ttk.Scrollbar(self, orient=tk.HORIZONTAL, command=self.canvas.xview)
+        self.canvas.configure(yscrollcommand=vbar.set, xscrollcommand=hbar.set)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+        vbar.grid(row=0, column=1, sticky="ns")
+        hbar.grid(row=1, column=0, sticky="ew")
+        self.rowconfigure(0, weight=1)
+        self.columnconfigure(0, weight=1)
+
+        c = self.canvas
+        c.bind("<MouseWheel>", lambda e: c.yview_scroll(-1 if e.delta > 0 else 1, "units"))
+        c.bind("<Shift-MouseWheel>", lambda e: c.xview_scroll(-1 if e.delta > 0 else 1, "units"))
+        c.bind("<Control-MouseWheel>", lambda e: self.set_zoom(self.zoom * (1.1 if e.delta > 0 else 1 / 1.1)))
+        c.bind("<Button-4>", lambda e: c.yview_scroll(-3, "units"))      # Linux
+        c.bind("<Button-5>", lambda e: c.yview_scroll(3, "units"))
+        c.bind("<Control-Button-4>", lambda e: self.set_zoom(self.zoom * 1.1))
+        c.bind("<Control-Button-5>", lambda e: self.set_zoom(self.zoom / 1.1))
+        c.bind("<ButtonPress-2>", lambda e: c.scan_mark(e.x, e.y))        # 휠 버튼 드래그로 이동
+        c.bind("<B2-Motion>", lambda e: c.scan_dragto(e.x, e.y, gain=1))
+        c.bind("<Motion>", self._on_motion)
+
+    # ---------------- 문서 / 페이지 ----------------
+    def set_document(self, doc):
+        self.doc = doc
+        self.page_index = 0
+        self.overlays, self.references, self.highlights = [], [], []
+        self.after(30, self.fit_page)
+
+    @property
+    def page(self):
+        return self.doc[self.page_index]
+
+    def goto_page(self, idx):
+        if not self.doc:
+            return
+        idx = max(0, min(idx, self.doc.page_count - 1))
+        if idx != self.page_index:
+            self.page_index = idx
+            self.render()
+
+    def set_zoom(self, z):
+        self.zoom = max(0.1, min(z, 12.0))
+        self.render()
+
+    def fit_page(self):
+        if not self.doc:
+            return
+        self.update_idletasks()
+        cw, ch = max(self.canvas.winfo_width(), 100), max(self.canvas.winfo_height(), 100)
+        r = self.page.rect
+        self.zoom = min(cw / r.width, ch / r.height) * 0.98
+        self.render()
+
+    # ---------------- 표시 ----------------
+    def set_overlays(self, overlays=None, references=None):
+        if overlays is not None:
+            self.overlays = overlays
+        if references is not None:
+            self.references = references
+        self.draw_overlays()
+
+    def set_highlights(self, overlays, scroll=True):
+        """overlays 를 강조하고, 첫 번째 것이 있는 페이지/위치로 이동."""
+        self.highlights = [o for o in overlays if o is not None]
+        if scroll and self.highlights:
+            o = self.highlights[0]
+            if o.page != self.page_index:
+                self.page_index = o.page
+                self.render()
+            self.scroll_to(o.rect)
+        self.draw_overlays()
+
+    def render(self):
+        if not self.doc:
+            return
+        pix = self.page.get_pixmap(matrix=pymupdf.Matrix(self.zoom, self.zoom), alpha=False)
+        self._img = tk.PhotoImage(data=pix.tobytes("ppm"))
+        self.canvas.delete("all")
+        self.canvas.create_image(0, 0, image=self._img, anchor="nw", tags="page")
+        self.canvas.configure(scrollregion=(0, 0, pix.width, pix.height))
+        self.draw_overlays()
+        if self.on_page_change:
+            self.on_page_change(self.page_index, self.doc.page_count, self.zoom)
+
+    def to_canvas(self, rect):
+        """원본 페이지 좌표 Rect → 캔버스 좌표 (x0, y0, x1, y1)."""
+        r = (pymupdf.Rect(rect) * self.page.rotation_matrix).normalize()
+        z = self.zoom
+        return r.x0 * z, r.y0 * z, r.x1 * z, r.y1 * z
+
+    def draw_overlays(self):
+        c = self.canvas
+        c.delete("ov")
+        if not self.doc:
+            return
+        font = ("맑은 고딕", 9, "bold")
+        layers = []
+        if self.show_references:
+            layers.append((self.references, dict(dash=(4, 3)), None))
+        layers.append((self.overlays, {}, None))
+        layers.append((self.highlights, {}, HILITE_COLOR))
+        for items, extra, force_color in layers:
+            for o in items:
+                if o.page != self.page_index:
+                    continue
+                color = force_color or o.color
+                x0, y0, x1, y1 = self.to_canvas(o.rect)
+                w = o.width + (1 if force_color else 0)
+                if x1 - x0 < 2 and y1 - y0 < 2:       # 점
+                    c.create_oval(x0 - 4, y0 - 4, x0 + 4, y0 + 4, outline=color, width=w, tags="ov", **extra)
+                else:
+                    c.create_rectangle(x0, y0, x1, y1, outline=color, width=w, tags="ov", **extra)
+                if o.label:
+                    c.create_text(x0 + 2, y0 - 2, text=o.label, anchor="sw", fill=color, font=font, tags="ov")
+
+    def scroll_to(self, rect):
+        x0, y0, x1, y1 = self.to_canvas(rect)
+        bbox = self.canvas.bbox("page")
+        if not bbox:
+            return
+        W, H = bbox[2], bbox[3]
+        vw, vh = self.canvas.winfo_width(), self.canvas.winfo_height()
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        self.canvas.xview_moveto(max(0, (cx - vw / 2) / W))
+        self.canvas.yview_moveto(max(0, (cy - vh / 2) / H))
+
+    # ---------------- 마우스 위치 ----------------
+    def _on_motion(self, e):
+        if not self.doc or not self.on_mouse:
+            return
+        x, y = self.canvas.canvasx(e.x) / self.zoom, self.canvas.canvasy(e.y) / self.zoom
+        p = pymupdf.Point(x, y) * self.page.derotation_matrix   # 원본 좌표로
+        self.on_mouse(p.x, p.y)

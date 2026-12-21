@@ -1,1 +1,169 @@
-# SEMES
+# autodebug
+
+하네스 도면 PDF 검토 프로그램.
+
+## HarnessCheck — 하나로 묶은 프로그램 (윈도우 실행 파일)
+
+도면 검토 화면, 좌표 수집기, 내장 부품·전선 DB(커넥터·인서트·후드·컨택트·글랜드 1,756개 + 일산전선 전선 2,848개)를 하나로 묶었습니다.
+
+**받기**: GitHub 저장소의 **Releases → latest → `HarnessCheck-windows.zip`** (main 에 올릴 때마다 자동으로 새로 만들어짐).
+압축을 풀고 `HarnessCheck.exe` 를 실행하면 됩니다. 파이썬을 설치할 필요가 없습니다.
+
+- 처음 실행하면 exe 옆에 `data\harness_parts_db.xlsx`(부품·전선 DB)와 `coordinates.py`(기준 좌표)가 생깁니다.
+  엑셀을 고쳐 저장하거나 좌표를 다시 찍으면 다음 검토(F5)부터 반영됩니다.
+- 화면 왼쪽 위 **도면 종류**에서 하네스 / 특주 / 공수 중 하나를 고릅니다 (마지막으로 고른 종류를 기억).
+  지금까지 만든 검토(part list 읽기, 번호 네모 대조, 조립/체결·부품/전선 DB)와 아래 세 도구는 **하네스 도면에만** 적용됩니다.
+  특주·공수 도면은 아직 검토 항목이 없어서 '검토 항목 없음'으로 표시됩니다.
+- **엑셀에 개체로 넣은 PDF**: 엑셀(.xlsx/.xlsm/.xlsb/.xls)을 창에 끌어다 놓거나 [PDF·엑셀 열기]로 열면,
+  [삽입 → 개체]로 넣은 PDF 를 꺼내 바로 검토합니다. PDF 가 여러 개면 고르는 창이 뜨고, [다른 첨부 PDF]로 바꿔 볼 수 있습니다.
+  그림(이미지)으로 붙인 도면은 PDF 가 아니라서 찾지 못합니다.
+- 화면 위 오른쪽 버튼 (하네스 도면일 때만)
+  - **좌표 수집기**: 도면에서 part list 등 기준 영역을 찍는 창을 엽니다.
+  - **부품·전선 DB 조회**: 품번(또는 `ILSAN UL1007 22AWG` 같은 전선 표기)을 넣으면 정보, 두 개를 넣으면 체결 판정.
+  - **DB 엑셀 열기**: 부품·전선 DB 엑셀을 엽니다.
+- `HarnessCheck-console.exe` 는 명령줄용입니다 (같은 기능, 글자 출력):
+  `HarnessCheck-console.exe review 도면.pdf` / `HarnessCheck-console.exe db "품번A" "품번B"`
+- 직접 만들려면 윈도우에서 `build_exe.bat` (→ `dist\HarnessCheck.exe`).
+
+소스로 실행할 때:
+
+```
+pip install -r requirements.txt
+python harness_check.py                      # 도면 검토 화면
+python harness_check.py 도면.pdf|도면.xlsx    # 바로 열고 검토 (엑셀이면 안에 든 PDF 개체)
+python harness_check.py --type 특주 도면.pdf   # 도면 종류를 골라서 시작 (하네스 / 특주 / 공수)
+python harness_check.py --picker [도면.pdf]   # 좌표 수집기
+python harness_check.py review 도면.pdf|폴더 [--type 특주]  # 글자로 검토 결과
+python harness_check.py db "품번A" ["품번B"]   # DB 조회 / 체결 판정
+```
+
+아래는 각 부분 설명입니다 (예전처럼 따로 실행해도 됩니다).
+
+## pdf_coord_picker.py — 도면 좌표 수집기
+
+PDF 도면을 열고 마우스로 점/영역을 찍으면, 이름과 함께 `coordinates.py`에 파이썬 코드로 저장합니다.
+
+```
+pip install -r requirements.txt
+python pdf_coord_picker.py [도면.pdf]
+```
+
+- 클릭: 점 좌표 추가 / 드래그: 사각 영역 좌표 추가
+- Ctrl+휠: 확대/축소, PageUp/PageDown: 페이지 이동
+- 오른쪽 목록 더블클릭: 해당 위치로 이동 / Delete: 삭제
+
+좌표는 PDF 포인트(pt) 단위, 페이지 왼쪽 위 원점(PyMuPDF 기준)으로 저장되며,
+회전된 페이지도 회전 전 원본 좌표로 저장됩니다.
+
+```python
+from coordinates import COORDINATES
+import pymupdf
+
+c = COORDINATES["표제란"]
+page = pymupdf.open("도면.pdf")[c["page"] - 1]
+print(page.get_text("text", clip=pymupdf.Rect(c["rect"])))
+```
+
+## review_app.py — 도면 검토 프로그램 (화면)
+
+```
+python review_app.py              # 실행 후 [PDF 열기] (Ctrl+O)
+python review_app.py 도면.pdf      # 바로 열고 검토
+```
+
+- PDF를 열면 등록된 검토 항목을 모두 실행하고, 결과(통과 / 확인 필요 / 실패)를 오른쪽에 보여줍니다.
+- 항목을 고르면 도면에서 해당 위치를 강조하고, 아래 표(예: part list 품목)에서 행을 고르면 그 행을 강조합니다.
+- `기준 영역 표시`: coordinates.py에 찍어 둔 영역을 회색 점선으로 표시합니다.
+- F5: 다시 검토 / Ctrl+휠: 확대·축소 / 휠 버튼 드래그: 화면 이동
+- (선택) `pip install tkinterdnd2` 를 하면 PDF를 창에 끌어다 놓아 열 수 있습니다.
+
+## review.py — 검토 엔진 (글자 출력)
+
+```
+python review.py 도면.pdf            # 검토 결과 출력
+python review.py 도면.pdf --debug    # + part list 확인용 PNG 저장 (<pdf이름>_partlist.png)
+python review.py 도면폴더            # 폴더 안 PDF 전부
+```
+
+| 파일 | 역할 |
+|---|---|
+| `harness_check.py` | 하나로 묶은 실행 진입점 (화면 / 좌표 수집기 / review / db) |
+| `apppaths.py` | 파일 위치 (소스 실행·exe 실행 공통, exe 옆 사용자 파일) |
+| `coordio.py` | coordinates.py 읽기/쓰기 |
+| `regions.py` | 도면 영역 찾기: designation 표 위로 올라가 처음 만나는 선이 밑변인 네모 = circuit diagram |
+| `excel_pdf.py` | 엑셀 안 '개체 삽입' PDF 꺼내기 (`python excel_pdf.py 파일.xlsx [저장폴더]`) |
+| `tests/` | 시험용 엑셀 만들기(`make_test_excels.py`)와 시험 파일 |
+| `HarnessCheck.spec`, `build_exe.bat`, `.github/workflows/build-windows.yml` | 윈도우 exe 만들기 (자동 빌드 → Releases latest) |
+| `coordinates.py` | 기준 좌표 (pdf_coord_picker.py로 생성) |
+| `assembly.py` | 붙어 있는 네모 묶기, 두 부품 체결 판정 규칙 |
+| `partsdb.py` | 내장 부품 DB(`data/harness_parts_db.xlsx`) 읽기와 오프라인 체결 판정 |
+| `data/harness_parts_db.xlsx` | 내장 부품 DB (커넥터 후드·하우징, 인서트, 전선 대 전선 커넥터, 컨택트, 쐐기, 글랜드 + 조립 규칙 + 조합표) |
+| `digikey.py` | Digi-Key 부품 검색 (API) |
+| `numberbox.py` | 도면 안의 숫자가 든 네모 칸 찾기 |
+| `partlist.py` | part list 표 찾기: 제목 줄부터 위로 표 테두리가 끝나는 곳까지 스캔, 칸별 텍스트 읽기 |
+| `review.py` | 검토 항목 모음 + 실행. 화면/글자 출력 모두 여기 항목을 사용 |
+| `review_app.py` | 검토 화면 |
+| `pdf_viewer.py` | PDF 보기 위젯 (확대/축소, 영역 표시) |
+
+### 현재 검토 항목
+
+| 항목 | 내용 | 쓰는 좌표 |
+|---|---|---|
+| Part list 읽기 | 제목 줄부터 위로 표를 찾아 품목 행을 읽음 | `part list` |
+| Part list 번호 ↔ 도면 번호 네모 | part list 위쪽(도면 영역)에서 숫자가 든 네모 칸을 찾아 part list No.와 양방향 대조 (도면에 없는 번호 / part list에 없는 번호) | `part list` (도면 영역은 자동) |
+| 부품 조립/체결 사양 | 서로 붙어 있는 번호 네모(=조립 부품)마다 Specification의 품번을 **내장 부품 DB에서 먼저** 찾아 판정하고, DB에 없는 부품만 Digi-Key에서 찾아 판정 (크기, 컨택트 계열, 잠금 방식, 입구 나사, 적용 전선 범위, 케이블 외경 / Digi-Key: 체결 부품 목록, 시리즈, 피치, 핀 수) | 자동 |
+
+### 내장 부품 DB (인터넷 없이 체결 판정)
+
+`data/harness_parts_db.xlsx` 를 프로그램이 직접 읽습니다. 엑셀이 원본이라 부품을 추가·수정하고 저장하면 다음 검토(F5)부터 반영됩니다.
+
+| 시트 | 내용 |
+|---|---|
+| `Inserts` / `Connectors` / `Contacts` / `Hoods_Housings` / `Glands` / `Others` | 부품 (1행 열 이름, 2행 한글 설명, 3행부터 데이터). 조회 키는 `pn_norm` (공백 제거·대문자) |
+| `Size_Map` | 후드 크기별로 들어가는 인서트 크기 |
+| `Compat_Pairs` | 조합표: `pn_a`, `pn_b`, `verdict`(OK / NG / 확인 필요), `reason`. 사내에서 확인한 조합을 행으로 추가하면 그대로 판정에 쓰임 |
+| `Rules` | 조합표에 없을 때 쓰는 비교 규칙 R01~R16 설명 |
+| `Wire_Styles` / `Wires` | 전선 형식별 정격, 그리고 일산전선(ILSAN) 카탈로그 품번 약 2,850개(UL1007·1015·1061·1185·1283·1284·MTW·2095·2463·2464·2516·2517·2547·2586·2725·2835·2919·4325·20155·20276·20811·21932·SVT·STO·TFR-CVV·VCT)의 도체 구성·단면적·심수·완성 외경. 제조사 표기가 없을 때 쓰는 UL 규격 공통값 |
+
+- 판정 순서: 조합표 → 규칙(인서트·커넥터 짝, 커넥터↔쐐기, 인서트↔후드 크기, 인서트↔컨택트 계열·성별, 후드↔하우징 크기·잠금 방식, 후드↔글랜드 나사, 컨택트↔전선 굵기, 글랜드↔케이블 외경) → DB에 없으면 Digi-Key
+- 전선은 Specification의 `1.5 SQ` 같은 표기, 케이블 외경은 `Ø12`, `OD 12mm`, `외경 12` 표기를 읽습니다.
+- 전선은 일산 카탈로그 품번(`A2404C-026044`)이나 `ILSAN UL2464 AWG24 4C`, `UL1007 AWG22`, `ILSAN TFR-CVV 2.5SQ 4C` 처럼 적으면
+  `Wires` 시트에서 도체 단면적과 완성 외경을 찾아 컨택트 적용 범위(R04)와 글랜드 고정 범위(R09)에 씁니다.
+  품번이 아니라 형식으로 적어서 맞는 제품이 여럿(차폐 유무 등)이면 외경 범위로 판정하고, 범위가 걸치면 '판정 불가'로 둡니다.
+  제조사 표기가 없거나 KDC처럼 DB에 없는 업체면 UL 규격 공통값을 쓰고, 다심 케이블은 외경을 쓰지 않으니 `Ø7.5` 처럼 외경을 함께 적으세요.
+- 전선 하나만 확인: `python partsdb.py "ILSAN UL1283 8AWG"`
+- 품번 하나만 확인: `python partsdb.py "09 33 016 2602" "09 33 000 6104"`
+- 다른 엑셀 파일을 쓰려면 환경 변수 `HARNESS_PARTS_DB` 에 경로를 넣으세요.
+- 현재 내용(품번 약 1,760개 + 전선 약 2,920줄): HARTING Han(인서트·후드·하우징·컨택트), ILME CNE, Amphenol C146 인서트, LAPP SKINTOP·HARTING 글랜드,
+  전선 대 전선 커넥터(`Connectors` 시트) Molex Mini-Fit Jr.·Micro-Fit 3.0·KK 254, TE DEUTSCH DT·DTM·DTP·MATE-N-LOK, Amphenol AT, JST XH·PH·EH·VH·ZH·SH·GH·PA(하우징·헤더)와 각 컨택트·쐐기(웨지록).
+  각 행에 출처와 신뢰도(A 제품 페이지 확인 / B 카탈로그 추출 / C 추론 / D 제3자)가 있습니다.
+- 품번 찾기는 공백·`-`·`.` 차이와 Molex 10자리 표기 앞의 0을 무시합니다 (`39-01-2040` = `0039012040`).
+
+### Digi-Key API 키 설정 (부품 조립/체결 사양 검토용)
+
+1. https://developer.digikey.com 무료 가입 → Organization/App 생성 (Production)
+2. App에서 **ProductInformation V4** API 구독
+3. 발급된 키를 PC 환경 변수에 등록 (명령 프롬프트에서 한 번, 이후 창을 새로 열기)
+   ```
+   setx DIGIKEY_CLIENT_ID "발급받은 Client ID"
+   setx DIGIKEY_CLIENT_SECRET "발급받은 Client Secret"
+   ```
+키를 코드나 저장소에 넣지 마세요. 키가 없으면 이 항목은 "확인 필요"로 표시되고 나머지 검토는 그대로 동작합니다.
+Digi-Key에 없는 부품(국내 업체/사내 코드)은 "판정 불가"로 표시됩니다.
+
+### 검토 항목 추가하기
+
+`review.py`의 "다음 검토 항목은 여기 아래에" 부분에 함수를 추가하면 화면에도 자동으로 나타납니다.
+
+```python
+@check("REVISION 표시 확인")
+def check_revision(ctx):
+    page, rect = ctx.region("REVISION")             # coordinates.py 이름
+    part_list = ctx.results[PART_LIST].data          # 앞 항목 결과도 사용 가능
+    ...
+    return CheckResult("ok", "한 줄 요약", details=[...],
+                       overlays=[Overlay(page.number, rect, "#1971c2", 2, "REVISION")])
+```
+
+Part list는 PDF의 벡터 선으로 찾고, 선이 이미지뿐인 스캔 도면이면 렌더링한 그림의 검은 픽셀 줄로 찾습니다
+(스캔 도면은 글자 레이어가 없어 칸 내용은 비어 나옵니다). 감지 기준값은 `partlist.py` 맨 위 상수로 조정합니다.

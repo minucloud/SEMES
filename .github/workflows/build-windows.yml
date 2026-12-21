@@ -1,0 +1,73 @@
+# main 에 올릴 때마다 윈도우용 HarnessCheck.exe 를 만들어
+#  - 이 실행(Actions) 결과의 Artifacts 와
+#  - Releases 의 'latest' (HarnessCheck-windows.zip) 에 올린다.
+name: Build Windows exe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build exe
+        run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
+
+      - name: Smoke test (DB 읽기)
+        shell: pwsh
+        run: |
+          $env:HC_CONSOLE = "1"
+          python -m PyInstaller --noconfirm --distpath dist-console --workpath build-console HarnessCheck.spec
+          New-Item -ItemType Directory -Force smoke | Out-Null
+          Copy-Item dist-console\HarnessCheck.exe smoke\
+          Push-Location smoke
+          $env:PYTHONIOENCODING = "utf-8"
+          .\HarnessCheck.exe db "09 33 016 2602" "09 33 016 2702" | Tee-Object -FilePath out.txt
+          .\HarnessCheck.exe --selftest | Tee-Object -FilePath self.txt
+          .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object -FilePath xl.txt
+          Pop-Location
+          if (-not (Select-String -Path smoke\out.txt -Pattern "R01" -Quiet)) { throw "smoke test failed (db)" }
+          if (-not (Select-String -Path smoke\self.txt -Pattern "dnd=ok" -Quiet)) { throw "smoke test failed (drag and drop)" }
+          if ((Select-String -Path smoke\xl.txt -Pattern "Part list").Count -lt 2) { throw "smoke test failed (excel pdf)" }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force pkg | Out-Null
+          Copy-Item dist\HarnessCheck.exe pkg\
+          Copy-Item dist-console\HarnessCheck.exe pkg\HarnessCheck-console.exe
+          Copy-Item README.md pkg\
+          Compress-Archive -Path pkg\* -DestinationPath HarnessCheck-windows.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HarnessCheck-windows
+          path: HarnessCheck-windows.zip
+
+      - name: Publish release 'latest'
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest HarnessCheck-windows.zip \
+            --target "$GITHUB_SHA" \
+            --title "HarnessCheck 최신 (${GITHUB_SHA::7})" \
+            --notes "main ${GITHUB_SHA::7} 에서 자동으로 만든 윈도우용 실행 파일. 압축을 풀고 HarnessCheck.exe 를 실행하세요."

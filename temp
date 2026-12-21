@@ -1,43 +1,39 @@
 
 import ezdxf
 import matplotlib.pyplot as plt
+from ezdxf import path
 
 doc = ezdxf.readfile("sample.dxf")
 msp = doc.modelspace()
 
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(figsize=(16, 10))
 
+# CAD 객체별 시각화
 for entity in msp:
+    try:
+        paths = path.make_path(entity)
 
-    if entity.dxftype() == "LINE":
-        start = entity.dxf.start
-        end = entity.dxf.end
+        for p in paths.flattening(distance=1.0):
+            if len(p) >= 2:
+                xs = [v.x for v in p]
+                ys = [v.y for v in p]
+                ax.plot(xs, ys, linewidth=0.5)
 
-        ax.plot(
-            [start.x, end.x],
-            [start.y, end.y]
-        )
+    except Exception:
+        continue
 
-    elif entity.dxftype() == "CIRCLE":
-        center = entity.dxf.center
-        radius = entity.dxf.radius
-
-        circle = plt.Circle(
-            (center.x, center.y),
-            radius,
-            fill=False
-        )
-        ax.add_patch(circle)
-
-    elif entity.dxftype() == "TEXT":
+# 텍스트는 별도로 표시
+for entity in msp:
+    if entity.dxftype() == "TEXT":
         pos = entity.dxf.insert
-        ax.text(pos.x, pos.y, entity.dxf.text, fontsize=6)
+        ax.text(pos.x, pos.y, entity.dxf.text, fontsize=3)
 
     elif entity.dxftype() == "MTEXT":
         pos = entity.dxf.insert
-        ax.text(pos.x, pos.y, entity.text, fontsize=6)
+        ax.text(pos.x, pos.y, entity.text, fontsize=3)
 
-ax.set_aspect("equal")
-ax.grid(True)
+ax.set_aspect("equal", adjustable="datalim")
 ax.autoscale()
+ax.grid(False)
+
 plt.show()

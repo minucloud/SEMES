@@ -1,24 +1,37 @@
 
 import ezdxf
+import json
 
-# DXF 파일 불러오기
 doc = ezdxf.readfile("sample.dxf")
 msp = doc.modelspace()
 
-print("===== CAD 객체 분석 시작 =====")
+objects = []
 
 for entity in msp:
-    print("객체 종류:", entity.dxftype())
+    data = {
+        "type": entity.dxftype(),
+        "layer": entity.dxf.layer
+    }
 
     if entity.dxftype() == "LINE":
-        print("시작점:", entity.dxf.start)
-        print("끝점:", entity.dxf.end)
+        data["start"] = list(entity.dxf.start)
+        data["end"] = list(entity.dxf.end)
 
     elif entity.dxftype() == "TEXT":
-        print("텍스트:", entity.dxf.text)
-        print("위치:", entity.dxf.insert)
+        data["text"] = entity.dxf.text
+        data["position"] = list(entity.dxf.insert)
 
     elif entity.dxftype() == "MTEXT":
-        print("텍스트:", entity.text)
+        data["text"] = entity.text
+        data["position"] = list(entity.dxf.insert)
 
-print("===== 분석 완료 =====")
+    elif entity.dxftype() == "CIRCLE":
+        data["center"] = list(entity.dxf.center)
+        data["radius"] = entity.dxf.radius
+
+    objects.append(data)
+
+with open("cad_data.json", "w", encoding="utf-8") as f:
+    json.dump(objects, f, ensure_ascii=False, indent=4)
+
+print(f"분석 완료: 총 {len(objects)}개 객체 추출")

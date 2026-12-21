@@ -1,0 +1,24 @@
+
+import ezdxf
+
+# DXF 파일 불러오기
+doc = ezdxf.readfile("sample.dxf")
+msp = doc.modelspace()
+
+print("===== CAD 객체 분석 시작 =====")
+
+for entity in msp:
+    print("객체 종류:", entity.dxftype())
+
+    if entity.dxftype() == "LINE":
+        print("시작점:", entity.dxf.start)
+        print("끝점:", entity.dxf.end)
+
+    elif entity.dxftype() == "TEXT":
+        print("텍스트:", entity.dxf.text)
+        print("위치:", entity.dxf.insert)
+
+    elif entity.dxftype() == "MTEXT":
+        print("텍스트:", entity.text)
+
+print("===== 분석 완료 =====")

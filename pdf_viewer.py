@@ -11,6 +11,7 @@ from tkinter import ttk
 import pymupdf
 
 HILITE_COLOR = "#f08c00"
+RED_BOX_COLOR = "#e03131"
 
 
 class PdfViewer(ttk.Frame):
@@ -25,6 +26,7 @@ class PdfViewer(ttk.Frame):
         self.highlights = []      # 선택한 항목 강조
         self.show_references = True
         self.show_vector_lines = True
+        self.show_red_boxes = True
         self.on_page_change = on_page_change
         self.on_mouse = on_mouse
 
@@ -136,6 +138,10 @@ class PdfViewer(ttk.Frame):
         for items, extra, force_color in layers:
             for o in items:
                 if o.page != self.page_index:
+                    continue
+                # 빨간 검토 박스와 해당 라벨/선택 강조만 숨긴다.
+                # 원본 PDF, 주황 벡터선, 다른 색 검토 결과는 그대로 유지한다.
+                if not self.show_red_boxes and o.kind == "rect" and o.color.lower() == RED_BOX_COLOR:
                     continue
                 color = force_color or o.color
                 x0, y0, x1, y1 = self.to_canvas(o.rect)

@@ -40,7 +40,8 @@ class VectorLineTests(unittest.TestCase):
             canvas = Mock()
             view = SimpleNamespace(
                 canvas=canvas, doc=doc, page=page, page_index=0, zoom=2.0,
-                show_references=False, show_vector_lines=True, references=[], highlights=[],
+                show_references=False, show_vector_lines=True, show_red_boxes=True,
+                references=[], highlights=[],
                 overlays=[
                     Overlay(0, pymupdf.Rect(20, 20, 70, 70), "#2f9e44", 2),
                     Overlay(0, pymupdf.Rect(20, 20, 70, 20), "#ff8800", 1, kind="vector_line"),
@@ -62,6 +63,46 @@ class VectorLineTests(unittest.TestCase):
             PdfViewer.draw_overlays(view)
             canvas.create_line.assert_not_called()
             canvas.create_rectangle.assert_called_once()
+
+
+    def test_red_box_toggle_hides_red_boxes_labels_and_selected_highlight_only(self):
+        with pymupdf.open() as doc:
+            page = doc.new_page(width=200, height=150)
+            canvas = Mock()
+            red = Overlay(0, pymupdf.Rect(10, 10, 30, 30), "#e03131", 2, "No.1")
+            green = Overlay(0, pymupdf.Rect(40, 10, 60, 30), "#2f9e44", 2, "No.2")
+            orange = Overlay(0, pymupdf.Rect(10, 40, 60, 40), "#ff8800", 1, kind="vector_line")
+            view = SimpleNamespace(
+                canvas=canvas, doc=doc, page=page, page_index=0, zoom=1.0,
+                show_references=False, show_vector_lines=True, show_red_boxes=True,
+                references=[], overlays=[red, green, orange], highlights=[red],
+            )
+            view.to_canvas = lambda rect: PdfViewer.to_canvas(view, rect)
+            PdfViewer.draw_overlays(view)
+            self.assertEqual(canvas.create_rectangle.call_count, 3)
+            self.assertEqual(canvas.create_text.call_count, 3)
+            canvas.create_line.assert_called_once()
+
+            canvas.reset_mock()
+            view.show_red_boxes = False
+            PdfViewer.draw_overlays(view)
+            canvas.create_rectangle.assert_called_once()
+            self.assertEqual(canvas.create_rectangle.call_args.kwargs["outline"], "#2f9e44")
+            canvas.create_text.assert_called_once()
+            self.assertEqual(canvas.create_text.call_args.kwargs["text"], "No.2")
+            canvas.create_line.assert_called_once()
+
+            canvas.reset_mock()
+            view.show_vector_lines = False
+            PdfViewer.draw_overlays(view)
+            canvas.create_line.assert_not_called()
+            canvas.create_rectangle.assert_called_once()
+
+            canvas.reset_mock()
+            view.show_red_boxes = True
+            PdfViewer.draw_overlays(view)
+            self.assertEqual(canvas.create_rectangle.call_count, 3)
+            canvas.create_line.assert_not_called()
 
 
 if __name__ == "__main__":

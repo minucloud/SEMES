@@ -97,6 +97,9 @@ class ReviewApp(_Base):
         self.vector_var = tk.BooleanVar(value=True)
         ttk.Checkbutton(bar, text="번호 벡터선 표시", variable=self.vector_var,
                         command=self._toggle_vectors).pack(side=tk.LEFT, padx=4)
+        self.red_box_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(bar, text="빨간 박스 표시", variable=self.red_box_var,
+                        command=self._toggle_red_boxes).pack(side=tk.LEFT, padx=4)
         # 하네스 도면 전용 도구 (다른 도면 종류에서는 꺼 둠)
         self.harness_tools = [
             ttk.Button(bar, text="DB 엑셀 열기", command=self.open_db_excel),
@@ -403,6 +406,10 @@ class ReviewApp(_Base):
 
     def _toggle_vectors(self):
         self.viewer.show_vector_lines = self.vector_var.get()
+        self.viewer.draw_overlays()
+
+    def _toggle_red_boxes(self):
+        self.viewer.show_red_boxes = self.red_box_var.get()
         self.viewer.draw_overlays()
 
     def _on_page_change(self, idx, count, zoom):

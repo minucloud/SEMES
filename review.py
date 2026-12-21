@@ -24,7 +24,7 @@
   - 앞 항목의 결과는 ctx.results["항목 이름"] 으로 꺼내 쓸 수 있습니다.
     (예: part list 품목 목록 → ctx.results[PART_LIST].data)
   - status: "ok"(통과) / "warn"(확인 필요) / "fail"(실패)
-  - overlays: 화면에서 도면 위에 표시할 사각형
+  - overlays: 화면에서 도면 위에 표시할 사각형 또는 번호 검사용 벡터선
   - table   : 화면 아래쪽 표에 보여줄 내용 (행을 누르면 도면에서 그 위치 강조)
   - 함수 안에서 예외가 나도 프로그램은 멈추지 않고 그 항목만 "fail" 로 표시됩니다.
 """
@@ -78,12 +78,13 @@ reload_coordinates()
 # =====================================================================
 @dataclass
 class Overlay:
-    """도면 위에 표시할 사각형. 좌표는 PyMuPDF 원본 페이지 좌표(pt)."""
+    """도면 위에 표시할 사각형/벡터선. 좌표는 PyMuPDF 원본 페이지 좌표(pt)."""
     page: int                      # 0부터 시작하는 페이지 번호
     rect: pymupdf.Rect
     color: str = "#e03131"
     width: int = 2
     label: str = ""
+    kind: str = "rect"             # "rect" 또는 "vector_line" (수평/수직 선분)
 
 
 @dataclass
@@ -365,7 +366,8 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
     if region is None:                               # 도면 영역을 못 찾으면 예전 방식: part list 위쪽, part list 폭
         region = drawing_region(page, table)
         region_note = "도면 영역 (part list 위쪽 — 도면 영역 찾기 실패로 예전 방식)"
-    boxes, loose = find_number_boxes(page, region)
+    debug_lines = []
+    boxes, loose = find_number_boxes(page, region, debug_lines=debug_lines)
 
     by_no: dict[str, list] = {}
     for b in boxes:
@@ -414,6 +416,7 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
 
     details = [
         f"{region_note}: {tuple(round(v, 1) for v in region)} pt",
+        f"추출된 벡터선 {len(debug_lines)}개 (주황색, 병합 전, 페이지 전체)",
         f"찾은 번호 네모 {len(boxes)}개 (크기와 상관없이 숫자 하나만 든 네모): "
         f"{', '.join(b.text for b in sorted(boxes, key=lambda b: (b.rect.y0, b.rect.x0))) or '없음'}",
         f"part list 번호 {len(pl_numbers)}개: {', '.join(sorted(pl_numbers, key=lambda s: (len(s), s))) or '없음'}",
@@ -473,6 +476,7 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
         status, summary = "ok", f"part list 번호 {len(pl_numbers)}개와 도면 번호 네모가 모두 일치합니다."
 
     overlays = [Overlay(pn, region, "#1971c2", 2, "도면 영역")]
+    overlays += [Overlay(pn, pymupdf.Rect(*line), "#ff8800", 1, kind="vector_line") for line in debug_lines]
     overlays += [Overlay(pn, b.rect + (-1.5, -1.5, 1.5, 1.5),
                          "#2f9e44" if b.number in pl_numbers else "#e03131", 2, "") for b in boxes]
     overlays += [o for o, r in zip(row_ovs, rows) if r[3] != "있음"]

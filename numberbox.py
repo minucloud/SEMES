@@ -187,13 +187,21 @@ def _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words):
     return kind, reasons
 
 
-def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None) -> tuple[list[NumberBox], list[dict]]:
+def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *,
+                      debug_lines: list[tuple[float, float, float, float]] | None = None
+                      ) -> tuple[list[NumberBox], list[dict]]:
     """
     region 안에서 숫자 하나만 든 네모 칸을 크기와 상관없이 모두 찾는다.
     반환: (네모 칸 목록, 번호 네모로 인정되지 않은 숫자 목록
            [{'number','text','rect','kind','reasons'}])  — reasons 는 왜 인정되지 않았는지 자세한 사유
+    debug_lines: 지정하면 병합 전 선의 양 끝 좌표 (x0, y0, x1, y1)를 목록에 추가한다.
     """
     H, V = segments if segments else vector_segments(page)
+    # 디버그 표시: 병합 전 추출된 모든 가로선/세로선을 원본 페이지 좌표로 전달.
+    # 박스 판정에는 영향을 주지 않으며, 이미지 픽셀이나 글자 영역은 포함하지 않는다.
+    if debug_lines is not None:
+        debug_lines.extend((x0, y, x1, y) for y, x0, x1 in H)
+        debug_lines.extend((x, y0, x, y1) for x, y0, y1 in V)
     Hg, Vg = _merge(H), _merge(V)
     all_words = page.get_text("words")
     centers = [((o[0] + o[2]) / 2, (o[1] + o[3]) / 2, o) for o in all_words]

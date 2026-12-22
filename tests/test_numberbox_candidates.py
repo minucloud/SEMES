@@ -9,7 +9,6 @@ import pymupdf
 
 import review
 from numberbox import CANDIDATES, GLYPH_KEEP, _lines_toward, find_number_boxes
-from partlist import _merge
 from pdf_viewer import PdfViewer
 from review import CheckResult, Overlay, TableData, number_row_selection
 from review_app import ReviewApp
@@ -57,9 +56,9 @@ def make_view(page, highlights, **options):
 
 
 class CandidateTraceTests(unittest.TestCase):
-    def test_exact_six_nearest_groups_per_direction_and_unchanged_detection(self):
+    def test_exact_six_nearest_raw_segments_per_direction_and_unchanged_tracing(self):
         page = FakePage()
-        positions = [50 + sign * (10 + 4 * i) for sign in (-1, 1) for i in range(7)]
+        positions = [50 + sign * (10 + i) for sign in (-1, 1) for i in range(7)]
         segments = ([(p, 0, 100) for p in positions], [(p, 0, 100) for p in positions])
         plain, loose_plain = find_number_boxes(page, pymupdf.Rect(0, 0, 100, 100), segments)
         debug = {}
@@ -68,17 +67,19 @@ class CandidateTraceTests(unittest.TestCase):
         self.assertEqual(plain, traced)
         self.assertEqual(loose_plain, loose_traced)
         trace = debug["3"][0]
-        h, v = map(_merge, segments)
-        gap = 10 * GLYPH_KEEP
-        expected = (_lines_toward(h, 50, 50, -1, gap), _lines_toward(h, 50, 50, 1, gap),
-                    _lines_toward(v, 50, 50, -1, gap), _lines_toward(v, 50, 50, 1, gap))
+        near_negative = [(p, [(0, 100)]) for p in range(40, 34, -1)]
+        near_positive = [(p, [(0, 100)]) for p in range(60, 66)]
+        expected = (near_negative, near_positive, near_negative, near_positive)
         self.assertEqual(trace["directions"], expected)
         self.assertEqual([len(d) for d in expected], [CANDIDATES] * 4)
-        self.assertEqual([p for p, _ in expected[0]], [40, 36, 32, 28, 24, 20])
+        self.assertEqual([p for p, _ in expected[0]], [40, 39, 38, 37, 36, 35])
         overlays, _ = number_row_selection(sample_result(debug), [0])
         blue = [o for o in overlays if o.kind == "candidate_line"]
         self.assertEqual(len(blue), 24)
         self.assertTrue(all(o.color == "#0066ff" and o.width == 4 for o in blue))
+        orange = {(a, p, b, p) for p, a, b in segments[0]}
+        orange.update((p, a, p, b) for p, a, b in segments[1])
+        self.assertTrue(all(tuple(o.rect) in orange for o in blue))
 
     def test_gap_and_reason_use_actual_missing_interval(self):
         debug = {}
@@ -118,15 +119,54 @@ class CandidateTraceTests(unittest.TestCase):
         self.assertIn("왼쪽", "\n".join(trace["reasons"]))
         self.assertIn("후보가 없음", "\n".join(trace["reasons"]))
 
-    def test_disconnected_intervals_are_not_joined_in_blue_display(self):
+    def test_non_crossing_segment_at_same_position_is_not_selected(self):
         debug = {}
         find_number_boxes(FakePage(), pymupdf.Rect(0, 0, 100, 100),
                           ([(20, 10, 30), (20, 45, 80), (80, 10, 80)],
                            [(10, 20, 80), (80, 20, 80)]), candidate_debug=debug)
         overlays, _ = number_row_selection(sample_result(debug), [0])
         top = [tuple(o.rect) for o in overlays if o.kind == "candidate_line" and o.rect.y0 == o.rect.y1 == 20]
-        self.assertCountEqual(top, [(10, 20, 30, 20), (45, 20, 80, 20)])
+        self.assertEqual(top, [(45, 20, 80, 20)])
         self.assertNotIn((10, 20, 80, 20), top)
+
+    def test_distant_parallel_lines_cannot_shift_number_box(self):
+        # 멀리 떨어진 선도 예전 전역 병합에서는 좌표를 평균 내어 실제 박스를 이동시켰다.
+        debug, orange = {}, []
+        segments = ([(20, 20, 80), (21, 110, 150), (22, 160, 190), (80, 20, 80)],
+                    [(20, 20, 80), (21, 110, 150), (22, 160, 190), (80, 20, 80)])
+        boxes, loose = find_number_boxes(FakePage(), pymupdf.Rect(0, 0, 100, 100), segments,
+                                        candidate_debug=debug, debug_lines=orange)
+        self.assertFalse(loose)
+        self.assertEqual(len(boxes), 1)
+        self.assertEqual(boxes[0].rect, pymupdf.Rect(20, 20, 80, 80))
+        overlays, _ = number_row_selection(sample_result(debug, outcome="있음"), [0])
+        blue = [tuple(o.rect) for o in overlays if o.kind == "candidate_line"]
+        self.assertCountEqual(blue, [(20, 20, 80, 20), (20, 80, 80, 80),
+                                     (20, 20, 20, 80), (80, 20, 80, 80)])
+        self.assertTrue(set(blue).issubset(set(orange)))
+
+    def test_split_side_cannot_become_one_full_side(self):
+        # 두 구간의 간격이 1pt여도 합쳐서 하나의 변으로 인정하면 안 된다.
+        debug, orange = {}, []
+        segments = ([(20, 20, 80), (80, 20, 80)],
+                    [(20, 20, 80), (80, 20, 49.5), (80, 50.5, 80)])
+        boxes, loose = find_number_boxes(FakePage(), pymupdf.Rect(0, 0, 100, 100), segments,
+                                        candidate_debug=debug, debug_lines=orange)
+        self.assertFalse(boxes)
+        self.assertEqual(len(loose), 1)
+        self.assertEqual(debug["3"][0]["directions"][3],
+                         [(80, [(20, 49.5)]), (80, [(50.5, 80)])])
+        overlays, _ = number_row_selection(sample_result(debug), [0])
+        blue = [tuple(o.rect) for o in overlays if o.kind == "candidate_line"]
+        self.assertIn((80, 20, 80, 49.5), blue)
+        self.assertIn((80, 50.5, 80, 80), blue)
+        self.assertNotIn((80, 20, 80, 80), blue)
+        self.assertTrue(set(blue).issubset(set(orange)))
+
+    def test_overlapping_segments_at_same_position_stay_independent(self):
+        segments = [(20, 10, 65), (20, 40, 90)]
+        self.assertEqual(_lines_toward(segments, 50, 50, -1, 10 * GLYPH_KEEP),
+                         [(20, [(10, 65)]), (20, [(40, 90)])])
 
     def test_multiple_occurrences_and_missing_number_are_kept_separate(self):
         debug = {}

@@ -5,7 +5,7 @@
 
 동작 원리 (숫자 글자를 기준으로 찾음)
   1. 검색 영역 안에서 숫자로 읽히는 글자를 모두 찾는다.
-  2. 각 숫자 글자에서 위/아래/왼쪽/오른쪽으로 그 숫자를 가로지르는 선들을 가까운 순서로 찾는다.
+  2. 최초 추출한 가로/세로 선분을 병합하지 않고, 숫자 중심의 위/아래/왼쪽/오른쪽에서 가까운 순서로 각각 최대 6개씩 찾는다.
   3. 그 선들로 만들 수 있는 네모 중 끊김 없이 닫히고, 안에 그 숫자 하나만 들어 있는
      가장 작은 네모를 '번호 네모'로 인정한다.
   - 네모 크기·모양(가로세로 비율)은 따지지 않는다. 작은 칸이든 큰 칸이든, 길쭉한 칸이든 숫자 하나만 들어 있으면 인정.
@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 import pymupdf
 
-from partlist import LINE_THICKNESS, LINE_TOL, _coverage, _merge, vector_segments
+from partlist import LINE_THICKNESS, LINE_TOL, _coverage, vector_segments
 
 # ---- 조정 가능한 값 -------------------------------------------------------
 BOX_MIN = 2.0        # 네모 한 변 최소 길이 (pt) — 선 겹침을 네모로 잘못 보지 않게
@@ -46,19 +46,19 @@ class NumberBox:
     text_rect: pymupdf.Rect
 
 
-def _lines_toward(groups, pos, cross, direction, min_gap):
+def _lines_toward(segments, pos, cross, direction, min_gap):
     """
-    pos(숫자 글자 가운데)에서 direction(-1: 작은 쪽, +1: 큰 쪽)으로 min_gap 이상 떨어진,
-    cross 지점을 지나는 선들을 가까운 순서로 최대 CANDIDATES 개 [(위치, 구간 목록), ...].
-    글자 칸(글꼴 높이만큼 잡힌 상자)보다 안쪽에 있는 선도 찾으므로, 숫자에 딱 붙은 작은 네모도 찾는다.
+    최초 추출한 선분 (위치, 시작, 끝)을 각각 독립적으로 검사한다.
+    숫자 중심에서 min_gap 이상 떨어지고 cross를 지나는 선분 중 가까운 최대 CANDIDATES 개.
+    각 후보는 기존 판정 형식인 (위치, [(시작, 끝)])으로 반환하되, 좌표 이동이나 병합은 하지 않는다.
     """
     found = []
-    for p, ivs in groups:
+    for p, a, b in segments:
         d = (p - pos) * direction
-        if d >= min_gap and any(a - LINE_TOL <= cross <= b + LINE_TOL for a, b in ivs):
-            found.append((d, p, ivs))
+        if d >= min_gap and a - LINE_TOL <= cross <= b + LINE_TOL:
+            found.append((d, p, a, b))
     found.sort(key=lambda t: t[0])
-    return [(p, ivs) for _d, p, ivs in found[:CANDIDATES]]
+    return [(p, [(a, b)]) for _d, p, a, b in found[:CANDIDATES]]
 
 
 def _closed(top, bot, left, right, r) -> bool:
@@ -86,7 +86,7 @@ def _side_cover(t, b, l, rt, r):
 
 
 def _gaps(ivs, a, b):
-    """병합된 선에서 실제로 덮이지 않은 구간 (coverage 계산과 같은 기준)."""
+    """선분에서 실제로 덮이지 않은 구간 (coverage 계산과 같은 기준)."""
     out, cur = [], a
     for x, y in sorted(ivs):
         if y <= cur or x >= b:
@@ -208,17 +208,16 @@ def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *
     region 안에서 숫자 하나만 든 네모 칸을 크기와 상관없이 모두 찾는다.
     반환: (네모 칸 목록, 번호 네모로 인정되지 않은 숫자 목록
            [{'number','text','rect','kind','reasons'}])  — reasons 는 왜 인정되지 않았는지 자세한 사유
-    debug_lines: 지정하면 병합 전 선의 양 끝 좌표 (x0, y0, x1, y1)를 목록에 추가한다.
-    candidate_debug: 번호별 실제 탐색 후보(병합 후, 방향별 최대 CANDIDATES 그룹)와 판정 사유.
+    debug_lines: 지정하면 최초 추출된 선의 양 끝 좌표 (x0, y0, x1, y1)를 목록에 추가한다.
+    candidate_debug: 번호별 실제 탐색 후보(병합하지 않은 원본 선분, 방향별 최대 CANDIDATES개)와 판정 사유.
                      같은 번호가 여러 곳에 있거나 인식 실패한 경우도 모두 저장한다.
     """
     H, V = segments if segments else vector_segments(page)
-    # 디버그 표시: 병합 전 추출된 모든 가로선/세로선을 원본 페이지 좌표로 전달.
-    # 박스 판정에는 영향을 주지 않으며, 이미지 픽셀이나 글자 영역은 포함하지 않는다.
+    # 디버그 표시와 번호 박스 판정 모두 동일한 최초 추출 선분을 사용한다.
+    # 번호 검사는 선 병합/평균 좌표 계산을 하지 않는다.
     if debug_lines is not None:
         debug_lines.extend((x0, y, x1, y) for y, x0, x1 in H)
         debug_lines.extend((x, y0, x, y1) for x, y0, y1 in V)
-    Hg, Vg = _merge(H), _merge(V)
     all_words = page.get_text("words")
     centers = [((o[0] + o[2]) / 2, (o[1] + o[3]) / 2, o) for o in all_words]
     words = [w for w in all_words if pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2) in region]
@@ -235,10 +234,10 @@ def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *
         # 글자 칸(tr)은 글꼴 기준이라 실제 숫자 모양보다 위아래로 크다. 숫자에 딱 붙은 작은 네모는
         # 선이 글자 칸 안쪽에 있으므로, 글자 가운데에서 출발해 숫자 모양 안쪽(가운데 부근)만 피한다.
         gy, gx = tr.height * GLYPH_KEEP, tr.width * GLYPH_KEEP
-        tops = _lines_toward(Hg, cy, cx, -1, gy)
-        bots = _lines_toward(Hg, cy, cx, +1, gy)
-        lefts = _lines_toward(Vg, cx, cy, -1, gx)
-        rights = _lines_toward(Vg, cx, cy, +1, gx)
+        tops = _lines_toward(H, cy, cx, -1, gy)
+        bots = _lines_toward(H, cy, cx, +1, gy)
+        lefts = _lines_toward(V, cx, cy, -1, gx)
+        rights = _lines_toward(V, cx, cy, +1, gx)
         dirs = (tops, bots, lefts, rights)
         trace = None
         if candidate_debug is not None:

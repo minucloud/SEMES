@@ -420,10 +420,10 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
 
     details = [
         region_note,
-        f"상세 표에서 번호를 누르면 방향별 최대 {CANDIDATES}개 후보가 굵은 파란색으로 표시됩니다.",
+        f"상세 표에서 번호를 누르면 최초 추출 선분 중 방향별 최대 {CANDIDATES}개가 굵은 파란색으로 표시됩니다 (병합 없음).",
         "자주색 점선은 닫히지 않은 후보에서 선이 부족한 구간입니다 (실제 벡터선 아님).",
         "사유의 위/아래/왼쪽/오른쪽은 화면에 보이는 방향 기준입니다.",
-        f"추출된 벡터선 {len(debug_lines)}개 (주황색, 병합 전, 페이지 전체)",
+        f"추출된 벡터선 {len(debug_lines)}개 (주황색, 최초 추출, 페이지 전체)",
         f"찾은 번호 네모 {len(boxes)}개 (크기와 상관없이 숫자 하나만 든 네모): "
         f"{', '.join(b.text for b in sorted(boxes, key=lambda b: (b.rect.y0, b.rect.x0))) or '없음'}",
         f"part list 번호 {len(pl_numbers)}개: {', '.join(sorted(pl_numbers, key=lambda s: (len(s), s))) or '없음'}",
@@ -553,8 +553,8 @@ def number_row_selection(result: CheckResult, indices: list[int]) -> tuple[list[
                 details.append("번호가 누락됐거나 텍스트가 아닌 도형/이미지로 저장됐는지 확인하세요.")
         details.append("")
     if blue:
-        details.append("굵은 파란색: 박스 판정에 실제로 사용한 병합 후 후보 선분.")
-        details.append("한 후보가 떨어진 여러 구간으로 구성되면 각 구간을 따로 표시합니다.")
+        details.append("굵은 파란색: 주황색 원본 선분 중 실제 박스 판정 후보로 선택한 선분.")
+        details.append("선분을 합치거나 좌표를 이동하지 않습니다. 숫자 하나당 방향별 최대 6개입니다.")
     if gaps:
         details.append("자주색 점선: 가장 닫힌 모양에 가까운 후보에서 연결이 부족한 빈 구간.")
     if details:

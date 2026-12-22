@@ -95,7 +95,7 @@ class PdfViewer(ttk.Frame):
     def set_highlights(self, overlays, scroll=True):
         """overlays 를 강조하고, 첫 번째 것이 있는 페이지/위치로 이동."""
         self.highlights = [o for o in overlays if o is not None]
-        if scroll and self.highlights:
+        if self.doc and scroll and self.highlights:
             o = self.highlights[0]
             if o.page != self.page_index:
                 self.page_index = o.page
@@ -143,9 +143,17 @@ class PdfViewer(ttk.Frame):
                 # 원본 PDF, 주황 벡터선, 다른 색 검토 결과는 그대로 유지한다.
                 if not self.show_red_boxes and o.kind == "rect" and o.color.lower() == RED_BOX_COLOR:
                     continue
-                color = force_color or o.color
+                # 선택 강조색(주황색)으로 후보 파란선/빈 구간/번호 표지를 덮어쓰지 않는다.
+                diagnostic = o.kind in ("candidate_line", "candidate_gap", "candidate_target")
+                color = o.color if diagnostic else (force_color or o.color)
                 x0, y0, x1, y1 = self.to_canvas(o.rect)
-                w = o.width + (1 if force_color else 0)
+                w = o.width if diagnostic else o.width + (1 if force_color else 0)
+                if o.kind in ("candidate_line", "candidate_gap"):
+                    options = dict(extra)
+                    if o.kind == "candidate_gap":
+                        options["dash"] = (6, 4)
+                    c.create_line(x0, y0, x1, y1, fill=color, width=w, tags="ov", **options)
+                    continue
                 if o.kind == "vector_line":
                     if self.show_vector_lines:
                         c.create_line(x0, y0, x1, y1, fill=color, width=w, tags="ov", **extra)

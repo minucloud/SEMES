@@ -26,8 +26,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
 
-      - name: Test number-box vector overlay
-        run: python -m unittest discover -s tests -p test_numberbox_vector_lines.py
+      - name: Syntax check
+        run: python -m compileall -q .
+
+      - name: Test number-box overlays and selection
+        run: python -m unittest discover -s tests -p "test_numberbox*.py" -v
 
       - name: Build exe
         run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec

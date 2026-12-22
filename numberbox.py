@@ -70,8 +70,14 @@ SIDE_NAMES = ("위", "아래", "왼쪽", "오른쪽")          # 네모 변 이�
 SIDE_DIRS = ("위쪽", "아래쪽", "왼쪽", "오른쪽")        # 숫자에서 본 방향
 
 
-def _r(r) -> str:
-    return "(" + ", ".join(f"{v:.1f}" for v in r) + ")"
+def display_side_names(rotation: int) -> tuple[str, str, str, str]:
+    """원본 위/아래/왼쪽/오른쪽을 화면에 보이는 방향 이름으로 바꾼다."""
+    return {
+        0: SIDE_NAMES,
+        90: ("오른쪽", "왼쪽", "위", "아래"),
+        180: ("아래", "위", "오른쪽", "왼쪽"),
+        270: ("왼쪽", "오른쪽", "아래", "위"),
+    }[rotation % 360]
 
 
 def _side_cover(t, b, l, rt, r):
@@ -80,15 +86,15 @@ def _side_cover(t, b, l, rt, r):
 
 
 def _gaps(ivs, a, b):
-    """구간 [a, b] 중 선이 없는 부분 목록."""
+    """병합된 선에서 실제로 덮이지 않은 구간 (coverage 계산과 같은 기준)."""
     out, cur = [], a
     for x, y in sorted(ivs):
         if y <= cur or x >= b:
             continue
-        if x > cur + LINE_TOL:
+        if x > cur:
             out.append((cur, min(x, b)))
         cur = max(cur, y)
-    if cur < b - LINE_TOL:
+    if cur < b:
         out.append((cur, b))
     return out
 
@@ -126,21 +132,22 @@ def _neighbors(w, tr, all_words):
     return [t for _x, t in sorted(out)]
 
 
-def _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words):
+def _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words, *,
+              gap_lines=None, side_names=SIDE_NAMES):
     """네모로 인정되지 않은 숫자 하나의 자세한 사유 → (종류, 사유 문장 목록)"""
     reasons = []
     if other_box is not None:
         r, others = other_box
         shown = ", ".join(f"'{t}'" for t in others[:6]) + (f" 외 {len(others) - 6}개" if len(others) > 6 else "")
-        reasons.append(f"숫자를 둘러싼 가장 작은 닫힌 네모 {_r(r)} 안에 다른 글자 {len(others)}개({shown})가 같이 있어서, "
+        reasons.append(f"숫자를 둘러싼 가장 작은 닫힌 네모 안에 다른 글자 {len(others)}개({shown})가 같이 있어서, "
                        "숫자 하나만 든 번호 네모가 아님")
         kind = "다른 글자와 같은 네모"
     else:
         kind = "닫힌 네모 없음"
-        empty = [SIDE_DIRS[i] for i, d in enumerate(dirs) if not d]
+        empty = [side_names[i] for i, d in enumerate(dirs) if not d]
         best = None
         if empty:
-            reasons.append(f"숫자에서 {'·'.join(empty)}으로 숫자를 지나는 선이 하나도 없음 → 네모로 닫히지 않음")
+            reasons.append(f"숫자 기준 {'·'.join(empty)}에 조건을 충족하는 선 후보가 없음 → 네모가 닫힐 수 없음")
         else:
             # 가장 닫힌 것에 가까운 후보: 90% 넘게 그려진 변이 많은 것 → 덜 그려진 변의 비율이 큰 것 → 작은 것
             def closeness(c):
@@ -152,16 +159,22 @@ def _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words):
             else:
                 _a, r, t, b, l, rt = best
                 cov = _side_cover(t, b, l, rt, r)
-                parts = ", ".join(f"{n} 변 {c * 100:.0f}%" for n, c in zip(SIDE_NAMES, cov))
-                spans = ((t[1], r.x0, r.x1, "x"), (b[1], r.x0, r.x1, "x"), (l[1], r.y0, r.y1, "y"), (rt[1], r.y0, r.y1, "y"))
+                parts = ", ".join(f"{n} {c * 100:.1f}%" for n, c in zip(side_names, cov))
+                spans = ((t[0], t[1], r.x0, r.x1, "x"), (b[0], b[1], r.x0, r.x1, "x"),
+                         (l[0], l[1], r.y0, r.y1, "y"), (rt[0], rt[1], r.y0, r.y1, "y"))
                 weak = []
-                for n, c, (ivs, a, z, ax) in zip(SIDE_NAMES, cov, spans):
+                for n, c, (pos, ivs, a, z, ax) in zip(side_names, cov, spans):
                     if c < EDGE_COVER:
-                        g = ", ".join(f"{ax} {p:.1f}~{q:.1f}" for p, q in _gaps(ivs, a, z)[:4])
-                        weak.append(f"{n} 변 {c * 100:.0f}%" + (f"({g} 비어 있음)" if g else ""))
-                reasons.append(f"가장 가까운 후보 네모 {_r(r)}: 변이 그려진 비율 {parts} → "
-                               f"{', '.join(weak)}만 그려져 끊겨 있음 (각 변 {EDGE_COVER * 100:.0f}% 이상이어야 닫힌 네모)")
-        many = [SIDE_DIRS[i] for i, d in enumerate(dirs) if len(d) >= CANDIDATES]
+                        weak.append(f"{n} 변({c * 100:.1f}% 연결)")
+                        if gap_lines is not None:
+                            for p, q in _gaps(ivs, a, z):
+                                gap_lines.append((p, pos, q, pos) if ax == "x" else (pos, p, pos, q))
+                reasons.append(f"가장 닫힌 모양에 가까운 후보의 연결 비율: {parts}")
+                reasons.append(f"실패 원인: {', '.join(weak)}의 선이 부족함. "
+                               f"네 변이 각각 {EDGE_COVER * 100:.0f}% 이상 연결되어야 함.")
+                if gap_lines:
+                    reasons.append("선이 부족한 실제 구간은 번호 선택 시 자주색 점선으로 표시됨.")
+        many = [side_names[i] for i, d in enumerate(dirs) if len(d) >= CANDIDATES]
         nearly = best is not None and closeness(best)[0] >= 3 if not empty else False
         if many and not empty and not nearly:
             reasons.append(f"{'·'.join(many)}에 숫자를 지나는 선이 {CANDIDATES}개 이상 있어서 가까운 {CANDIDATES}개까지만 살펴봄 "
@@ -173,9 +186,9 @@ def _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words):
         return [r for r in rs if r.contains(pymupdf.Point(cx, cy)) and r.width <= big and r.height <= big]
 
     if around(curves):
-        reasons.append(f"숫자를 곡선 도형 {_r(around(curves)[0])}이 둘러싸고 있음 — 동그라미·둥근 모서리는 네모 선으로 읽지 않음")
+        reasons.append("숫자를 곡선 도형이 둘러싸고 있음 — 동그라미·둥근 모서리는 네모 선으로 읽지 않음")
     if around(fills):
-        reasons.append(f"숫자가 테두리 없이 채운 도형 {_r(around(fills)[0])} 위에 있음 — 채운 면은 네모 선으로 읽지 않음")
+        reasons.append("숫자가 테두리 없이 채운 도형 위에 있음 — 채운 면은 네모 선으로 읽지 않음")
     if [r for r in images if r.contains(pymupdf.Point(cx, cy))]:
         reasons.append("숫자가 그림(이미지) 위에 있음 — 그림 속에 그려진 네모 선은 읽지 못함")
     nb = _neighbors(w, tr, all_words)
@@ -188,13 +201,16 @@ def _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words):
 
 
 def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *,
-                      debug_lines: list[tuple[float, float, float, float]] | None = None
+                      debug_lines: list[tuple[float, float, float, float]] | None = None,
+                      candidate_debug: dict[str, list[dict]] | None = None
                       ) -> tuple[list[NumberBox], list[dict]]:
     """
     region 안에서 숫자 하나만 든 네모 칸을 크기와 상관없이 모두 찾는다.
     반환: (네모 칸 목록, 번호 네모로 인정되지 않은 숫자 목록
            [{'number','text','rect','kind','reasons'}])  — reasons 는 왜 인정되지 않았는지 자세한 사유
     debug_lines: 지정하면 병합 전 선의 양 끝 좌표 (x0, y0, x1, y1)를 목록에 추가한다.
+    candidate_debug: 번호별 실제 탐색 후보(병합 후, 방향별 최대 CANDIDATES 그룹)와 판정 사유.
+                     같은 번호가 여러 곳에 있거나 인식 실패한 경우도 모두 저장한다.
     """
     H, V = segments if segments else vector_segments(page)
     # 디버그 표시: 병합 전 추출된 모든 가로선/세로선을 원본 페이지 좌표로 전달.
@@ -207,6 +223,7 @@ def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *
     centers = [((o[0] + o[2]) / 2, (o[1] + o[3]) / 2, o) for o in all_words]
     words = [w for w in all_words if pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2) in region]
     shapes = None
+    side_names = display_side_names(page.rotation)
 
     boxes, loose = [], []
     for w in words:
@@ -222,6 +239,12 @@ def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *
         bots = _lines_toward(Hg, cy, cx, +1, gy)
         lefts = _lines_toward(Vg, cx, cy, -1, gx)
         rights = _lines_toward(Vg, cx, cy, +1, gx)
+        dirs = (tops, bots, lefts, rights)
+        trace = None
+        if candidate_debug is not None:
+            trace = {"text": w[4], "rect": tr, "directions": dirs, "side_names": side_names,
+                     "kind": "", "reasons": [], "gaps": []}
+            candidate_debug.setdefault(n, []).append(trace)
         combos = []
         for t in tops:
             for b in bots:
@@ -236,7 +259,7 @@ def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *
             if not _closed(t, b, l, rt, r):
                 continue
             # 네모 안에 이 숫자 말고 다른 글자가 있으면 번호 네모가 아님 (예: 'NOTE 1.', '9 10')
-            # → 더 큰 네모는 이 네모를 감싸므로 역시 아님. 여기서 멈춘다.
+            # 기존 판정 방식: 가장 작은 닫힌 후보에 다른 글자가 있으면 여기서 멈춘다.
             others = [o[4] for x, y, o in centers if o is not w and r.x0 <= x <= r.x1 and r.y0 <= y <= r.y1]
             if others:
                 other_box = (r, others)
@@ -245,10 +268,18 @@ def find_number_boxes(page: pymupdf.Page, region: pymupdf.Rect, segments=None, *
             break
         if box is not None:
             boxes.append(NumberBox(n, w[4], box, tr))
+            if trace is not None:
+                cov = _side_cover(t, b, l, rt, box)
+                parts = ", ".join(f"{name} {c * 100:.1f}%" for name, c in zip(side_names, cov))
+                trace.update(box=box, kind="번호 네모 인식 성공",
+                             reasons=[f"채택된 네모의 연결 비율: {parts}",
+                                      f"각 변이 {EDGE_COVER * 100:.0f}% 이상 연결되고 안에 다른 글자가 없음."])
         else:
             if shapes is None:
                 shapes = _shapes_near(page)
-            kind, reasons = _diagnose(w, tr, cx, cy, (tops, bots, lefts, rights), combos, other_box,
-                                      shapes, all_words)
+            kind, reasons = _diagnose(w, tr, cx, cy, dirs, combos, other_box, shapes, all_words,
+                                      gap_lines=trace["gaps"] if trace is not None else None, side_names=side_names)
+            if trace is not None:
+                trace.update(kind=kind, reasons=reasons)
             loose.append({"number": n, "text": w[4], "rect": tr, "kind": kind, "reasons": reasons})
     return boxes, loose

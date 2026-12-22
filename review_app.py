@@ -94,12 +94,6 @@ class ReviewApp(_Base):
         self.ref_var = tk.BooleanVar(value=True)
         ttk.Checkbutton(bar, text="기준 영역 표시", variable=self.ref_var,
                         command=self._toggle_refs).pack(side=tk.LEFT, padx=8)
-        self.vector_var = tk.BooleanVar(value=True)
-        ttk.Checkbutton(bar, text="번호 벡터선 표시", variable=self.vector_var,
-                        command=self._toggle_vectors).pack(side=tk.LEFT, padx=4)
-        self.red_box_var = tk.BooleanVar(value=True)
-        ttk.Checkbutton(bar, text="빨간 박스 표시", variable=self.red_box_var,
-                        command=self._toggle_red_boxes).pack(side=tk.LEFT, padx=4)
         # 하네스 도면 전용 도구 (다른 도면 종류에서는 꺼 둠)
         self.harness_tools = [
             ttk.Button(bar, text="DB 엑셀 열기", command=self.open_db_excel),
@@ -159,14 +153,9 @@ class ReviewApp(_Base):
         tframe.columnconfigure(0, weight=1)
         self.table.bind("<<TreeviewSelect>>", self._on_row_select)
 
-        detail_frame = ttk.Frame(bottom)
-        detail_frame.pack(fill=tk.X, pady=(4, 0))
-        self.details = tk.Text(detail_frame, height=10, wrap="word", font=("맑은 고딕", 10),
-                               relief=tk.FLAT, background="#f8f9fa")
-        detail_scroll = ttk.Scrollbar(detail_frame, orient=tk.VERTICAL, command=self.details.yview)
-        self.details.configure(yscrollcommand=detail_scroll.set)
-        self.details.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-        detail_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        self.details = tk.Text(bottom, height=8, wrap="word", font=("Consolas", 9), relief=tk.FLAT,
+                               background="#f8f9fa")
+        self.details.pack(fill=tk.X, pady=(4, 0))
         self.details.configure(state="disabled")
         right.add(bottom, weight=2)
 
@@ -258,10 +247,6 @@ class ReviewApp(_Base):
         self.display_name = display or os.path.basename(path)
         self.file_var.set(self.display_name)
         self._set_title()
-        self.results = []
-        self.check_tree.delete(*self.check_tree.get_children())
-        self._fill_table(None)
-        self._show_details(["검토 중..."])
         self.viewer.set_document(doc)
         self.after(80, self.run_review)
 
@@ -276,7 +261,6 @@ class ReviewApp(_Base):
     def run_review(self):
         if not self.doc:
             return
-        self.viewer.set_highlights([], scroll=False)
         self.status_var.set("검토 중...")
         self.config(cursor="watch")
         self.update_idletasks()
@@ -295,20 +279,14 @@ class ReviewApp(_Base):
         counts = {k: sum(r.status == k for r in self.results) for k in STATUS_STYLE}
         self.status_var.set(f"[{review.DRAWING_TYPES[self.drawing_type]} 도면] 검토 완료: 통과 {counts['ok']} / 확인 필요 {counts['warn']} / 실패 {counts['fail']}")
         if self.results:
-            initial = next((i for i, r in enumerate(self.results)
-                            if r.name == review.PART_NUMBERS and r.table), 0)
-            self.check_tree.selection_set(str(initial))
-            self._on_check_select()
+            self.check_tree.selection_set("0")
 
     # =================================================================
     # 선택 처리
     # =================================================================
     def _current_result(self):
         sel = self.check_tree.selection()
-        if not sel or not sel[0].isdigit():
-            return None
-        index = int(sel[0])
-        return self.results[index] if 0 <= index < len(self.results) else None
+        return self.results[int(sel[0])] if sel else None
 
     def _on_check_select(self, _e=None):
         r = self._current_result()
@@ -316,15 +294,11 @@ class ReviewApp(_Base):
             return
         self.detail_title.set(f"상세 — {r.name}")
         self._fill_table(r.table)
-        self._show_details([r.summary, ""] + r.details)
-        self.viewer.set_highlights(r.overlays[:1])
-
-    def _show_details(self, lines):
         self.details.configure(state="normal")
         self.details.delete("1.0", tk.END)
-        self.details.insert(tk.END, "\n".join(lines))
+        self.details.insert(tk.END, "\n".join([r.summary, ""] + r.details))
         self.details.configure(state="disabled")
-        self.details.yview_moveto(0)
+        self.viewer.set_highlights(r.overlays[:1])
 
     def _fill_table(self, data):
         t = self.table
@@ -347,32 +321,11 @@ class ReviewApp(_Base):
     def _on_row_select(self, _e=None):
         r = self._current_result()
         sel = self.table.selection()
-        if not r:
-            self.viewer.set_highlights([], scroll=False)
+        if not r or not r.table or not sel:
             return
-        idx = [int(s) for s in sel if s.isdigit() and r.table and int(s) < len(r.table.rows)]
-        if not idx or not r.table:
-            self.viewer.set_highlights(r.overlays[:1], scroll=False)
-            self._show_details([r.summary, ""] + r.details)
-            return
-        number_result, number_indices = None, []
-        if r.name == review.PART_NUMBERS:
-            number_result, number_indices = r, idx
-        elif r.name == review.PART_LIST:
-            number_result = next((x for x in self.results if x.name == review.PART_NUMBERS and x.table), None)
-            if number_result is not None:
-                col = review._no_column(r.table.columns)
-                selected = {review.norm_no(r.table.rows[i][col]) for i in idx if col < len(r.table.rows[i])}
-                number_indices = [i for i, row in enumerate(number_result.table.rows)
-                                  if review.norm_no(row[0]) in selected]
-        if number_result is not None and number_indices:
-            ovs, details = review.number_row_selection(number_result, number_indices)
-            self.viewer.set_highlights(ovs)
-            self._show_details(details)
-        else:
-            ovs = [r.table.row_overlays[i] for i in idx if i < len(r.table.row_overlays)]
-            self.viewer.set_highlights(ovs)
-            self._show_details([r.summary, ""] + r.details)
+        idx = [int(s) for s in sel]
+        ovs = [r.table.row_overlays[i] for i in idx if i < len(r.table.row_overlays)]
+        self.viewer.set_highlights(ovs)
 
     # =================================================================
     # 도면 종류 (하네스 / 특주 / 공수)
@@ -443,14 +396,6 @@ class ReviewApp(_Base):
     # =================================================================
     def _toggle_refs(self):
         self.viewer.show_references = self.ref_var.get()
-        self.viewer.draw_overlays()
-
-    def _toggle_vectors(self):
-        self.viewer.show_vector_lines = self.vector_var.get()
-        self.viewer.draw_overlays()
-
-    def _toggle_red_boxes(self):
-        self.viewer.show_red_boxes = self.red_box_var.get()
         self.viewer.draw_overlays()
 
     def _on_page_change(self, idx, count, zoom):

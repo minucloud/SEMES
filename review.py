@@ -24,7 +24,7 @@
   - 앞 항목의 결과는 ctx.results["항목 이름"] 으로 꺼내 쓸 수 있습니다.
     (예: part list 품목 목록 → ctx.results[PART_LIST].data)
   - status: "ok"(통과) / "warn"(확인 필요) / "fail"(실패)
-  - overlays: 화면에서 도면 위에 표시할 사각형 또는 번호 검사용 벡터선
+  - overlays: 화면에서 도면 위에 표시할 사각형
   - table   : 화면 아래쪽 표에 보여줄 내용 (행을 누르면 도면에서 그 위치 강조)
   - 함수 안에서 예외가 나도 프로그램은 멈추지 않고 그 항목만 "fail" 로 표시됩니다.
 """
@@ -47,7 +47,7 @@ import excel_pdf
 import partsdb
 from coordio import load_coordinates
 from assembly import PartRef, adjacent_pairs, check_pair, groups_from_pairs, union_rect
-from numberbox import CANDIDATES, find_number_boxes, norm_no
+from numberbox import find_number_boxes, norm_no
 from partlist import PartListNotFound, _coverage, _merge, find_part_list, save_debug_image, vector_segments
 from regions import RegionNotFound, box_above
 
@@ -78,13 +78,12 @@ reload_coordinates()
 # =====================================================================
 @dataclass
 class Overlay:
-    """도면 위에 표시할 사각형/벡터선. 좌표는 PyMuPDF 원본 페이지 좌표(pt)."""
+    """도면 위에 표시할 사각형. 좌표는 PyMuPDF 원본 페이지 좌표(pt)."""
     page: int                      # 0부터 시작하는 페이지 번호
     rect: pymupdf.Rect
     color: str = "#e03131"
     width: int = 2
     label: str = ""
-    kind: str = "rect"             # rect / vector_line / candidate_line / candidate_gap / candidate_target
 
 
 @dataclass
@@ -366,8 +365,7 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
     if region is None:                               # 도면 영역을 못 찾으면 예전 방식: part list 위쪽, part list 폭
         region = drawing_region(page, table)
         region_note = "도면 영역 (part list 위쪽 — 도면 영역 찾기 실패로 예전 방식)"
-    debug_lines, candidate_debug = [], {}
-    boxes, loose = find_number_boxes(page, region, debug_lines=debug_lines, candidate_debug=candidate_debug)
+    boxes, loose = find_number_boxes(page, region)
 
     by_no: dict[str, list] = {}
     for b in boxes:
@@ -377,8 +375,7 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
         loose_by_no.setdefault(l["number"], []).append(l)
 
     col = _no_column(table.header)
-    rows, row_ovs, extra_loose_ovs = [], [], []
-    outside_by_no = {}
+    rows, row_ovs = [], []
     pl_numbers, missing, text_only, blank, absent = set(), [], [], [], []
     for i, row in enumerate(table.rows):
         cells = list(row.values())
@@ -401,11 +398,8 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
             found = sorted(loose_by_no[no], key=lambda l: (l["rect"].y0, l["rect"].x0))
             kinds = sorted({l["kind"] for l in found})
             rows.append([raw, desc, "0", f"없음 (숫자 '{no}' {len(found)}곳 있지만 번호 네모 아님: {', '.join(kinds)})"])
-            found_ovs = [Overlay(pn, l["rect"] + (-3, -3, 3, 3), "#e03131", 3, f"No.{raw}({k})")
-                         for k, l in enumerate(found, 1)]
-            # 표 행과 강조 위치는 1:1로 유지한다. 같은 번호의 나머지 위치는 별도로 표시.
-            row_ovs.append(found_ovs[0])
-            extra_loose_ovs.extend(found_ovs[1:])
+            for k, l in enumerate(found, 1):
+                row_ovs.append(Overlay(pn, l["rect"] + (-3, -3, 3, 3), "#e03131", 3, f"No.{raw}({k})"))
         else:
             missing.append(raw)
             absent.append(raw)
@@ -419,11 +413,7 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
         row_ovs.append(Overlay(pn, by_no[n][0].rect + (-3, -3, 3, 3), "#e03131", 3, f"No.{n} part list에 없음"))
 
     details = [
-        region_note,
-        f"상세 표에서 번호를 누르면 최초 추출 선분 중 방향별 최대 {CANDIDATES}개가 굵은 파란색으로 표시됩니다 (병합 없음).",
-        "자주색 점선은 닫히지 않은 후보에서 선이 부족한 구간입니다 (실제 벡터선 아님).",
-        "사유의 위/아래/왼쪽/오른쪽은 화면에 보이는 방향 기준입니다.",
-        f"추출된 벡터선 {len(debug_lines)}개 (주황색, 최초 추출, 페이지 전체)",
+        f"{region_note}: {tuple(round(v, 1) for v in region)} pt",
         f"찾은 번호 네모 {len(boxes)}개 (크기와 상관없이 숫자 하나만 든 네모): "
         f"{', '.join(b.text for b in sorted(boxes, key=lambda b: (b.rect.y0, b.rect.x0))) or '없음'}",
         f"part list 번호 {len(pl_numbers)}개: {', '.join(sorted(pl_numbers, key=lambda s: (len(s), s))) or '없음'}",
@@ -433,6 +423,8 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
     if text_only:
         details.append(f"  └ 이 중 숫자는 있지만 네모가 없거나, 다른 글자와 같은 칸에 있는 번호: {', '.join(text_only)}")
     # part list 와 맞지 않는 번호마다 자세한 사유
+    hs = sorted(b.text_rect.height for b in boxes)
+    box_h = hs[len(hs) // 2] if hs else None
     for raw in absent:
         no = norm_no(raw)
         found = loose_by_no.get(no, [])
@@ -442,9 +434,11 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
                 if k > LOOSE_SHOW:
                     details.append(f"    … 외 {len(found) - LOOSE_SHOW}곳 (그림에는 모두 표시)")
                     break
-                details.append(f"    ({k}) [그림의 No.{raw}({k})] 숫자 '{l['text']}' — {l['kind']}")
+                details.append(f"    ({k}) [그림의 No.{raw}({k})] '{l['text']}' 위치 {tuple(round(v, 1) for v in l['rect'])} pt — {l['kind']}")
                 for reason in l["reasons"]:
                     details.append(f"        · {reason}")
+                details.append(f"        · 글자 칸 높이 {l['rect'].height:.1f}pt" + (
+                    f" (찾은 번호 네모 숫자들은 보통 {box_h:.1f}pt)" if box_h else ""))
         else:
             details.append(f"[No.{raw} 사유] 도면 영역 안에 숫자 '{no}' 글자가 하나도 없음")
             outside = [w for w in page.get_text("words")
@@ -452,9 +446,10 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
                        and pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2) not in region
                        and pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2) not in table.rect]
             if outside:
-                outside_by_no[no] = [pymupdf.Rect(w[:4]) for w in outside]
-                details.append(f"        · 도면 검색 영역 밖(part list 표 제외)에 같은 숫자가 {len(outside)}곳 있음. "
-                               "상세 표에서 번호를 누르면 해당 위치를 표시합니다. 검색 영역의 경계를 확인하세요.")
+                locs = ", ".join(str(tuple(round(v, 1) for v in w[:4])) for w in outside[:LOOSE_SHOW])
+                more = f" 외 {len(outside) - LOOSE_SHOW}곳" if len(outside) > LOOSE_SHOW else ""
+                details.append(f"        · 도면 영역 밖(part list 표 제외)에는 같은 숫자가 {len(outside)}곳 있음: {locs}{more} "
+                               "— 번호 네모가 도면 영역 밖에 있거나, 도면 영역이 잘못 잡혔을 수 있음")
             else:
                 details.append("        · 페이지 전체(part list 표 제외)에도 이 숫자 글자가 없음 — 번호 네모가 빠졌거나, "
                                "숫자가 글자가 아닌 선(외곽선)으로 그려졌을 수 있음")
@@ -478,88 +473,12 @@ def check_part_numbers(ctx: ReviewContext) -> CheckResult:
         status, summary = "ok", f"part list 번호 {len(pl_numbers)}개와 도면 번호 네모가 모두 일치합니다."
 
     overlays = [Overlay(pn, region, "#1971c2", 2, "도면 영역")]
-    overlays += [Overlay(pn, pymupdf.Rect(*line), "#ff8800", 1, kind="vector_line") for line in debug_lines]
     overlays += [Overlay(pn, b.rect + (-1.5, -1.5, 1.5, 1.5),
                          "#2f9e44" if b.number in pl_numbers else "#e03131", 2, "") for b in boxes]
     overlays += [o for o, r in zip(row_ovs, rows) if r[3] != "있음"]
-    overlays += extra_loose_ovs
     return CheckResult(status, summary, details=details, overlays=overlays,
                        table=TableData(["No.", "품목", "도면 네모 수", "결과"], rows, row_ovs),
-                       data={"region": region, "boxes": boxes, "page": pn,
-                             "candidate_debug": candidate_debug, "outside_by_no": outside_by_no})
-
-
-def number_row_selection(result: CheckResult, indices: list[int]) -> tuple[list[Overlay], list[str]]:
-    """선택 번호의 후보선과 좌표 대신 읽기 쉬운 사유를 반환. 인식 계산을 다시 하지 않는다."""
-    if not result.table or not isinstance(result.data, dict):
-        return [], []
-    table = result.table
-    page = result.data.get("page", 0)
-    debug = result.data.get("candidate_debug", {})
-    outside_by_no = result.data.get("outside_by_no", {})
-    focus, blue, gaps, details = [], [], [], []
-    seen_numbers, seen_lines = set(), set()
-
-    def add_line(dst, coords, color, width, kind):
-        key = (kind, *coords)
-        if key not in seen_lines:
-            seen_lines.add(key)
-            dst.append(Overlay(page, pymupdf.Rect(*coords), color, width, kind=kind))
-
-    for i in sorted(set(indices)):
-        if not 0 <= i < len(table.rows):
-            continue
-        raw, _, _, outcome = table.rows[i]
-        no = norm_no(raw)
-        if no in seen_numbers:
-            continue
-        seen_numbers.add(no)
-        primary = table.row_overlays[i] if i < len(table.row_overlays) else None
-        details.append(f"[No.{raw or '(빈 칸)'}] {outcome}")
-        traces = sorted(debug.get(no, []), key=lambda t: (t["rect"].y0, t["rect"].x0)) if no else []
-        if traces:
-            for k, trace in enumerate(traces, 1):
-                label = f"No.{raw}({k})"
-                # 숫자 위치 표시는 빨간 박스 표시 옵션과 독립적이다.
-                focus.append(Overlay(page, trace["rect"] + (-3, -3, 3, 3),
-                                     "#7048e8", 2, label, kind="candidate_target"))
-                dirs = trace["directions"]
-                counts = " / ".join(f"{name} {len(groups)}개"
-                                    for name, groups in zip(trace["side_names"], dirs))
-                details.append(f"  {label}: {trace['kind']}")
-                details.append(f"    후보: {counts} (방향별 최대 {CANDIDATES}개)")
-                details.extend(f"    · {reason}" for reason in trace["reasons"])
-                for direction, groups in enumerate(dirs):
-                    for pos, intervals in groups:
-                        for a, b in intervals:
-                            coords = (a, pos, b, pos) if direction < 2 else (pos, a, pos, b)
-                            add_line(blue, coords, "#0066ff", 4, "candidate_line")
-                for coords in trace["gaps"]:
-                    add_line(gaps, coords, "#c026d3", 3, "candidate_gap")
-        elif no and outside_by_no.get(no):
-            outside = outside_by_no[no]
-            for k, rect in enumerate(outside, 1):
-                focus.append(Overlay(page, rect + (-3, -3, 3, 3), "#7048e8", 2,
-                                     f"No.{raw} 영역 밖({k})", kind="candidate_target"))
-            details.append(f"도면 검색 영역 밖에서 같은 숫자 {len(outside)}곳 발견. 영역 밖이라 후보를 탐색하지 않음.")
-            details.append("강조된 숫자와 도면 검색 영역의 경계를 확인하세요.")
-        else:
-            if primary is not None:
-                focus.append(primary)
-            if not no:
-                details.append("Part list의 번호 칸이 비어 있어 후보를 탐색하지 않음.")
-            else:
-                details.append("도면 검색 영역에 숫자 글자가 없어 후보를 탐색하지 못함.")
-                details.append("번호가 누락됐거나 텍스트가 아닌 도형/이미지로 저장됐는지 확인하세요.")
-        details.append("")
-    if blue:
-        details.append("굵은 파란색: 주황색 원본 선분 중 실제 박스 판정 후보로 선택한 선분.")
-        details.append("선분을 합치거나 좌표를 이동하지 않습니다. 숫자 하나당 방향별 최대 6개입니다.")
-    if gaps:
-        details.append("자주색 점선: 가장 닫힌 모양에 가까운 후보에서 연결이 부족한 빈 구간.")
-    if details:
-        details.append("위/아래/왼쪽/오른쪽은 현재 화면 기준입니다.")
-    return focus + blue + gaps, details
+                       data={"region": region, "boxes": boxes})
 
 
 # ---------------------------------------------------------------------

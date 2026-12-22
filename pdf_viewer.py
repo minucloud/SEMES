@@ -1,7 +1,7 @@
 """
 PDF 보기 위젯 (tkinter)
   - 페이지 이동, 확대/축소, 스크롤
-  - 도면 위에 사각형(Overlay)과 번호 검사용 벡터선 표시: 일반 / 기준 영역(점선) / 강조
+  - 도면 위에 사각형(Overlay) 표시: 일반 / 기준 영역(점선) / 강조
   - 좌표는 PyMuPDF 원본 페이지 좌표(pt). 회전된 페이지도 화면에 맞게 변환해서 그림.
 """
 
@@ -11,7 +11,6 @@ from tkinter import ttk
 import pymupdf
 
 HILITE_COLOR = "#f08c00"
-RED_BOX_COLOR = "#e03131"
 
 
 class PdfViewer(ttk.Frame):
@@ -25,8 +24,6 @@ class PdfViewer(ttk.Frame):
         self.references = []      # 기준 영역 (점선)
         self.highlights = []      # 선택한 항목 강조
         self.show_references = True
-        self.show_vector_lines = True
-        self.show_red_boxes = True
         self.on_page_change = on_page_change
         self.on_mouse = on_mouse
 
@@ -95,7 +92,7 @@ class PdfViewer(ttk.Frame):
     def set_highlights(self, overlays, scroll=True):
         """overlays 를 강조하고, 첫 번째 것이 있는 페이지/위치로 이동."""
         self.highlights = [o for o in overlays if o is not None]
-        if self.doc and scroll and self.highlights:
+        if scroll and self.highlights:
             o = self.highlights[0]
             if o.page != self.page_index:
                 self.page_index = o.page
@@ -127,37 +124,18 @@ class PdfViewer(ttk.Frame):
         if not self.doc:
             return
         font = ("맑은 고딕", 9, "bold")
-        # 주황색 벡터선은 다른 검토 표시보다 먼저 그려 박스/라벨을 가리지 않게 한다.
         layers = []
-        if self.show_vector_lines:
-            layers.append(([o for o in self.overlays if o.kind == "vector_line"], {}, None))
         if self.show_references:
             layers.append((self.references, dict(dash=(4, 3)), None))
-        layers.append(([o for o in self.overlays if o.kind != "vector_line"], {}, None))
+        layers.append((self.overlays, {}, None))
         layers.append((self.highlights, {}, HILITE_COLOR))
         for items, extra, force_color in layers:
             for o in items:
                 if o.page != self.page_index:
                     continue
-                # 빨간 검토 박스와 해당 라벨/선택 강조만 숨긴다.
-                # 원본 PDF, 주황 벡터선, 다른 색 검토 결과는 그대로 유지한다.
-                if not self.show_red_boxes and o.kind == "rect" and o.color.lower() == RED_BOX_COLOR:
-                    continue
-                # 선택 강조색(주황색)으로 후보 파란선/빈 구간/번호 표지를 덮어쓰지 않는다.
-                diagnostic = o.kind in ("candidate_line", "candidate_gap", "candidate_target")
-                color = o.color if diagnostic else (force_color or o.color)
+                color = force_color or o.color
                 x0, y0, x1, y1 = self.to_canvas(o.rect)
-                w = o.width if diagnostic else o.width + (1 if force_color else 0)
-                if o.kind in ("candidate_line", "candidate_gap"):
-                    options = dict(extra)
-                    if o.kind == "candidate_gap":
-                        options["dash"] = (6, 4)
-                    c.create_line(x0, y0, x1, y1, fill=color, width=w, tags="ov", **options)
-                    continue
-                if o.kind == "vector_line":
-                    if self.show_vector_lines:
-                        c.create_line(x0, y0, x1, y1, fill=color, width=w, tags="ov", **extra)
-                    continue
+                w = o.width + (1 if force_color else 0)
                 if x1 - x0 < 2 and y1 - y0 < 2:       # 점
                     c.create_oval(x0 - 4, y0 - 4, x0 + 4, y0 + 4, outline=color, width=w, tags="ov", **extra)
                 else:

@@ -1,51 +1,53 @@
-# main 에 올릴 때마다 윈도우용 HarnessCheck.exe 를 만들어
-#  - 이 실행(Actions) 결과의 Artifacts 와
-#  - Releases 의 'latest' (HarnessCheck-windows.zip) 에 올린다.
 name: Build Windows exe
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: write
-
+concurrency:
+  group: windows-release-main
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-
+          python-version: '3.12'
       - name: Install
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
-
+      - name: Syntax check
+        run: python -m compileall -q .
+      - name: Offline DB and real UI tests
+        run: python -m unittest discover -s tests -p "test_db*.py" -v
       - name: Build exe
         run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
-
-      - name: Smoke test (DB 읽기)
+      - name: Smoke test (empty DB and offline collection)
         shell: pwsh
         run: |
           $env:HC_CONSOLE = "1"
           python -m PyInstaller --noconfirm --distpath dist-console --workpath build-console HarnessCheck.spec
+          if ($LASTEXITCODE -ne 0) { throw "Console build failed" }
           New-Item -ItemType Directory -Force smoke | Out-Null
           Copy-Item dist-console\HarnessCheck.exe smoke\
           Push-Location smoke
           $env:PYTHONIOENCODING = "utf-8"
-          .\HarnessCheck.exe db "09 33 016 2602" "09 33 016 2702" | Tee-Object -FilePath out.txt
+          .\HarnessCheck.exe --db-selftest | Tee-Object -FilePath db.txt
+          if ($LASTEXITCODE -ne 0) { throw "DB smoke failed" }
           .\HarnessCheck.exe --selftest | Tee-Object -FilePath self.txt
+          if ($LASTEXITCODE -ne 0) { throw "Application smoke failed" }
           .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object -FilePath xl.txt
+          if ($LASTEXITCODE -ne 0) { throw "Review smoke failed" }
           Pop-Location
-          if (-not (Select-String -Path smoke\out.txt -Pattern "R01" -Quiet)) { throw "smoke test failed (db)" }
-          if (-not (Select-String -Path smoke\self.txt -Pattern "dnd=ok" -Quiet)) { throw "smoke test failed (drag and drop)" }
-          if ((Select-String -Path smoke\xl.txt -Pattern "Part list").Count -lt 2) { throw "smoke test failed (excel pdf)" }
-
+          if (-not (Select-String -Path smoke\db.txt -Pattern "db-workflow=ok" -Quiet)) { throw "DB output missing" }
+          if (-not (Select-String -Path smoke\self.txt -Pattern "dnd=ok" -Quiet)) { throw "Drag and drop failed" }
+          if ((Select-String -Path smoke\xl.txt -Pattern "Part list").Count -lt 2) { throw "Embedded PDF smoke failed" }
+          python -c "from db_catalog import Catalog; d=Catalog('smoke/data/missing_parts.xlsx').read(); assert len(d['MissingParts']) > 0; assert not d['Parts']; print('offline-collection=ok')"
+          if ($LASTEXITCODE -ne 0) { throw "Offline collection failed" }
       - name: Package
         shell: pwsh
         run: |
@@ -53,14 +55,15 @@ jobs:
           Copy-Item dist\HarnessCheck.exe pkg\
           Copy-Item dist-console\HarnessCheck.exe pkg\HarnessCheck-console.exe
           Copy-Item README.md pkg\
+          Copy-Item docs\DB_WORKFLOW.md pkg\
+          Set-Content -Path pkg\DB-manager.bat -Encoding ascii -Value '@echo off', 'cd /d "%~dp0"', '.\HarnessCheck.exe --db-manager'
           Compress-Archive -Path pkg\* -DestinationPath HarnessCheck-windows.zip -Force
-
       - uses: actions/upload-artifact@v4
         with:
           name: HarnessCheck-windows
           path: HarnessCheck-windows.zip
-
-      - name: Publish release 'latest'
+          if-no-files-found: error
+      - name: Publish release latest
         if: github.ref == 'refs/heads/main'
         shell: bash
         env:
@@ -69,5 +72,5 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest HarnessCheck-windows.zip \
             --target "$GITHUB_SHA" \
-            --title "HarnessCheck 최신 (${GITHUB_SHA::7})" \
-            --notes "main ${GITHUB_SHA::7} 에서 자동으로 만든 윈도우용 실행 파일. 압축을 풀고 HarnessCheck.exe 를 실행하세요."
+            --title "HarnessCheck latest (${GITHUB_SHA::7})" \
+            --notes "Offline-first DB manager. Empty catalog; no legacy DB bundled. Extract and run HarnessCheck.exe or DB-manager.bat. DigiKey updates require credentials and separate storage permission."

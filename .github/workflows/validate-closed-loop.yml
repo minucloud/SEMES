@@ -1,0 +1,129 @@
+name: Build and validate closed-loop catalogue
+on:
+  push:
+    branches: [closed-loop-catalog-v4-20261223]
+    paths:
+      - 'catalog_v4_data.py'
+      - 'catalog_rules_v4.py'
+      - 'assembly_catalog_graph.py'
+      - 'tools/build_closed_loop.py'
+      - 'tools/install_closed_loop.py'
+      - 'tests/test_closed_loop.py'
+      - '.github/workflows/validate-closed-loop.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: closed-loop-catalogue-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pyinstaller beautifulsoup4 lxml
+      - name: Restore retained manufacturer research
+        uses: actions/download-artifact@v4
+        with:
+          name: closed-loop-manufacturer-evidence-pass2
+          run-id: 51285228192
+          github-token: ${{ github.token }}
+          path: research_scan
+      - name: Build database and persistent unfinished frontier
+        shell: pwsh
+        run: |
+          if (-not (Test-Path data/harness_parts_db.seed-v3.xlsx)) {
+            Copy-Item data/harness_parts_db.xlsx data/harness_parts_db.seed-v3.xlsx
+          }
+          python tools/build_closed_loop.py --research research_scan
+          if ($LASTEXITCODE -ne 0) { throw 'Closed-loop database build failed' }
+          python tools/install_closed_loop.py
+          if ($LASTEXITCODE -ne 0) { throw 'Closed-loop integration failed' }
+          python -m compileall -q *.py tools tests
+          if ($LASTEXITCODE -ne 0) { throw 'Python compilation failed' }
+      - name: Regression tests including all researched interfaces
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | Tee-Object tests-closed-loop.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
+      - name: Build Windows executables
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean HarnessCheck.spec
+          if ($LASTEXITCODE -ne 0) { throw 'Windowed build failed' }
+          $env:HC_CONSOLE = '1'
+          python -m PyInstaller --noconfirm --distpath dist-console --workpath build-console HarnessCheck.spec
+          if ($LASTEXITCODE -ne 0) { throw 'Console build failed' }
+      - name: Executable and PDF regression smoke tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force smoke-v4 | Out-Null
+          Copy-Item dist-console/HarnessCheck.exe smoke-v4/
+          Push-Location smoke-v4
+          .\HarnessCheck.exe --selftest | Tee-Object self.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Selftest failed' }
+          .\HarnessCheck.exe db 'RT06122SNH' 'SS12A1T' | Tee-Object am-contact.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Amphenol contact lookup failed' }
+          .\HarnessCheck.exe db 'RT06122SNH' 'RT0B-12CG-NS1' | Tee-Object am-back.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Amphenol backshell lookup failed' }
+          .\HarnessCheck.exe db 'H16BN-T4-F' 'H16B-TSH-RO-M40' | Tee-Object te-frame.txt
+          if ($LASTEXITCODE -ne 0) { throw 'TE frame lookup failed' }
+          .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object pdf.txt
+          if ($LASTEXITCODE -ne 0) { throw 'PDF fixture review failed' }
+          Pop-Location
+          foreach ($f in 'am-contact.txt','am-back.txt','te-frame.txt') {
+            if (-not (Select-String -Path "smoke-v4/$f" -Pattern 'V4_' -Quiet)) { throw "Missing researched relationship in $f" }
+          }
+          if ((Select-String -Path smoke-v4/pdf.txt -Pattern 'Part list 읽기: 품목 12행').Count -ne 2) { throw 'Part List extraction regression' }
+      - name: Save database, source and audit even if a later publish fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SEMES-closed-loop-v4-reviewed
+          path: |
+            data/harness_parts_db.xlsx
+            data/harness_parts_db.closed_loop.json
+            data/harness_parts_db.frontier.json
+            *.py
+            tools/*.py
+            tests/test_*.py
+            tests-closed-loop.txt
+            smoke-v4/*.txt
+      - name: Verify protected source files and commit validated output
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code aa19f111ff92c2cc2d342c1ce5d8da93b3fa7e5f -- numberbox.py partlist.py coordinates.py pdf_viewer.py assembly.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/harness_parts_db.xlsx data/harness_parts_db.seed-v3.xlsx data/harness_parts_db.closed_loop.json data/harness_parts_db.frontier.json etch_db.py review.py apppaths.py HarnessCheck.spec README.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'Install researched closed-loop DB and scoped interface checks'
+            git push origin HEAD:closed-loop-catalog-v4-20261223
+          fi
+          git rev-parse HEAD > validated-commit.txt
+      - name: Package validated application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release-v4 | Out-Null
+          Copy-Item dist/HarnessCheck.exe release-v4/
+          Copy-Item dist-console/HarnessCheck.exe release-v4/HarnessCheck-console.exe
+          Copy-Item README.md release-v4/
+          Copy-Item data/harness_parts_db.xlsx release-v4/
+          Copy-Item data/harness_parts_db.closed_loop.json release-v4/
+          Copy-Item validated-commit.txt release-v4/
+          Compress-Archive -Path release-v4/* -DestinationPath HarnessCheck-closed-loop-v4.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HarnessCheck-closed-loop-v4-validated
+          path: HarnessCheck-closed-loop-v4.zip

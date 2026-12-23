@@ -1,87 +1,74 @@
-# main 에 올릴 때마다 윈도우용 HarnessCheck.exe 를 만들어
-#  - 이 실행(Actions) 결과의 Artifacts 와
-#  - Releases 의 'latest' (HarnessCheck-windows.zip) 에 올린다.
 name: Build Windows exe
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: write
-
+concurrency:
+  group: harnesscheck-main-release
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-
+          python-version: '3.12'
       - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt pyinstaller
-
-      - name: Test Etch DB loader and compatibility
-        run: python -m unittest discover -s tests -p "test_etch_db.py" -v
-
-      - name: Test assembly group display and scrolling
-        run: python -m unittest discover -s tests -p "test_assembly_display.py" -v
-
-      - name: Test manufacturer compatibility catalogue
-        run: python -m unittest discover -s tests -p "test_catalog_v3.py" -v
-
-      - name: Build exe
-        run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
-
-      - name: Smoke test (DB 읽기)
+        run: python -m pip install -r requirements.txt pyinstaller beautifulsoup4 lxml
+      - name: Test workbook, compatibility, grouping and display
         shell: pwsh
         run: |
-          $env:HC_CONSOLE = "1"
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
+      - name: Build executable
+        run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
+      - name: Build console executable and smoke test
+        shell: pwsh
+        run: |
+          $env:HC_CONSOLE = '1'
           python -m PyInstaller --noconfirm --distpath dist-console --workpath build-console HarnessCheck.spec
+          if ($LASTEXITCODE -ne 0) { throw 'Console build failed' }
           New-Item -ItemType Directory -Force smoke | Out-Null
-          Copy-Item dist-console\HarnessCheck.exe smoke\
+          Copy-Item dist-console/HarnessCheck.exe smoke/
           Push-Location smoke
-          $env:PYTHONIOENCODING = "utf-8"
-          .\HarnessCheck.exe db "1-1827863-1" "1827572-2" | Tee-Object -FilePath out.txt
-          if ($LASTEXITCODE -ne 0) { throw "Etch DB lookup failed" }
-          .\HarnessCheck.exe db "39012040" "39-00-0038" | Tee-Object -FilePath molex.txt
-          if ($LASTEXITCODE -ne 0) { throw "Molex lookup failed" }
-          .\HarnessCheck.exe --selftest | Tee-Object -FilePath self.txt
-          .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object -FilePath xl.txt
+          .\HarnessCheck.exe --selftest | Tee-Object self.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Selftest failed' }
+          .\HarnessCheck.exe db 'RT06122SNH' 'SS12A1T' | Tee-Object rt.txt
+          if ($LASTEXITCODE -ne 0) { throw 'RT lookup failed' }
+          .\HarnessCheck.exe db 'H16BN-T4-F' 'H16B-TSH-RO-M40' | Tee-Object te.txt
+          if ($LASTEXITCODE -ne 0) { throw 'TE lookup failed' }
+          .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object pdf.txt
+          if ($LASTEXITCODE -ne 0) { throw 'PDF review failed' }
           Pop-Location
-          if (-not (Select-String -Path smoke\out.txt -Pattern "schema=etch_v2" -Quiet)) { throw "smoke test failed (db schema)" }
-          if (-not (Select-String -Path smoke\out.txt -Pattern "C028" -Quiet)) { throw "smoke test failed (TE exclusion)" }
-          if (-not (Select-String -Path smoke\molex.txt -Pattern "MXR|V3_" -Quiet)) { throw "smoke test failed (Molex relation)" }
-          if (-not (Select-String -Path smoke\self.txt -Pattern "dnd=ok" -Quiet)) { throw "smoke test failed (drag and drop)" }
-          if ((Select-String -Path smoke\xl.txt -Pattern "Part list").Count -lt 2) { throw "smoke test failed (excel pdf)" }
-
+          if (-not (Select-String smoke/self.txt -Pattern 'dnd=ok' -Quiet)) { throw 'DnD failure' }
+          if (-not (Select-String smoke/rt.txt -Pattern 'V4_' -Quiet)) { throw 'Missing RT relationship' }
+          if (-not (Select-String smoke/te.txt -Pattern 'V4_' -Quiet)) { throw 'Missing TE relationship' }
+          if ((Select-String smoke/pdf.txt -Pattern 'Part list 읽기: 품목 12행').Count -ne 2) { throw 'Part List extraction regression' }
       - name: Package
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force pkg | Out-Null
-          Copy-Item dist\HarnessCheck.exe pkg\
-          Copy-Item dist-console\HarnessCheck.exe pkg\HarnessCheck-console.exe
-          Copy-Item README.md pkg\
-          Compress-Archive -Path pkg\* -DestinationPath HarnessCheck-windows.zip -Force
-
+          Copy-Item dist/HarnessCheck.exe pkg/
+          Copy-Item dist-console/HarnessCheck.exe pkg/HarnessCheck-console.exe
+          Copy-Item README.md pkg/
+          Compress-Archive -Path pkg/* -DestinationPath HarnessCheck-windows.zip -Force
       - uses: actions/upload-artifact@v4
         with:
           name: HarnessCheck-windows
           path: HarnessCheck-windows.zip
-
-      - name: Publish release 'latest'
+      - name: Publish latest
         if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then exit 0; fi
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest HarnessCheck-windows.zip \
-            --target "$GITHUB_SHA" \
-            --title "HarnessCheck 최신 (${GITHUB_SHA::7})" \
-            --notes "main ${GITHUB_SHA::7} 에서 자동으로 만든 윈도우용 실행 파일. 압축을 풀고 HarnessCheck.exe 를 실행하세요."
+          gh release create latest HarnessCheck-windows.zip --target "$GITHUB_SHA" --title "HarnessCheck latest (${GITHUB_SHA::7})" --notes "Manufacturer-backed scoped compatibility and persistent research frontier. See README and database research queue for unverified items."

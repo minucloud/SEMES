@@ -1,0 +1,107 @@
+name: Validate and prepare manufacturer catalogue v3
+on:
+  push:
+    branches: [compat-catalog-v3-20261223]
+permissions:
+  contents: write
+concurrency:
+  group: manufacturer-catalog-v3-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: Generate researched catalogue
+        run: python tools/enrich_catalog.py
+      - name: Integrate scoped mechanical verdicts
+        run: |
+          python tools/install_catalog_v3.py
+          python tools/finish_catalog_v3.py
+      - name: Check idempotency and compile
+        shell: pwsh
+        run: |
+          $before = (Get-FileHash data/harness_parts_db.xlsx -Algorithm SHA256).Hash
+          python tools/enrich_catalog.py
+          if ($LASTEXITCODE -ne 0) { throw "rebuild failed" }
+          if ((Get-FileHash data/harness_parts_db.xlsx -Algorithm SHA256).Hash -ne $before) { throw "catalog rebuild not idempotent" }
+          python tools/install_catalog_v3.py
+          if ($LASTEXITCODE -ne 0) { throw "patch not idempotent" }
+          python tools/finish_catalog_v3.py
+          if ($LASTEXITCODE -ne 0) { throw "final patch not idempotent" }
+          python -m compileall -q .
+      - name: Regression tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Build Windows executables
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean HarnessCheck.spec
+          if ($LASTEXITCODE -ne 0) { throw "windowed build failed" }
+          $env:HC_CONSOLE = "1"
+          python -m PyInstaller --noconfirm --distpath dist-console --workpath build-console HarnessCheck.spec
+          if ($LASTEXITCODE -ne 0) { throw "console build failed" }
+      - name: Executable smoke tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force smoke | Out-Null
+          Copy-Item dist-console/HarnessCheck.exe smoke/
+          Push-Location smoke
+          .\HarnessCheck.exe --selftest | Tee-Object self.txt
+          if ($LASTEXITCODE -ne 0) { throw "selftest failed" }
+          .\HarnessCheck.exe db "1827587-2" "1-1827864-8" | Tee-Object te.txt
+          if ($LASTEXITCODE -ne 0) { throw "TE lookup failed" }
+          .\HarnessCheck.exe db "1-1827863-1" "1827572-2" | Tee-Object prohibited.txt
+          if ($LASTEXITCODE -ne 0) { throw "prohibition lookup failed" }
+          .\HarnessCheck.exe db "39012040" "39-00-0038" | Tee-Object molex.txt
+          if ($LASTEXITCODE -ne 0) { throw "Molex lookup failed" }
+          .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object pdf.txt
+          if ($LASTEXITCODE -ne 0) { throw "PDF review failed" }
+          Pop-Location
+          if (-not (Select-String smoke/te.txt -Pattern 'V3_TE_D1200_CONTACT' -Quiet)) { throw "requested TE relation absent" }
+          if (-not (Select-String smoke/prohibited.txt -Pattern 'C028|V3_TE_D1100_L_REJECT' -Quiet)) { throw "D1100 exception absent" }
+          if (-not (Select-String smoke/molex.txt -Pattern 'V3_M_MINI_F' -Quiet)) { throw "Molex relationship absent" }
+          if (-not (Select-String smoke/self.txt -Pattern 'dnd=ok' -Quiet)) { throw "DnD failed" }
+          if ((Select-String smoke/pdf.txt -Pattern 'Part list').Count -lt 2) { throw "Part List smoke failed" }
+      - name: Verify protected detection files and commit prepared files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code c0caea1188c4cde37b9d2ef4a1e164584d8bb501 -- numberbox.py partlist.py coordinates.py pdf_viewer.py assembly.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/harness_parts_db.xlsx data/harness_parts_db.audit.json etch_db.py review.py review_app.py harness_check.py HarnessCheck.spec apppaths.py README.md tests/test_etch_db.py tests/test_assembly_display.py .github/workflows/build-windows.yml
+          if ! git diff --cached --quiet; then
+            git commit -m 'Install verified manufacturer compatibility catalogue and scoped verdicts'
+            git push origin HEAD:compat-catalog-v3-20261223
+          fi
+          git rev-parse HEAD > validated-commit.txt
+      - name: Package validated release candidate
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release-candidate | Out-Null
+          Copy-Item dist/HarnessCheck.exe release-candidate/
+          Copy-Item dist-console/HarnessCheck.exe release-candidate/HarnessCheck-console.exe
+          Copy-Item README.md release-candidate/
+          Copy-Item data/harness_parts_db.xlsx release-candidate/
+          Copy-Item data/harness_parts_db.audit.json release-candidate/
+          Copy-Item validated-commit.txt release-candidate/
+          Compress-Archive -Path release-candidate/* -DestinationPath HarnessCheck-catalog-v3.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HarnessCheck-catalog-v3-validated
+          path: |
+            HarnessCheck-catalog-v3.zip
+            data/harness_parts_db.xlsx
+            data/harness_parts_db.audit.json
+            validated-commit.txt
+            smoke/*.txt

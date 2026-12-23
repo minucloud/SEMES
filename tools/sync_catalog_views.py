@@ -10,8 +10,9 @@ from openpyxl import load_workbook
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from catalog_v3_data import catalog
 from catalog_rules_v3 import normalized_fact
-from tools.enrich_catalog import S, META, rows, headers, norm, extend_headers, append, cache_formulas
+from tools.enrich_catalog import MASTER, FACTS, REL, META, rows, headers, norm, extend_headers, append, cache_formulas
 
+S = {2: MASTER, 8: FACTS, 9: REL}
 VIEW_VERSION = '2026-12-23.catalog-views-1'
 
 

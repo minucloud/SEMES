@@ -25,6 +25,7 @@ KINDS = {
     "THERMOCOUPLE_CONNECTOR": "열전대 커넥터", "THERMOCOUPLE_CONTACT": "열전대 컨택트",
     "RF_CONNECTOR": "RF 커넥터", "HV_CONNECTOR": "고전압 커넥터",
     "CABLE": "케이블", "RF_CABLE": "RF 케이블",
+    "BACKSHELL": "백쉘", "TOOL": "공구", "SEAL": "실/마개",
 }
 CONNECTOR_KINDS = {"커넥터", "인서트"}
 WIRE_TARGETS = CONNECTOR_KINDS | {"컨택트", "링단자", "페룰", "열전대 컨택트"}
@@ -172,6 +173,7 @@ class EtchCatalog:
         if "27_버전정보" in workbook.sheetnames:
             version = dict((r.get("key"), r.get("value")) for r in read_rows(workbook, "27_버전정보", ("key", "value")))
             self.catalog_version = version.get("catalog_version", "unknown")
+            self.closed_loop_version = version.get("closed_loop_version", "not-installed")
 
     def add_alias(self, part, value):
         if value:
@@ -273,6 +275,10 @@ class EtchCatalog:
                     rule = next((r for r in self.relations if r.get("relation_type") == "REJECTS_PLATING_MIX" and r.get("catalog_decision") == "NG" and r.get("source_url")), None)
                     if rule:
                         return "ng", [self._relation_reason(rule)]
+        from catalog_rules_v4 import evaluate_pair as evaluate_v4
+        scoped_v4 = evaluate_v4(self, a, b, context)
+        if scoped_v4 is not None:
+            return scoped_v4
         from catalog_rules_v3 import evaluate_pair
         scoped = evaluate_pair(self, a, b, context)
         if scoped is not None:

@@ -1,0 +1,31 @@
+{
+  "version": "2026-12-23.closed-loop-v4",
+  "seed_parts": 428,
+  "parts": 774,
+  "registry_nodes": 1112,
+  "staged_candidates": 338,
+  "added_parts": 346,
+  "facts": 5369,
+  "new_relationships": 778,
+  "relationships": 1503,
+  "fetched_urls": 870,
+  "fetch_statuses": {
+    "HTML_FETCHED": 454,
+    "HTTP_ERROR": 208,
+    "PDF_FETCHED": 181,
+    "ERROR": 27
+  },
+  "structured_product_pages": 291,
+  "candidate_relationships": 21000,
+  "pending_urls": 705,
+  "parts_with_conflicting_facts": 54,
+  "queue_states": {
+    "SOURCE_REQUIRED": 404,
+    "CONFLICT_REVIEW": 54,
+    "PARTIAL_SPECS": 461,
+    "SPEC_FIELDS_PRESENT": 193
+  },
+  "global_closure": "OPEN",
+  "approved_relation_dangling_endpoints": 0,
+  "formula_count": 1356
+}

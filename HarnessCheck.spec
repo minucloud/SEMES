@@ -15,7 +15,7 @@ a = Analysis(
     pathex=[],
     binaries=dnd_bins,
     datas=[(os.path.join("data", "harness_parts_db.xlsx"), "data"), (os.path.join("data", "harness_parts_db_legacy.xlsx"), "data"), ("coordinates.py", ".")] + dnd_datas,
-    hiddenimports=["review_app", "pdf_coord_picker", "review", "partsdb", "etch_db", "catalog_rules_v3", "assembly", "digikey", "coordio", "openpyxl",
+    hiddenimports=["review_app", "pdf_coord_picker", "review", "partsdb", "etch_db", "catalog_rules_v3", "catalog_rules_v4", "assembly_catalog_graph", "assembly", "digikey", "coordio", "openpyxl",
                    "excel_pdf", "olefile"] + dnd_hidden,
     hookspath=[],
     runtime_hooks=[],

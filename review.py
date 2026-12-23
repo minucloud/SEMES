@@ -584,7 +584,9 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     # 판정 대상은 기존과 동일하게 실제 맞닿은 네모 쌍만 사용한다.
     # 화면/표의 행 단위만 연결된 전체 묶음으로 통일한다.
     pair_results = {g: [] for g in range(1, len(groups) + 1)}
-    for i, j in sorted(pairs, key=lambda p: (group_of[p[0]], p)):
+    from assembly_catalog_graph import select_pairs
+    evaluated_pairs = select_pairs(getattr(pdb, "etch", None), refs, groups, pairs)
+    for i, j in sorted(evaluated_pairs, key=lambda p: (group_of[p[0]], p)):
         a, b = refs[i], refs[j]
         if a.no not in spec_by_no or b.no not in spec_by_no:
             st, why = "unknown", ["part list에 없는 번호라 사양을 알 수 없음"]
@@ -609,7 +611,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
                     f"{ref.part.manufacturer} — {ref.part.description}" if ref.part else
                     ref.error or "DB 등록/품번 확인 필요")
             group_details.append(f"부품 {slots[i]}: {name} — {info}")
-        group_details.extend(["", "맞닿은 부품 쌍별 판정 근거"])
+        group_details.extend(["", "제조사 지정 관계 및 인접 부품 판정 근거"])
         short_reasons = []
         for i, j, pair_st, why in checks:
             title = f"{slots[i]} ↔ {slots[j]}: {_assembly_part_name(refs[i])} ↔ {_assembly_part_name(refs[j])} — {label[pair_st]}"
@@ -629,7 +631,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     in_wire = [r for i, r in enumerate(refs) if i in group_of and r.wire]
     need_dk = [r for i, r in enumerate(refs) if i in group_of and not r.db and not r.wire and r.spec]
     details = [
-        f"붙어 있는 네모 묶음 {len(groups)}개, 맞닿은 부품 쌍 {len(pairs)}개",
+        f"붙어 있는 네모 묶음 {len(groups)}개, 도면 인접 쌍 {len(pairs)}개, 실제 평가 관계 {len(evaluated_pairs)}개",
         f"묶음 판정: 체결 가능 {group_counts['ok']} / 체결 불가 {group_counts['ng']} / 확인 필요 {group_counts['unknown']}",
         f"쌍별 판정: 체결 가능 {counts['ok']} / 체결 불가 {counts['ng']} / 확인 필요 {counts['unknown']}",
         "상세 표에서 묶음 행을 선택하면 전체 부품과 맞닿은 쌍의 판정 근거가 표시됩니다.",
@@ -666,7 +668,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
 
     return CheckResult(status, summary, details=details, overlays=overlays,
                        table=TableData(columns, rows, row_ovs, row_details),
-                       data={"groups": groups, "pairs": pairs, "refs": refs, "pair_results": pair_results})
+                       data={"groups": groups, "pairs": pairs, "refs": refs, "pair_results": pair_results, "evaluated_pairs": evaluated_pairs})
 
 
 @check("부품 DB 품번·사양 확인")
@@ -705,6 +707,9 @@ def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
             found += 1
             conflict = pdb.etch.check_thread_annotation(part, code)
             state = "표기 충돌" if conflict else "DB 등록"
+            research_state = part.get("research_state_v4", "")
+            if not conflict and research_state:
+                state = {"SOURCE_REQUIRED": "등록 / 사양 미확인", "CONFLICT_REVIEW": "등록 / 사양 충돌", "PARTIAL_SPECS": "등록 / 사양 일부 확인", "SPEC_FIELDS_PRESENT": "등록 / 필수 필드 확인"}.get(research_state, state)
             reason = conflict or part.summary
         else:
             wire = pdb.find_wire(code, kind)

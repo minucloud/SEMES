@@ -170,6 +170,8 @@ class PartRef:
     error: str = ""            # Digi-Key 조회 오류
     db: DbPart | None = None   # 내장 부품 DB(data/harness_parts_db.xlsx)에서 찾은 부품
     wire: partsdb.Wire | None = None   # 내장 전선 DB(Wires 시트)에서 찾은 전선
+    maker: str = ""                  # Part List MAKER
+    part_type: str = ""              # Part List TYPE (전선과 핀의 AWG 주석 구분)
 
     @property
     def label(self) -> str:
@@ -183,6 +185,33 @@ class PartRef:
 def check_pair_offline(a: PartRef, b: PartRef) -> tuple[str, list[str]] | None:
     """내장 부품 DB로 판정. 판정 근거가 없으면 None (→ Digi-Key 규칙으로 넘어감)."""
     d = partsdb.db()
+    d.load()
+    if d.error:
+        return "unknown", [d.error]
+    if d.etch is not None:
+        from etch_db import wire_inputs
+        rejected = d.etch.exclusions(a.db, b.db, a.spec, b.spec, a.maker, b.maker)
+        if rejected:
+            return rejected
+        if a.db and b.db:
+            return d.check_pair(a.db, b.db)
+        for x, y in ((a, b), (b, a)):
+            if x.db is None:
+                continue
+            values = wire_inputs(y.spec, y.part_type)
+            if values is None:
+                continue
+            if x.db.kind == "글랜드":
+                od = values["cable_od"]
+                if od is not None:
+                    return d.etch.check_cable_od(x.db, od)
+                return "unknown", ["글랜드는 실제 케이블 완성 외경이 필요합니다. AWG·도체 단면적·개별 피복 외경과 다릅니다."]
+            if any(values[k] is not None for k in ("awg", "sq", "insulation")):
+                result = d.etch.check_wire(x.db, awg=values["awg"], sq=values["sq"],
+                                           insulation=values["insulation"], source=y.spec)
+                if result:
+                    return result
+        return "unknown", ["Etch DB에 정확한 품번 또는 판정 근거 없음. Digi-Key 자동 추정/같은 시리즈 OK 사용 안 함."]
     if a.db and b.db:
         return d.check_pair(a.db, b.db)
     for x, y in ((a, b), (b, a)):

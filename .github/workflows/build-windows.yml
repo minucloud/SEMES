@@ -26,6 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
 
+      - name: Test Etch DB loader and compatibility
+        run: python -m unittest discover -s tests -p "test_etch_db.py" -v
+
       - name: Build exe
         run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
 
@@ -38,11 +41,16 @@ jobs:
           Copy-Item dist-console\HarnessCheck.exe smoke\
           Push-Location smoke
           $env:PYTHONIOENCODING = "utf-8"
-          .\HarnessCheck.exe db "09 33 016 2602" "09 33 016 2702" | Tee-Object -FilePath out.txt
+          .\HarnessCheck.exe db "1-1827863-1" "1827572-2" | Tee-Object -FilePath out.txt
+          if ($LASTEXITCODE -ne 0) { throw "Etch DB lookup failed" }
+          .\HarnessCheck.exe db "39012040" "39-00-0038" | Tee-Object -FilePath molex.txt
+          if ($LASTEXITCODE -ne 0) { throw "Molex lookup failed" }
           .\HarnessCheck.exe --selftest | Tee-Object -FilePath self.txt
           .\HarnessCheck.exe review ..\tests\data\multi_pdf.xlsx | Tee-Object -FilePath xl.txt
           Pop-Location
-          if (-not (Select-String -Path smoke\out.txt -Pattern "R01" -Quiet)) { throw "smoke test failed (db)" }
+          if (-not (Select-String -Path smoke\out.txt -Pattern "schema=etch_v2" -Quiet)) { throw "smoke test failed (db schema)" }
+          if (-not (Select-String -Path smoke\out.txt -Pattern "C028" -Quiet)) { throw "smoke test failed (TE exclusion)" }
+          if (-not (Select-String -Path smoke\molex.txt -Pattern "MXR" -Quiet)) { throw "smoke test failed (Molex relation)" }
           if (-not (Select-String -Path smoke\self.txt -Pattern "dnd=ok" -Quiet)) { throw "smoke test failed (drag and drop)" }
           if ((Select-String -Path smoke\xl.txt -Pattern "Part list").Count -lt 2) { throw "smoke test failed (excel pdf)" }
 

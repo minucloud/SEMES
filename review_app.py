@@ -472,7 +472,7 @@ class DbLookup(tk.Toplevel):
         d = partsdb.db()
         d.load()
         n_w = sum(len(v) for v in d.wires.values())
-        self._write(d.error or f"내장 DB: 부품 {len(d.parts)}개, 전선 {n_w}개\n{d.path}")
+        self._write(d.error or f"내장 DB ({d.schema}): 부품 {len(d.parts)}개, 전선 본 DB {n_w}개\n{d.path}\nEtch v2에서는 구 전선 DB는 참고 조회 전용입니다.")
 
     def _write(self, text):
         self.out.configure(state="normal")
@@ -508,7 +508,7 @@ class DbLookup(tk.Toplevel):
             lines.append(f"B: {b}\n   → {self._describe(rb)}")
             r = check_pair_offline(ra, rb)
             if r:
-                label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "판정 불가"}[r[0]]
+                label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}[r[0]]
                 lines.append(f"\n판정: {label}")
                 lines += [f"  - {w}" for w in r[1]]
             else:

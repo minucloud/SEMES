@@ -509,30 +509,38 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
 
     # 번호 → Specification
     no_col, spec_col = _no_column(table.header), _spec_column(table.header)
-    spec_by_no = {}
+    spec_by_no, maker_by_no, type_by_no = {}, {}, {}
+    maker_col = next((i for i, name in enumerate(table.header) if name.strip().upper() in ("MAKER", "MANUFACTURER", "제조사")), None)
+    type_col = next((i for i, name in enumerate(table.header) if name.strip().upper() in ("TYPE", "종류")), None)
     for row in table.rows:
         cells = list(row.values())
         no = norm_no(cells[no_col]) if no_col < len(cells) else ""
         if no:
             spec_by_no[no] = cells[spec_col] if spec_col is not None and spec_col < len(cells) else " ".join(cells)
+            maker_by_no[no] = cells[maker_col] if maker_col is not None and maker_col < len(cells) else ""
+            type_by_no[no] = cells[type_col] if type_col is not None and type_col < len(cells) else ""
 
     pairs = adjacent_pairs(boxes)
     groups = groups_from_pairs(len(boxes), pairs)
     group_of = {i: gi for gi, g in enumerate(groups, 1) for i in g}
     if not groups:
+        if pdb.schema == "etch_v2" or pdb.error:
+            return CheckResult("warn", "조립 묶음 없음 — 체결 검도 미실행", details=[pdb.error or "맞닿은 번호 네모가 없으므로 부품 호환을 판정하지 않았습니다."])
         return CheckResult("ok", "서로 붙어 있는 번호 네모가 없습니다 (조립 묶음 없음).")
 
     # 묶음에 들어 있는 부품만: 내장 부품 DB에서 먼저 찾고, 없으면 Digi-Key 에서 조회
     refs, dk_error = [], ""
     for i, b in enumerate(boxes):
         spec = spec_by_no.get(b.number, "")
-        ref = PartRef(b.number, spec, None)
+        ref = PartRef(b.number, spec, None, maker=maker_by_no.get(b.number, ""), part_type=type_by_no.get(b.number, ""))
         if i in group_of and spec:
-            ref.db = pdb.find(spec)
+            ref.db = pdb.find(spec, ref.maker)
             if not ref.db:
-                ref.wire = pdb.find_wire(spec)          # 'UL1007 AWG22' 같은 전선 표기
+                ref.wire = pdb.find_wire(spec, ref.part_type)          # 'UL1007 AWG22' 같은 전선 표기
         if ref.db or ref.wire or i not in group_of or not spec:
             pass
+        elif pdb.schema == "etch_v2" or pdb.error:
+            ref.error = "Etch DB에 품번 없음 또는 DB 오류 — 제조사 확인 필요 (오프라인 모드)"
         elif dk.configured and not dk_error:
             try:
                 ref.part = dk.find_part(spec)
@@ -546,7 +554,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
 
     rows, row_ovs, overlays = [], [], []
     counts = {"ok": 0, "ng": 0, "unknown": 0}
-    label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "판정 불가"}
+    label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}
     color = {"ok": "#2f9e44", "ng": "#e03131", "unknown": "#e67700"}
     group_status = {}
     for i, j in sorted(pairs, key=lambda p: (group_of[p[0]], p)):
@@ -567,7 +575,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         r = union_rect([boxes[i].rect for i in members]) + (-4, -4, 4, 4)
         overlays.append(Overlay(pn, r, color[group_status.get(g, "ok")], 2, f"묶음 {g}"))
 
-    not_found = sorted({r.no for i, r in enumerate(refs) if i in group_of and r.part is None and r.db is None and r.wire is None and not r.error},
+    not_found = sorted({r.no for i, r in enumerate(refs) if i in group_of and r.part is None and r.db is None and r.wire is None},
                        key=lambda s: (len(s), s))
     in_db = [r for i, r in enumerate(refs) if i in group_of and r.db]
     in_wire = [r for i, r in enumerate(refs) if i in group_of and r.wire]
@@ -579,9 +587,11 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     if pdb.error:
         details.append(pdb.error)
     else:
-        details.append(f"내장 부품 DB({os.path.basename(pdb.path)}, 부품 {len(pdb.parts)}개·전선 {sum(len(v) for v in pdb.wires.values())}개)에서 "
-                       f"찾은 부품 {len(in_db)}개, 전선 {len(in_wire)}개, 없어서 Digi-Key 로 넘긴 부품 {len(need_dk)}개")
-    if need_dk and not dk.configured and counts["unknown"]:
+        details.append(f"내장 부품 DB({os.path.basename(pdb.path)}, {pdb.schema}, 부품 {len(pdb.parts)}개·전선 {sum(len(v) for v in pdb.wires.values())}개)에서 "
+                       f"찾은 부품 {len(in_db)}개, 전선 참고 {len(in_wire)}개, 미등록 {len(need_dk)}개")
+    if pdb.schema == "etch_v2":
+        details.append("Etch DB v2: 제조사 조건부 관계는 확인 필요, 금지 관계는 NG. 회로 핀맵·전류·전압·온도·공차 입력 없이는 전기적 합격 판정하지 않습니다.")
+    elif need_dk and not dk.configured and counts["unknown"]:
         details.append("내장 DB에 없는 부품은 Digi-Key API 키가 없어 조회하지 않았습니다. "
                        "DIGIKEY_CLIENT_ID / DIGIKEY_CLIENT_SECRET 환경 변수를 설정하세요 (digikey.py 설명 참고).")
     if dk_error:
@@ -603,7 +613,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
 
     if counts["ng"]:
         status, summary = "fail", f"체결 불가 {counts['ng']}쌍이 있습니다."
-    elif need_dk and not dk.configured and counts["unknown"]:
+    elif pdb.schema != "etch_v2" and need_dk and not dk.configured and counts["unknown"]:
         status, summary = "warn", f"조립 묶음 {len(groups)}개 — 내장 DB에 없는 부품이 있고 Digi-Key API 키가 없어 일부 확인 못 함"
     elif dk_error:
         status, summary = "warn", "Digi-Key 조회 오류로 사양 확인을 마치지 못했습니다."
@@ -615,6 +625,56 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     return CheckResult(status, summary, details=details, overlays=overlays,
                        table=TableData(["묶음", "부품 A", "부품 B", "판정", "사유"], rows, row_ovs),
                        data={"groups": groups, "pairs": pairs, "refs": refs})
+
+
+@check("부품 DB 품번·사양 확인")
+def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
+    """Part List 전체에서 품번/제조사/사양 주석을 확인 (조립 묶음과 별개)."""
+    pdb = partsdb.db()
+    pdb.load()
+    if pdb.error:
+        return CheckResult("warn", "부품 DB 읽기 실패", details=[pdb.error])
+    if pdb.schema != "etch_v2":
+        return CheckResult("warn", "구 DB 사용 중 — Etch DB v2 품목 검토 미실행",
+                           details=["활성 DB 파일: " + pdb.path])
+    pl = ctx.results.get(PART_LIST)
+    if not pl or not pl.data:
+        return CheckResult("warn", "Part List를 읽지 못해 DB 품목 확인 불가")
+    table = pl.data
+    spec_col = _spec_column(table.header)
+    if spec_col is None:
+        return CheckResult("warn", "Specification 열을 찾지 못했습니다.")
+    no_col = _no_column(table.header)
+    maker_col = next((i for i, name in enumerate(table.header)
+                      if name.strip().upper() in ("MAKER", "MANUFACTURER", "제조사")), None)
+    type_col = next((i for i, name in enumerate(table.header)
+                     if name.strip().upper() in ("TYPE", "종류")), None)
+    rows, overlays = [], []
+    page = ctx.page(PART_LIST_KEY).number
+    found = 0
+    for index, row in enumerate(table.rows):
+        cells = list(row.values())
+        get = lambda i: str(cells[i] or "") if i is not None and i < len(cells) else ""
+        code, maker, kind, no = get(spec_col), get(maker_col), get(type_col), get(no_col)
+        if not code.strip():
+            continue
+        part = pdb.find(code, maker)
+        if part:
+            found += 1
+            conflict = pdb.etch.check_thread_annotation(part, code)
+            state = "표기 충돌" if conflict else "등록 / 승인 미확인"
+            reason = conflict or part.summary
+        else:
+            wire = pdb.find_wire(code, kind)
+            state = "전선 참고" if wire else "미등록 / 확인 필요"
+            reason = wire.summary if wire else "정확한 품번·제조사/별칭 확인 필요"
+        rows.append([no, kind, code, maker, state, reason])
+        overlays.append(Overlay(page, table.row_rects[index], "#e67700", 1, state)
+                        if index < len(table.row_rects) else None)
+    return CheckResult("warn", f"DB 식별 {found}/{len(rows)}행 — 미확인 사양·사내 승인 확인 필요",
+                       details=["품목 식별과 카탈로그 참고값은 최종 체결/전기적 합격 판정이 아닙니다.",
+                                "제조사 자료와 적용조건을 각 행에서 확인하세요."],
+                       table=TableData(["No.", "TYPE", "SPECIFICATION", "MAKER", "상태", "사양/근거"], rows, overlays))
 
 
 # ---------------------------------------------------------------------

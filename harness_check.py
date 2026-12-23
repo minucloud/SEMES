@@ -26,7 +26,7 @@ def db_cli(specs):
     d.load()
     if d.error:
         sys.exit(d.error)
-    print(f"{d.path}: 부품 {len(d.parts)}개, 전선 {sum(len(v) for v in d.wires.values())}개")
+    print(f"{d.path}: schema={d.schema}, 부품 {len(d.parts)}개, 전선 {sum(len(v) for v in d.wires.values())}개")
     refs = []
     for i, spec in enumerate(specs[:2]):
         ref = PartRef("AB"[i], spec, None, db=d.find(spec))
@@ -42,7 +42,7 @@ def db_cli(specs):
     if len(refs) == 2:
         r = check_pair_offline(*refs)
         if r:
-            print("  판정:", {"ok": "체결 가능", "ng": "체결 불가", "unknown": "판정 불가"}[r[0]])
+            print("  판정:", {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}[r[0]])
             for w in r[1]:
                 print("   -", w)
         else:
@@ -89,7 +89,9 @@ def main(argv=None):
             dnd = f"없음 ({e})"
         d = partsdb.db()
         d.load()
-        print(f"selftest: excel=ok dnd={dnd} parts={len(d.parts)} wires={sum(len(v) for v in d.wires.values())}")
+        if d.error or not d.parts:
+            sys.exit(d.error or "부품 DB 비어 있음")
+        print(f"selftest: excel=ok dnd={dnd} schema={d.schema} parts={len(d.parts)} wires={sum(len(v) for v in d.wires.values())}")
         return
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)

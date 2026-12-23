@@ -7,7 +7,9 @@ data/harness_parts_db.xlsx 를 읽어서, 인터넷 없이 부품 조립/체결 
   - 엑셀이 원본입니다. 부품을 추가하거나 고치려면 엑셀 시트에 행을 넣고 저장하면 됩니다.
     (프로그램을 다시 켜거나 F5 로 다시 검토하면 바뀐 내용이 반영됩니다.)
   - 다른 위치의 엑셀을 쓰려면 환경 변수 HARNESS_PARTS_DB 에 파일 경로를 넣으세요.
-  - 읽는 시트: Inserts, Connectors, Contacts, Hoods_Housings, Glands, Others, Size_Map, Compat_Pairs, Wires
+  - Etch DB v2: 02_품목마스터, 04~08 사양, 09_호환관계, 19_원문매핑, 22_Molex품번대조.
+  - 아래 구 DB 규칙은 legacy 스키마에서만 사용한다.
+  - 구 DB 읽는 시트: Inserts, Connectors, Contacts, Hoods_Housings, Glands, Others, Size_Map, Compat_Pairs, Wires
     (1행 = 열 이름(영문), 2행 = 한글 설명, 3행부터 데이터)
 
 판정 순서 (두 부품 A, B)
@@ -34,7 +36,7 @@ from __future__ import annotations
 import math
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import apppaths
 
@@ -168,6 +170,18 @@ class DbPart:
     @property
     def summary(self) -> str:
         r, bits = self.row, [self.kind, self.series]
+        if r.get("_etch_v2"):
+            bits.extend(f"{label}={r[k]}" for k, label in (
+                ("positions", "극수"), ("pitch_mm", "피치 mm"), ("contact_gender", "접점"),
+                ("wire_awg_set", "AWG"), ("wire_min_mm2", "최소 mm²"), ("wire_max_mm2", "최대 mm²"),
+                ("insulation_min_mm", "최소 피복 OD mm"), ("insulation_max_mm", "최대 피복 OD mm"),
+                ("thread", "나사"), ("clamp_min_mm", "최소 케이블 OD mm"), ("clamp_max_mm", "최대 케이블 OD mm"),
+                ("catalog_current_A", "카탈로그 전류 A"), ("catalog_voltage_V", "카탈로그 전압 V"),
+                ("temp_max_C", "온도 상한 ℃"), ("plating", "도금"), ("evidence_status", "근거"),
+                ("engineering_approval", "사내 승인"), ("catalog_url", "제조사 자료"),
+                ("application_catalog_url", "적용 카탈로그"), ("mandatory_missing", "미확인 사양"),
+                ("remarks", "주의")) if r.get(k) not in (None, ""))
+            return ", ".join(str(v) for v in bits if v)
         for k in ("name", "size", "gender", "contact_series", "thread", "locking_system", "description"):
             if r.get(k):
                 bits.append(f"{k}={r[k]}")
@@ -203,6 +217,17 @@ class PartsDb:
         self.error = ""
         self._mtime = None
         self._patterns: list[tuple[str, re.Pattern]] = []
+        self.schema = "legacy"
+        self.etch = None
+        self._legacy_reference = None
+
+    def _clear(self):
+        self.parts, self.pairs, self.size_accept = {}, {}, {}
+        self.wires, self.wire_parts = {}, {}
+        self._patterns, self._wire_patterns = [], []
+        self.etch = None
+        self.schema = "unknown"
+        self._mtime = None
 
     # ---------------- 읽기 ----------------
     @property
@@ -215,7 +240,7 @@ class PartsDb:
             mtime = os.path.getmtime(self.path)
         except OSError:
             self.error = f"내장 부품 DB 파일이 없습니다: {self.path}"
-            self.parts.clear()
+            self._clear()
             return
         if not force and self._mtime == mtime:
             return
@@ -227,10 +252,21 @@ class PartsDb:
         try:
             wb = load_workbook(self.path, read_only=True, data_only=True)
         except Exception as e:                       # noqa: BLE001
+            self._clear()
             self.error = f"내장 부품 DB를 열지 못했습니다: {e}"
             return
         parts, pairs, accept, wires, wparts = {}, {}, {}, {}, {}
+        self._clear()
         try:
+            from etch_db import MASTER, EtchCatalog
+            if MASTER in wb.sheetnames:
+                self.etch = EtchCatalog(wb, DbPart)
+                self.parts = self.etch.parts
+                self.schema = "etch_v2"
+                self._mtime, self.error = mtime, ""
+                return
+            if not any(s in wb.sheetnames for s in SHEETS):
+                raise PartsDbError("지원하지 않는 DB 시트 구조입니다.")
             for sheet in SHEETS:
                 if sheet not in wb.sheetnames:
                     continue
@@ -265,8 +301,13 @@ class PartsDb:
                     pn = norm_code(row.get("pn_norm"))
                     if pn:
                         wparts[pn] = w
+        except Exception as e:
+            self._clear()
+            self.error = f"DB 구조/데이터 오류: {e}"
+            return
         finally:
             wb.close()
+        self.schema = "legacy"
         self.parts, self.pairs, self.size_accept, self.wires, self.wire_parts = parts, pairs, accept, wires, wparts
         self._wire_patterns = [(k, _key_pattern(k)) for k in sorted(wparts, key=len, reverse=True)]
         self._patterns = [(k, _key_pattern(k)) for k in sorted(parts, key=lambda k: len(re.sub(r"[^0-9A-Z]", "", k)), reverse=True)
@@ -274,7 +315,7 @@ class PartsDb:
         self._mtime, self.error = mtime, ""
 
     # ---------------- 부품 찾기 ----------------
-    def find(self, spec: str) -> DbPart | None:
+    def find(self, spec: str, manufacturer: str = "") -> DbPart | None:
         """
         Specification 글자에서 DB 품번을 찾는다.
           1) 글자 전체(공백 제거·대문자)가 품번과 같으면 그 부품
@@ -284,6 +325,8 @@ class PartsDb:
              - 품번 앞뒤가 다른 글자/숫자에 붙어 있으면 인정하지 않음
         """
         self.load()
+        if self.etch is not None:
+            return self.etch.find(spec, manufacturer)
         key = norm_code(spec)
         if not key or not self.parts:
             return None
@@ -295,7 +338,7 @@ class PartsDb:
                 return self.parts[k]
         return None
 
-    def find_wire(self, spec: str) -> Wire | None:
+    def find_wire(self, spec: str, part_type: str = "") -> Wire | None:
         """
         Specification 의 전선 표기로 Wires 시트의 전선을 찾는다.
           1) 카탈로그 품번 (예: 일산 'A2404C-026044') → 그 제품 (외경까지 정확)
@@ -306,6 +349,24 @@ class PartsDb:
         형식 표기(UL1007, MTW …)도 품번도 없으면 None (AWG 만 있는 표기는 assembly.wire_size 가 처리).
         """
         self.load()
+        if self.schema == "etch_v2":
+            # 구 DB는 조회용으로만 보존한다. v2 판정에는 이 추정값을 사용하지 않는다.
+            from etch_db import wire_inputs
+            path = os.path.join(os.path.dirname(os.path.abspath(self.path)), "harness_parts_db_legacy.xlsx")
+            if not os.path.isfile(path):
+                return None
+            if self._legacy_reference is None or self._legacy_reference.path != path:
+                self._legacy_reference = PartsDb(path)
+            old = self._legacy_reference
+            old.load()
+            if old.error or old.schema != "legacy":
+                return None
+            if wire_inputs(spec, part_type) is None and norm_code(spec) not in old.wire_parts:
+                return None
+            hit = old.find_wire(spec)
+            if hit:
+                return replace(hit, note="구 DB 참고값 (v2 자동 판정 미사용); " + hit.note)
+            return None
         key = norm_code(spec)
         if key in self.wire_parts:
             return self.wire_parts[key]
@@ -378,6 +439,8 @@ class PartsDb:
 
     def check_pair(self, a: DbPart, b: DbPart) -> tuple[str, list[str]]:
         """반환: ('ok' | 'ng' | 'unknown', [사유])"""
+        if self.etch is not None:
+            return self.etch.check_pair(a, b)
         v = self.pairs.get((a.pn, b.pn))
         if v:
             verdict, why, rule = v
@@ -466,6 +529,10 @@ class PartsDb:
 
     def check_wire(self, part: DbPart, sq: float, src: str) -> tuple[str, list[str]] | None:
         """컨택트/인서트 적용 전선 범위 ↔ 전선 규격(mm²) [R04/R05]"""
+        if self.etch is not None:
+            if "AWG" in str(src).upper() or "환산" in str(src):
+                return "unknown", ["Etch DB: AWG 환산값은 제조사 mm² 범위 판정에 사용하지 않습니다."]
+            return self.etch.check_wire(part, sq=sq, source=src)
         if part.kind not in ("컨택트", "인서트", "커넥터"):
             return None
         lo, hi = _num(part.get("wire_min_mm2")), _num(part.get("wire_max_mm2"))
@@ -478,6 +545,8 @@ class PartsDb:
 
     def check_cable_od(self, gland: DbPart, od: float, src: str, od_max: float | None = None) -> tuple[str, list[str]] | None:
         """글랜드 고정 범위 ↔ 케이블 외경(mm) [R09]. od_max 를 주면 외경 범위(od~od_max)로 판정."""
+        if self.etch is not None:
+            return self.etch.check_cable_od(gland, od, od_max)
         if gland.kind != "글랜드":
             return None
         lo, hi = _num(gland.get("clamp_min_mm")), _num(gland.get("clamp_max_mm"))
@@ -505,6 +574,8 @@ def _key_pattern(key: str) -> re.Pattern:
 
 
 def _rows(ws):
+    if hasattr(ws, "reset_dimensions"):
+        ws.reset_dimensions()
     it = ws.iter_rows(values_only=True)
     try:
         header = [str(h).strip() if h is not None else "" for h in next(it)]

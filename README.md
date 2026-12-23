@@ -1,10 +1,22 @@
-# autodebug
+# SEMES HarnessCheck
 
 하네스 도면 PDF 검토 프로그램.
 
+## Etch Harness DB v2 (Molex 포함)
+
+`data/harness_parts_db.xlsx`는 Etch_Harness_Design_DB_v2_Molex.xlsx의 원본 그대로입니다 (230품목·63개 호환 관계). 구 DB는 `data/harness_parts_db_legacy.xlsx`에 보존했습니다. EXE 최초 실행 시 기존 구 형식의 DB는 `harness_parts_db_before_v2.xlsx` 등 고유 이름으로 백업한 뒤 v2로 교체합니다. 이미 v2인 파일과 알 수 없는 형식은 덮어쓰지 않습니다. 파일 잠금·쓰기권한 문제로 교체되지 않으면 새 폴더에서 실행하세요. `HARNESS_PARTS_DB`로 지정한 DB는 자동 마이그레이션하지 않습니다.
+
+- v2는 4행 영문 헤더, 품목 ID/제조사/품번, 원문 매핑, 제조사 출처, 호환 관계를 읽습니다. 실제 품번·접미사를 보존하고 공식 Molex 별칭을 지원합니다. Part List MAKER와 TYPE을 판정에 사용합니다.
+- 제조사 금지 관계는 NG, 조건부 허용/미확인은 확인 필요. 피치·극수 등 검증된 동일 계열 제약, 정확한 AWG 집합/mm² 범위, 개별 피복 OD, 글랜드 완성 케이블 OD 범위를 비교합니다. v2에서는 Digi-Key 자동 추정과 같은 계열 자동 OK를 하지 않습니다.
+- v2에는 기존 Wires 카탈로그와 같은 상세 전선 제품 데이터가 없습니다. 구 DB 전선 조회는 참고값으로 표시하며 v2 판정에는 사용하지 않습니다. 실제 전선 품번/피복·완성 외경/전류 조건을 수집해야 합니다. 회로의 실제 전압·전류·온도/동시 통전·핀맵·안전 승인 없이는 전기적 합격을 판정하지 않습니다.
+- DB 조회에서 카탈로그 사양, 출처 URL, 승인 상태와 미확인 사양이 표시됩니다. `python harness_check.py db "39012040" "39-00-0038"`로 확인할 수 있습니다.
+- Part List 전체의 품번/제조사 등록 여부, 확인 필요 사양 및 DDK 나사 주석 충돌을 별도 검토 항목에 표시합니다.
+- `python -m unittest discover -s tests -p "test_etch_db.py" -v`로 실제 번들 v2 DB, 구 DB 참고 조회, 마이그레이션과 판정 규칙을 검증합니다.
+
+
 ## HarnessCheck — 하나로 묶은 프로그램 (윈도우 실행 파일)
 
-도면 검토 화면, 좌표 수집기, 내장 부품·전선 DB(커넥터·인서트·후드·컨택트·글랜드 1,756개 + 일산전선 전선 2,848개)를 하나로 묶었습니다.
+도면 검토 화면, 좌표 수집기, Etch Harness DB v2 및 구 전선 참고 DB를 하나로 묶었습니다.
 
 **받기**: GitHub 저장소의 **Releases → latest → `HarnessCheck-windows.zip`** (main 에 올릴 때마다 자동으로 새로 만들어짐).
 압축을 풀고 `HarnessCheck.exe` 를 실행하면 됩니다. 파이썬을 설치할 필요가 없습니다.
@@ -111,11 +123,12 @@ python review.py 도면폴더            # 폴더 안 PDF 전부
 |---|---|---|
 | Part list 읽기 | 제목 줄부터 위로 표를 찾아 품목 행을 읽음 | `part list` |
 | Part list 번호 ↔ 도면 번호 네모 | part list 위쪽(도면 영역)에서 숫자가 든 네모 칸을 찾아 part list No.와 양방향 대조 (도면에 없는 번호 / part list에 없는 번호) | `part list` (도면 영역은 자동) |
-| 부품 조립/체결 사양 | 서로 붙어 있는 번호 네모(=조립 부품)마다 Specification의 품번을 **내장 부품 DB에서 먼저** 찾아 판정하고, DB에 없는 부품만 Digi-Key에서 찾아 판정 (크기, 컨택트 계열, 잠금 방식, 입구 나사, 적용 전선 범위, 케이블 외경 / Digi-Key: 체결 부품 목록, 시리즈, 피치, 핀 수) | 자동 |
+| 부품 조립/체결 사양 | 맞닿은 번호 네모의 품번·제조사 및 도면 기재 사양을 v2 호환관계/제조사 근거로 검토. 금지·확인된 불일치는 NG, 조건부/미확인은 확인 필요 | 자동 |
+| 부품 DB 품번·사양 확인 | Part List 전체 품목 조회·미등록·주석 충돌·출처 확인 | `part list` |
 
-### 내장 부품 DB (인터넷 없이 체결 판정)
+### 구 DB 설명 (legacy 참고 / 별도 지정 시에만 기존 판정 사용)
 
-`data/harness_parts_db.xlsx` 를 프로그램이 직접 읽습니다. 엑셀이 원본이라 부품을 추가·수정하고 저장하면 다음 검토(F5)부터 반영됩니다.
+아래 영문 시트 및 판정 규칙은 `data/harness_parts_db_legacy.xlsx`를 `HARNESS_PARTS_DB`로 명시 지정한 경우에만 적용되는 기존 모드입니다. 기본 v2 검도에는 이 규칙을 적용하지 않습니다.
 
 | 시트 | 내용 |
 |---|---|
@@ -139,7 +152,7 @@ python review.py 도면폴더            # 폴더 안 PDF 전부
   각 행에 출처와 신뢰도(A 제품 페이지 확인 / B 카탈로그 추출 / C 추론 / D 제3자)가 있습니다.
 - 품번 찾기는 공백·`-`·`.` 차이와 Molex 10자리 표기 앞의 0을 무시합니다 (`39-01-2040` = `0039012040`).
 
-### Digi-Key API 키 설정 (부품 조립/체결 사양 검토용)
+### Digi-Key API 키 설정 (구 DB 모드에서만 사용, v2는 오프라인)
 
 1. https://developer.digikey.com 무료 가입 → Organization/App 생성 (Production)
 2. App에서 **ProductInformation V4** API 구독

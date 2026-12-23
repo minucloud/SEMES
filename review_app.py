@@ -19,7 +19,7 @@ import subprocess
 import sys
 import tempfile
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox, ttk, font as tkfont
 
 import pymupdf
 
@@ -140,8 +140,10 @@ class ReviewApp(_Base):
         bottom = ttk.Frame(right, padding=4)
         self.detail_title = tk.StringVar(value="상세")
         ttk.Label(bottom, textvariable=self.detail_title, font=("", 10, "bold")).pack(anchor="w")
-        tframe = ttk.Frame(bottom)
-        tframe.pack(fill=tk.BOTH, expand=True)
+        detail_panes = ttk.PanedWindow(bottom, orient=tk.VERTICAL)
+        detail_panes.pack(fill=tk.BOTH, expand=True)
+        tframe = ttk.Frame(detail_panes)
+        detail_panes.add(tframe, weight=3)
         self.table = ttk.Treeview(tframe, show="headings")
         tv = ttk.Scrollbar(tframe, orient=tk.VERTICAL, command=self.table.yview)
         th = ttk.Scrollbar(tframe, orient=tk.HORIZONTAL, command=self.table.xview)
@@ -153,10 +155,21 @@ class ReviewApp(_Base):
         tframe.columnconfigure(0, weight=1)
         self.table.bind("<<TreeviewSelect>>", self._on_row_select)
 
-        self.details = tk.Text(bottom, height=8, wrap="word", font=("Consolas", 9), relief=tk.FLAT,
+        # 표와 판정 근거의 높이도 경계선을 끌어 조절할 수 있다.
+        dframe = ttk.Frame(detail_panes, padding=(0, 4, 0, 0))
+        detail_panes.add(dframe, weight=2)
+        self.details = tk.Text(dframe, height=8, wrap="none", font=("Consolas", 9), relief=tk.FLAT,
                                background="#f8f9fa")
-        self.details.pack(fill=tk.X, pady=(4, 0))
-        self.details.configure(state="disabled")
+        dv = ttk.Scrollbar(dframe, orient=tk.VERTICAL, command=self.details.yview)
+        dh = ttk.Scrollbar(dframe, orient=tk.HORIZONTAL, command=self.details.xview)
+        self.details.configure(yscrollcommand=dv.set, xscrollcommand=dh.set, state="disabled")
+        self.details.grid(row=0, column=0, sticky="nsew")
+        dv.grid(row=0, column=1, sticky="ns")
+        dh.grid(row=1, column=0, sticky="ew")
+        dframe.rowconfigure(0, weight=1)
+        dframe.columnconfigure(0, weight=1)
+        self._bind_detail_pan(self.table)
+        self._bind_detail_pan(self.details)
         right.add(bottom, weight=2)
 
         self._apply_type_ui()
@@ -294,11 +307,47 @@ class ReviewApp(_Base):
             return
         self.detail_title.set(f"상세 — {r.name}")
         self._fill_table(r.table)
+        self._write_details([r.summary, "", *r.details])
+        self.viewer.set_highlights(r.overlays[:1])
+
+    def _write_details(self, lines):
         self.details.configure(state="normal")
         self.details.delete("1.0", tk.END)
-        self.details.insert(tk.END, "\n".join([r.summary, ""] + r.details))
+        self.details.insert(tk.END, "\n".join(str(line) for line in lines))
         self.details.configure(state="disabled")
-        self.viewer.set_highlights(r.overlays[:1])
+        self.details.xview_moveto(0)
+        self.details.yview_moveto(0)
+
+    @staticmethod
+    def _bind_detail_pan(widget):
+        """가운데 마우스 버튼을 누른 채 끌면 상세 표/텍스트를 좌우·상하 이동."""
+        start = {}
+
+        def press(event):
+            start.update(x=event.x, y=event.y, xview=widget.xview(), yview=widget.yview())
+            return "break"
+
+        def move(event):
+            if not start:
+                return "break"
+            for axis, current, extent, view in (
+                ("x", event.x, widget.winfo_width(), widget.xview_moveto),
+                ("y", event.y, widget.winfo_height(), widget.yview_moveto),
+            ):
+                lo, hi = start[axis + "view"]
+                visible = hi - lo
+                if 0 < visible < 1:
+                    total = max(1, extent) / visible
+                    view(max(0, min(1 - visible, lo - (current - start[axis]) / total)))
+            return "break"
+
+        def release(_event):
+            start.clear()
+            return "break"
+
+        widget.bind("<ButtonPress-2>", press)
+        widget.bind("<B2-Motion>", move)
+        widget.bind("<ButtonRelease-2>", release)
 
     def _fill_table(self, data):
         t = self.table
@@ -306,26 +355,53 @@ class ReviewApp(_Base):
         if not data:
             t["columns"] = ("info",)
             t.heading("info", text="")
-            t.column("info", width=300)
+            t.column("info", width=300, minwidth=60, stretch=False)
+            t.xview_moveto(0)
+            t.yview_moveto(0)
             return
         cols = ["#"] + [c or f"열{i + 1}" for i, c in enumerate(data.columns)]
         ids = [f"c{i}" for i in range(len(cols))]
         t["columns"] = ids
-        for cid, name in zip(ids, cols):
+        font = tkfont.Font(root=t, font=ttk.Style(t).lookup("Treeview", "font") or "TkDefaultFont")
+        # stretch=True이면 좁은 창에서 열들이 강제로 축소되어 가로 스크롤이
+        # 동작하지 않는 것처럼 보인다. 실제 내용 폭을 기준으로 열을 유지한다.
+        for index, (cid, name) in enumerate(zip(ids, cols)):
             t.heading(cid, text=name)
-            t.column(cid, width=40 if cid == "c0" else max(60, min(220, len(name) * 12)),
-                     anchor="center" if cid == "c0" else "w", stretch=cid != "c0")
+            if index == 0:
+                width = max(44, font.measure(str(len(data.rows))) + 20)
+            else:
+                width = max(76, font.measure(name) + 24)
+                cap = 720 if name in ("사유", "사양/근거") else 440
+                for row in data.rows:
+                    if index - 1 < len(row):
+                        width = max(width, min(cap, font.measure(str(row[index - 1])[:180]) + 24))
+                        if width >= cap:
+                            break
+            t.column(cid, width=width, minwidth=40,
+                     anchor="center" if index == 0 else "w", stretch=False)
         for i, row in enumerate(data.rows):
             t.insert("", tk.END, iid=str(i), values=[i + 1] + list(row))
+        t.xview_moveto(0)
+        t.yview_moveto(0)
 
     def _on_row_select(self, _e=None):
         r = self._current_result()
         sel = self.table.selection()
-        if not r or not r.table or not sel:
+        if not r or not r.table:
             return
-        idx = [int(s) for s in sel]
+        if not sel:
+            if r.table.row_details:
+                self._write_details([r.summary, "", *r.details])
+            return
+        idx = sorted(int(s) for s in sel)
         ovs = [r.table.row_overlays[i] for i in idx if i < len(r.table.row_overlays)]
         self.viewer.set_highlights(ovs)
+        if r.table.row_details:
+            lines = [r.summary, ""]
+            for i in idx:
+                if i < len(r.table.row_details):
+                    lines.extend([*r.table.row_details[i], ""])
+            self._write_details(lines)
 
     # =================================================================
     # 도면 종류 (하네스 / 특주 / 공수)

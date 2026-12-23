@@ -29,6 +29,9 @@ jobs:
       - name: Test Etch DB loader and compatibility
         run: python -m unittest discover -s tests -p "test_etch_db.py" -v
 
+      - name: Test assembly group display and scrolling
+        run: python -m unittest discover -s tests -p "test_assembly_display.py" -v
+
       - name: Build exe
         run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
 

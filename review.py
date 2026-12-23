@@ -91,6 +91,7 @@ class TableData:
     columns: list[str]
     rows: list[list[str]]
     row_overlays: list[Overlay | None] = field(default_factory=list)   # rows 와 같은 순서
+    row_details: list[list[str]] = field(default_factory=list)        # 선택한 행의 전체 판정 근거 (선택 사항)
 
 
 @dataclass
@@ -494,6 +495,27 @@ def _spec_column(header: list[str]) -> int | None:
     return None
 
 
+def _assembly_part_name(ref: PartRef) -> str:
+    """표시용 품번만 반환한다. 도면 번호는 내부 매핑/오류 진단에 계속 사용한다."""
+    if ref.db:
+        return str(ref.db.part_number)
+    if ref.wire:
+        return str(ref.wire.label)
+    if ref.part:
+        return str(ref.part.mpn)
+    return str(ref.spec or "품번 미확인").strip() or "품번 미확인"
+
+
+def _assembly_column_name(index: int) -> str:
+    """0부터 A, B, ..., Z, AA, AB ..."""
+    result = ""
+    n = index + 1
+    while n:
+        n, digit = divmod(n - 1, 26)
+        result = chr(ord("A") + digit) + result
+    return result
+
+
 @check(ASSEMBLY)
 def check_assembly(ctx: ReviewContext) -> CheckResult:
     pl, nb = ctx.results.get(PART_LIST), ctx.results.get(PART_NUMBERS)
@@ -552,11 +574,16 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
             ref.error = "내장 DB에 없고 Digi-Key API 키 없음"
         refs.append(ref)
 
-    rows, row_ovs, overlays = [], [], []
+    rows, row_ovs, overlays, row_details = [], [], [], []
     counts = {"ok": 0, "ng": 0, "unknown": 0}
+    group_counts = {"ok": 0, "ng": 0, "unknown": 0}
     label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}
     color = {"ok": "#2f9e44", "ng": "#e03131", "unknown": "#e67700"}
-    group_status = {}
+    severity = {"ok": 0, "unknown": 1, "ng": 2}
+
+    # 판정 대상은 기존과 동일하게 실제 맞닿은 네모 쌍만 사용한다.
+    # 화면/표의 행 단위만 연결된 전체 묶음으로 통일한다.
+    pair_results = {g: [] for g in range(1, len(groups) + 1)}
     for i, j in sorted(pairs, key=lambda p: (group_of[p[0]], p)):
         a, b = refs[i], refs[j]
         if a.no not in spec_by_no or b.no not in spec_by_no:
@@ -564,16 +591,37 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         else:
             st, why = check_pair(a, b)
         counts[st] += 1
-        g = group_of[i]
-        prev = group_status.get(g, "ok")
-        group_status[g] = "ng" if "ng" in (prev, st) else ("unknown" if "unknown" in (prev, st) else "ok")
-        rows.append([f"묶음 {g}", a.label, b.label, label[st], " / ".join(why)])
-        row_ovs.append(Overlay(pn, union_rect([boxes[i].rect, boxes[j].rect]) + (-3, -3, 3, 3),
-                               color[st], 3, f"{label[st]}"))
+        pair_results[group_of[i]].append((i, j, st, why))
 
+    max_parts = max(map(len, groups))
+    columns = ["묶음"] + [f"부품 {_assembly_column_name(i)}" for i in range(max_parts)] + ["판정", "사유"]
     for g, members in enumerate(groups, 1):
-        r = union_rect([boxes[i].rect for i in members]) + (-4, -4, 4, 4)
-        overlays.append(Overlay(pn, r, color[group_status.get(g, "ok")], 2, f"묶음 {g}"))
+        checks = pair_results[g]
+        st = max((x[2] for x in checks), key=severity.get, default="unknown")
+        group_counts[st] += 1
+        names = [_assembly_part_name(refs[i]) for i in members]
+        slots = {i: _assembly_column_name(k) for k, i in enumerate(members)}
+        group_details = [f"묶음 {g} — {len(members)}개 부품 / {len(checks)}개 체결 쌍",
+                         f"묶음 판정: {label[st]}", "", "부품 목록"]
+        for i, name in zip(members, names):
+            ref = refs[i]
+            info = (ref.db.summary if ref.db else ref.wire.summary if ref.wire else
+                    f"{ref.part.manufacturer} — {ref.part.description}" if ref.part else
+                    ref.error or "DB 등록/품번 확인 필요")
+            group_details.append(f"부품 {slots[i]}: {name} — {info}")
+        group_details.extend(["", "맞닿은 부품 쌍별 판정 근거"])
+        short_reasons = []
+        for i, j, pair_st, why in checks:
+            title = f"{slots[i]} ↔ {slots[j]}: {_assembly_part_name(refs[i])} ↔ {_assembly_part_name(refs[j])} — {label[pair_st]}"
+            group_details.append(title)
+            group_details.extend(f"  - {reason}" for reason in why)
+            short_reasons.append(f"{slots[i]}↔{slots[j]} {label[pair_st]}: " + " / ".join(why))
+        rows.append([f"묶음 {g}"] + names + [""] * (max_parts - len(names))
+                    + [label[st], " | ".join(short_reasons)])
+        row_details.append(group_details)
+        rect = union_rect([boxes[i].rect for i in members]) + (-4, -4, 4, 4)
+        overlays.append(Overlay(pn, rect, color[st], 2, f"묶음 {g}"))
+        row_ovs.append(Overlay(pn, rect, color[st], 3, f"묶음 {g}: {label[st]}"))
 
     not_found = sorted({r.no for i, r in enumerate(refs) if i in group_of and r.part is None and r.db is None and r.wire is None},
                        key=lambda s: (len(s), s))
@@ -582,7 +630,9 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     need_dk = [r for i, r in enumerate(refs) if i in group_of and not r.db and not r.wire and r.spec]
     details = [
         f"붙어 있는 네모 묶음 {len(groups)}개, 맞닿은 부품 쌍 {len(pairs)}개",
-        f"체결 가능 {counts['ok']} / 체결 불가 {counts['ng']} / 판정 불가 {counts['unknown']}",
+        f"묶음 판정: 체결 가능 {group_counts['ok']} / 체결 불가 {group_counts['ng']} / 확인 필요 {group_counts['unknown']}",
+        f"쌍별 판정: 체결 가능 {counts['ok']} / 체결 불가 {counts['ng']} / 확인 필요 {counts['unknown']}",
+        "상세 표에서 묶음 행을 선택하면 전체 부품과 맞닿은 쌍의 판정 근거가 표시됩니다.",
     ]
     if pdb.error:
         details.append(pdb.error)
@@ -600,31 +650,23 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         details.append("part list에서 Specification 열을 찾지 못해 행 전체 글자로 부품을 검색했습니다.")
     if not_found:
         details.append(f"내장 DB·Digi-Key에서 찾지 못한 번호: {', '.join(not_found)} (국내/사내 코드일 수 있음 → 엑셀에 추가하면 판정됨)")
-    for gi, g in enumerate(groups, 1):
-        details.append(f"묶음 {gi}: " + " + ".join(refs[i].label for i in g))
-    for i, r in enumerate(refs):
-        if i in group_of and r.db:
-            details.append(f"  No.{r.no}: [내장 DB] {r.db.label} — {r.db.summary}")
-        elif i in group_of and r.wire:
-            details.append(f"  No.{r.no}: [내장 전선 DB] {r.wire.label} — {r.wire.summary}")
-        elif i in group_of and r.part:
-            p = r.part
-            details.append(f"  No.{r.no}: {p.manufacturer} {p.mpn} — {p.category} — {p.description}  {p.url}")
+    for group_detail in row_details:
+        details.extend(["", *group_detail])
 
     if counts["ng"]:
-        status, summary = "fail", f"체결 불가 {counts['ng']}쌍이 있습니다."
+        status, summary = "fail", f"체결 불가 묶음 {group_counts['ng']}개 (불가 {counts['ng']}쌍)"
     elif pdb.schema != "etch_v2" and need_dk and not dk.configured and counts["unknown"]:
         status, summary = "warn", f"조립 묶음 {len(groups)}개 — 내장 DB에 없는 부품이 있고 Digi-Key API 키가 없어 일부 확인 못 함"
     elif dk_error:
         status, summary = "warn", "Digi-Key 조회 오류로 사양 확인을 마치지 못했습니다."
     elif counts["unknown"]:
-        status, summary = "warn", f"판정 불가 {counts['unknown']}쌍 — 직접 확인 필요"
+        status, summary = "warn", f"확인 필요 묶음 {group_counts['unknown']}개 ({counts['unknown']}쌍) — 직접 확인 필요"
     else:
         status, summary = "ok", f"조립 묶음 {len(groups)}개, 부품 {counts['ok']}쌍 모두 체결 가능합니다."
 
     return CheckResult(status, summary, details=details, overlays=overlays,
-                       table=TableData(["묶음", "부품 A", "부품 B", "판정", "사유"], rows, row_ovs),
-                       data={"groups": groups, "pairs": pairs, "refs": refs})
+                       table=TableData(columns, rows, row_ovs, row_details),
+                       data={"groups": groups, "pairs": pairs, "refs": refs, "pair_results": pair_results})
 
 
 @check("부품 DB 품번·사양 확인")

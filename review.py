@@ -577,7 +577,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     rows, row_ovs, overlays, row_details = [], [], [], []
     counts = {"ok": 0, "ng": 0, "unknown": 0}
     group_counts = {"ok": 0, "ng": 0, "unknown": 0}
-    label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}
+    label = {"ok": "기구호환 OK", "ng": "체결 불가", "unknown": "확인 필요"}
     color = {"ok": "#2f9e44", "ng": "#e03131", "unknown": "#e67700"}
     severity = {"ok": 0, "unknown": 1, "ng": 2}
 
@@ -640,7 +640,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         details.append(f"내장 부품 DB({os.path.basename(pdb.path)}, {pdb.schema}, 부품 {len(pdb.parts)}개·전선 {sum(len(v) for v in pdb.wires.values())}개)에서 "
                        f"찾은 부품 {len(in_db)}개, 전선 참고 {len(in_wire)}개, 미등록 {len(need_dk)}개")
     if pdb.schema == "etch_v2":
-        details.append("Etch DB v2: 제조사 조건부 관계는 확인 필요, 금지 관계는 NG. 회로 핀맵·전류·전압·온도·공차 입력 없이는 전기적 합격 판정하지 않습니다.")
+        details.append("Etch DB: 검증된 제조사 조합은 해당 기구 접속부에 한해 OK; 금지는 NG; 누락 조건은 확인 필요. 전선/압착, 전기 부하, 핀맵과 사내 승인은 별도 검토입니다.")
     elif need_dk and not dk.configured and counts["unknown"]:
         details.append("내장 DB에 없는 부품은 Digi-Key API 키가 없어 조회하지 않았습니다. "
                        "DIGIKEY_CLIENT_ID / DIGIKEY_CLIENT_SECRET 환경 변수를 설정하세요 (digikey.py 설명 참고).")
@@ -662,7 +662,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     elif counts["unknown"]:
         status, summary = "warn", f"확인 필요 묶음 {group_counts['unknown']}개 ({counts['unknown']}쌍) — 직접 확인 필요"
     else:
-        status, summary = "ok", f"조립 묶음 {len(groups)}개, 부품 {counts['ok']}쌍 모두 체결 가능합니다."
+        status, summary = "ok", f"조립 묶음 {len(groups)}개, 평가한 접속부 {counts['ok']}쌍 기구호환 OK (전기/공정 별도)."
 
     return CheckResult(status, summary, details=details, overlays=overlays,
                        table=TableData(columns, rows, row_ovs, row_details),
@@ -704,7 +704,7 @@ def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
         if part:
             found += 1
             conflict = pdb.etch.check_thread_annotation(part, code)
-            state = "표기 충돌" if conflict else "등록 / 승인 미확인"
+            state = "표기 충돌" if conflict else "DB 등록"
             reason = conflict or part.summary
         else:
             wire = pdb.find_wire(code, kind)

@@ -32,6 +32,9 @@ jobs:
       - name: Test assembly group display and scrolling
         run: python -m unittest discover -s tests -p "test_assembly_display.py" -v
 
+      - name: Test manufacturer compatibility catalogue
+        run: python -m unittest discover -s tests -p "test_catalog_v3.py" -v
+
       - name: Build exe
         run: python -m PyInstaller --noconfirm --clean HarnessCheck.spec
 
@@ -53,7 +56,7 @@ jobs:
           Pop-Location
           if (-not (Select-String -Path smoke\out.txt -Pattern "schema=etch_v2" -Quiet)) { throw "smoke test failed (db schema)" }
           if (-not (Select-String -Path smoke\out.txt -Pattern "C028" -Quiet)) { throw "smoke test failed (TE exclusion)" }
-          if (-not (Select-String -Path smoke\molex.txt -Pattern "MXR" -Quiet)) { throw "smoke test failed (Molex relation)" }
+          if (-not (Select-String -Path smoke\molex.txt -Pattern "MXR|V3_" -Quiet)) { throw "smoke test failed (Molex relation)" }
           if (-not (Select-String -Path smoke\self.txt -Pattern "dnd=ok" -Quiet)) { throw "smoke test failed (drag and drop)" }
           if ((Select-String -Path smoke\xl.txt -Pattern "Part list").Count -lt 2) { throw "smoke test failed (excel pdf)" }
 

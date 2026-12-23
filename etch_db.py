@@ -121,7 +121,8 @@ class EtchCatalog:
             if name and row.get("value") not in (None, ""):
                 self.facts[pid, name].append(row)
                 # Detail sheets do not expose every manufacturer field.
-                self.rows[pid].setdefault(name, row["value"])
+                if self.rows[pid].get(name) in (None, ""):
+                    self.rows[pid][name] = row["value"]
         for pid, row in self.rows.items():
             row["series"] = row.get("family")
             row["size"] = row.get("shell_size")
@@ -159,6 +160,18 @@ class EtchCatalog:
                 self.pairs[frozenset((ia, ib))].append(row)
         if not self.parts:
             raise ValueError("Etch DB 품목마스터가 비어 있습니다.")
+        alias_sheet = "25_공식품번별칭"
+        if alias_sheet in workbook.sheetnames:
+            for row in read_rows(workbook, alias_sheet, ("part_id", "alias", "identity_status", "source_url")):
+                if row.get("identity_status") == "CATALOG_ALIAS_CONFIRMED" and row.get("source_url"):
+                    pid = text(row.get("part_id"))
+                    if pid not in self.parts:
+                        raise ValueError("Official alias references unknown part: " + pid)
+                    self.add_alias(self.parts[pid], row.get("alias"))
+        self.catalog_version = "legacy-v2"
+        if "27_버전정보" in workbook.sheetnames:
+            version = dict((r.get("key"), r.get("value")) for r in read_rows(workbook, "27_버전정보", ("key", "value")))
+            self.catalog_version = version.get("catalog_version", "unknown")
 
     def add_alias(self, part, value):
         if value:
@@ -188,10 +201,12 @@ class EtchCatalog:
         """A field is usable for checking only when exact evidence agrees."""
         rows = [r for r in self.facts[part.pn, field]
                 if r.get("evidence_scope") in EXACT_SCOPES and r.get("source_url")]
-        values = {str(r["value"]) for r in rows}
+        from catalog_rules_v3 import normalized_fact
+        values = {normalized_fact(r["value"], field) for r in rows}
         if len(values) != 1:
             return None
-        return rows[0]["value"]
+        kind, value = next(iter(values))
+        return ",".join(map(str, value)) if kind == "awg" else value
 
     def _relation_reason(self, row):
         return (f"[{row.get('relation_id')}] {row.get('relation_type')}: "
@@ -246,7 +261,7 @@ class EtchCatalog:
                     break
         return ("ng", reasons) if reasons else None
 
-    def check_pair(self, a, b):
+    def check_pair(self, a, b, context=None):
         rejected = self.exclusions(a, b)
         if rejected:
             return rejected
@@ -258,6 +273,10 @@ class EtchCatalog:
                     rule = next((r for r in self.relations if r.get("relation_type") == "REJECTS_PLATING_MIX" and r.get("catalog_decision") == "NG" and r.get("source_url")), None)
                     if rule:
                         return "ng", [self._relation_reason(rule)]
+        from catalog_rules_v3 import evaluate_pair
+        scoped = evaluate_pair(self, a, b, context)
+        if scoped is not None:
+            return scoped
         matches = self.pairs.get(frozenset((a.pn, b.pn)), ())
         if matches:
             return "unknown", [self._relation_reason(r) for r in matches] + [

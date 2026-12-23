@@ -42,7 +42,7 @@ def db_cli(specs):
     if len(refs) == 2:
         r = check_pair_offline(*refs)
         if r:
-            print("  판정:", {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}[r[0]])
+            print("  판정:", {"ok": "기구호환 OK", "ng": "체결 불가", "unknown": "확인 필요"}[r[0]])
             for w in r[1]:
                 print("   -", w)
         else:

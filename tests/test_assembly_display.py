@@ -67,7 +67,7 @@ class GroupDisplayTests(unittest.TestCase):
         result, _ = self.run_group_check(ctx, [("ok", ["ok"]), ("unknown", ["review"]), ("ok", ["ok"])])
         self.assertEqual(result.status, "warn")
         self.assertEqual(result.table.rows[0][1:5], ["PN-A", "PN-A", "PN-C", "확인 필요"])
-        self.assertEqual(result.table.rows[1][4], "체결 가능")
+        self.assertEqual(result.table.rows[1][4], "기구호환 OK")
 
     def test_missing_number_remains_in_group(self):
         ctx = context()

@@ -1,0 +1,18 @@
+{
+  "catalog_version": "2026-12-23.compat-v3",
+  "original_parts": 230,
+  "parts": 428,
+  "added_candidates": 198,
+  "new_facts": 1827,
+  "facts": 2750,
+  "new_relationships": 662,
+  "relationships": 725,
+  "original_parts_with_positive_relationships": 104,
+  "original_parts_with_negative_only": 0,
+  "original_parts_no_relation": 126,
+  "spec_conflicts": 0,
+  "approval_scope": "MECHANICAL_INTERFACE_ONLY",
+  "electrical_approval": "NOT_ASSESSED",
+  "company_approval": "NOT_CHANGED",
+  "formula_count": 1010
+}

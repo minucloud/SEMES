@@ -584,7 +584,7 @@ class DbLookup(tk.Toplevel):
             lines.append(f"B: {b}\n   → {self._describe(rb)}")
             r = check_pair_offline(ra, rb)
             if r:
-                label = {"ok": "체결 가능", "ng": "체결 불가", "unknown": "확인 필요"}[r[0]]
+                label = {"ok": "기구호환 OK", "ng": "체결 불가", "unknown": "확인 필요"}[r[0]]
                 lines.append(f"\n판정: {label}")
                 lines += [f"  - {w}" for w in r[1]]
             else:

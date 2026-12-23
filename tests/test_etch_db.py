@@ -121,7 +121,7 @@ class EtchTests(unittest.TestCase):
         self.assertEqual(d.find("5558T", "MOLEX").part_number, "0039000040")
         self.assertEqual(d.find("39012040", "MOLEX").part_number, "0039012040")
         self.assertEqual(d.check_pair(d.find("1-1827863-1", "TE"), d.find("1827572-2", "TE"))[0], "ng")
-        self.assertEqual(d.check_pair(d.find("39012040", "MOLEX"), d.find("39-00-0038", "MOLEX"))[0], "unknown")
+        self.assertEqual(d.check_pair(d.find("39012040", "MOLEX"), d.find("39-00-0038", "MOLEX"))[0], "ok")
         self.assertEqual(d.find("5559-08P-210", "MOLEX").part_number, "0039012086")
         self.assertTrue(d.etch.check_thread_annotation(d.find("17JE-09H-1C-CF", "DDK"), "17JE-09H-1C-CF (M3 Bolt)"))
         self.assertTrue(Path(path.parent / "harness_parts_db_legacy.xlsx").is_file())

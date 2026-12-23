@@ -26,6 +26,8 @@ USER_FILES = ("coordinates.py", DB_REL, LEGACY_REL)
 # Exact hashes of the two previously distributed workbooks with Excel repair warnings.
 # Never replace a user-edited v2 workbook just because its sheet names match.
 REPAIR_DB_SHA256 = frozenset({
+    # Exact unedited clean-v2 distribution; user-modified copies are never replaced.
+    "40f06f837ab145da86a753bcbb12bd85168fbee3620d3b0e45ef675c163cdad9",
     "00a55aff5394e8a6f467c6644094f3f2c0079f695a391a4d17adda165514085b",
     "5a75a312bb369c2527d8f43360916eedb22d71073525bb70309dbb5f2c33cb06",
 })
@@ -64,6 +66,8 @@ def _migrate_legacy_db(source, destination):
     """Upgrade legacy or an exact shipped broken v2; preserve old bytes in a unique backup."""
     source, destination = Path(source), Path(destination)
     if _workbook_schema(source) != "etch_v2" or not destination.is_file():
+        return None
+    if hashlib.sha256(source.read_bytes()).digest() == hashlib.sha256(destination.read_bytes()).digest():
         return None
     old_schema = _workbook_schema(destination)
     backup_stem = "harness_parts_db_before_v2"

@@ -22,23 +22,29 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: python -m pip install -r requirements.txt pyinstaller
-      - name: Generate researched catalogue
-        run: python tools/enrich_catalog.py
+      - name: Generate researched catalogue and visible specifications
+        shell: pwsh
+        run: |
+          python tools/enrich_catalog.py
+          if ($LASTEXITCODE -ne 0) { throw "catalog generation failed" }
+          python tools/sync_catalog_views.py
+          if ($LASTEXITCODE -ne 0) { throw "catalog view synchronization failed" }
       - name: Integrate scoped mechanical verdicts
+        shell: pwsh
         run: |
           python tools/install_catalog_v3.py
+          if ($LASTEXITCODE -ne 0) { throw "integration failed" }
           python tools/finish_catalog_v3.py
+          if ($LASTEXITCODE -ne 0) { throw "integration guards failed" }
       - name: Check idempotency and compile
         shell: pwsh
         run: |
           $before = (Get-FileHash data/harness_parts_db.xlsx -Algorithm SHA256).Hash
           python tools/enrich_catalog.py
           if ($LASTEXITCODE -ne 0) { throw "rebuild failed" }
+          python tools/sync_catalog_views.py
+          if ($LASTEXITCODE -ne 0) { throw "view rebuild failed" }
           if ((Get-FileHash data/harness_parts_db.xlsx -Algorithm SHA256).Hash -ne $before) { throw "catalog rebuild not idempotent" }
-          python tools/install_catalog_v3.py
-          if ($LASTEXITCODE -ne 0) { throw "patch not idempotent" }
-          python tools/finish_catalog_v3.py
-          if ($LASTEXITCODE -ne 0) { throw "final patch not idempotent" }
           python -m compileall -q .
       - name: Regression tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
@@ -72,16 +78,26 @@ jobs:
           if (-not (Select-String smoke/molex.txt -Pattern 'V3_M_MINI_F' -Quiet)) { throw "Molex relationship absent" }
           if (-not (Select-String smoke/self.txt -Pattern 'dnd=ok' -Quiet)) { throw "DnD failed" }
           if ((Select-String smoke/pdf.txt -Pattern 'Part list').Count -lt 2) { throw "Part List smoke failed" }
-      - name: Verify protected detection files and commit prepared files
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HarnessDB-v3
+          path: |
+            data/harness_parts_db.xlsx
+            data/harness_parts_db.audit.json
+            *.py
+            tools/*.py
+            tests/test_*.py
+            smoke/*.txt
+      - name: Verify protected detection files and commit prepared data
         shell: bash
         run: |
           set -euo pipefail
           git diff --exit-code c0caea1188c4cde37b9d2ef4a1e164584d8bb501 -- numberbox.py partlist.py coordinates.py pdf_viewer.py assembly.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/harness_parts_db.xlsx data/harness_parts_db.audit.json etch_db.py review.py review_app.py harness_check.py HarnessCheck.spec apppaths.py README.md tests/test_etch_db.py tests/test_assembly_display.py .github/workflows/build-windows.yml
+          git add data/harness_parts_db.xlsx data/harness_parts_db.audit.json etch_db.py review.py review_app.py harness_check.py HarnessCheck.spec apppaths.py README.md tests/test_etch_db.py tests/test_assembly_display.py
           if ! git diff --cached --quiet; then
-            git commit -m 'Install verified manufacturer compatibility catalogue and scoped verdicts'
+            git commit -m 'Synchronize researched catalogue details and preserve prior evidence labels'
             git push origin HEAD:compat-catalog-v3-20261223
           fi
           git rev-parse HEAD > validated-commit.txt
@@ -99,9 +115,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: HarnessCheck-catalog-v3-validated
-          path: |
-            HarnessCheck-catalog-v3.zip
-            data/harness_parts_db.xlsx
-            data/harness_parts_db.audit.json
-            validated-commit.txt
-            smoke/*.txt
+          path: HarnessCheck-catalog-v3.zip

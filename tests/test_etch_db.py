@@ -112,6 +112,10 @@ class EtchTests(unittest.TestCase):
         self.assertFalse(d.error, d.error)
         self.assertTrue(d.parts)
         self.assertEqual(d.schema, "etch_v2")
+        from zipfile import ZipFile
+        with ZipFile(path) as z:
+            self.assertIsNone(z.testzip())
+            self.assertFalse(any(n.startswith(("xl/tables/", "xl/drawings/", "xl/comments/", "xl/charts/")) for n in z.namelist()))
         self.assertGreaterEqual(len(d.etch.relations), 63)
         self.assertGreaterEqual(len(d.parts), 230)
         self.assertEqual(d.find("5558T", "MOLEX").part_number, "0039000040")
@@ -150,6 +154,28 @@ class EtchTests(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), source.read_bytes())
             self.assertEqual(_workbook_schema(destination), "etch_v2")
             self.assertIsNone(_migrate_legacy_db(source, destination))
+
+    def test_migration_repairs_only_exact_shipped_v2(self):
+        import hashlib
+        from unittest.mock import patch
+        from openpyxl import load_workbook
+        from apppaths import _migrate_legacy_db
+        source = Path(__file__).resolve().parents[1] / "data" / "harness_parts_db.xlsx"
+        with tempfile.TemporaryDirectory() as folder:
+            destination = Path(folder) / "harness_parts_db.xlsx"
+            workbook = load_workbook(source)
+            workbook["02_품목마스터"]["R5"] = "user edit"
+            workbook.save(destination)
+            workbook.close()
+            old_bytes = destination.read_bytes()
+            self.assertIsNone(_migrate_legacy_db(source, destination))
+            self.assertEqual(destination.read_bytes(), old_bytes)
+            with patch("apppaths.REPAIR_DB_SHA256", {hashlib.sha256(old_bytes).hexdigest()}):
+                backup = _migrate_legacy_db(source, destination)
+                self.assertEqual(Path(backup).read_bytes(), old_bytes)
+                self.assertIn("before_repair", Path(backup).name)
+                self.assertEqual(destination.read_bytes(), source.read_bytes())
+                self.assertIsNone(_migrate_legacy_db(source, destination))
 
 
 if __name__ == "__main__":

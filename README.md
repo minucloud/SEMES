@@ -4,7 +4,7 @@
 
 ## Etch Harness DB v2 (Molex 포함)
 
-`data/harness_parts_db.xlsx`는 Etch_Harness_Design_DB_v2_Molex.xlsx의 원본 그대로입니다 (230품목·63개 호환 관계). 구 DB는 `data/harness_parts_db_legacy.xlsx`에 보존했습니다. EXE 최초 실행 시 기존 구 형식의 DB는 `harness_parts_db_before_v2.xlsx` 등 고유 이름으로 백업한 뒤 v2로 교체합니다. 이미 v2인 파일과 알 수 없는 형식은 덮어쓰지 않습니다. 파일 잠금·쓰기권한 문제로 교체되지 않으면 새 폴더에서 실행하세요. `HARNESS_PARTS_DB`로 지정한 DB는 자동 마이그레이션하지 않습니다.
+`data/harness_parts_db.xlsx`는 Etch Harness DB v2의 데이터와 수식을 보존한 Excel 호환 재작성본입니다 (230품목·63개 호환 관계). 기존 표/차트 및 셀 메모 객체를 제거하고 일반 필터와 `23_셀근거메모` 시트로 대체했습니다. 구 DB는 `data/harness_parts_db_legacy.xlsx`에 보존했습니다. EXE 최초 실행 시 기존 구 형식의 DB는 `harness_parts_db_before_v2.xlsx` 등 고유 이름으로 백업한 뒤 v2로 교체합니다. 이전에 배포된 Excel 복구 경고 v2 파일 두 종류는 파일 SHA-256이 정확히 일치하는 경우에만 `harness_parts_db_before_repair.xlsx` 등으로 백업 후 재작성본으로 교체합니다. 편집된 v2 파일과 알 수 없는 형식은 덮어쓰지 않습니다. 파일 잠금·쓰기권한 문제로 교체되지 않으면 새 폴더에서 실행하세요. `HARNESS_PARTS_DB`로 지정한 DB는 자동 마이그레이션하지 않습니다.
 
 - v2는 4행 영문 헤더, 품목 ID/제조사/품번, 원문 매핑, 제조사 출처, 호환 관계를 읽습니다. 실제 품번·접미사를 보존하고 공식 Molex 별칭을 지원합니다. Part List MAKER와 TYPE을 판정에 사용합니다.
 - 제조사 금지 관계는 NG, 조건부 허용/미확인은 확인 필요. 피치·극수 등 검증된 동일 계열 제약, 정확한 AWG 집합/mm² 범위, 개별 피복 OD, 글랜드 완성 케이블 OD 범위를 비교합니다. v2에서는 Digi-Key 자동 추정과 같은 계열 자동 OK를 하지 않습니다.

@@ -6,6 +6,7 @@
   처음 실행할 때 exe 옆으로 복사해 둔다. 이후로는 exe 옆 파일을 읽고 저장하므로
   엑셀을 고치거나 좌표를 다시 찍으면 그대로 반영된다.
 """
+import hashlib
 import os
 import shutil
 import sys
@@ -21,6 +22,13 @@ BUNDLE_DIR = getattr(sys, "_MEIPASS", APP_DIR)
 DB_REL = os.path.join("data", "harness_parts_db.xlsx")
 LEGACY_REL = os.path.join("data", "harness_parts_db_legacy.xlsx")
 USER_FILES = ("coordinates.py", DB_REL, LEGACY_REL)
+
+# Exact hashes of the two previously distributed workbooks with Excel repair warnings.
+# Never replace a user-edited v2 workbook just because its sheet names match.
+REPAIR_DB_SHA256 = frozenset({
+    "00a55aff5394e8a6f467c6644094f3f2c0079f695a391a4d17adda165514085b",
+    "5a75a312bb369c2527d8f43360916eedb22d71073525bb70309dbb5f2c33cb06",
+})
 
 
 def user_file(rel: str) -> str:
@@ -53,15 +61,26 @@ def _workbook_schema(path):
 
 
 def _migrate_legacy_db(source, destination):
-    """Only upgrade a known legacy workbook. Preserve the old bytes in a unique backup."""
+    """Upgrade legacy or an exact shipped broken v2; preserve old bytes in a unique backup."""
     source, destination = Path(source), Path(destination)
-    if _workbook_schema(source) != "etch_v2" or _workbook_schema(destination) != "legacy":
+    if _workbook_schema(source) != "etch_v2" or not destination.is_file():
+        return None
+    old_schema = _workbook_schema(destination)
+    backup_stem = "harness_parts_db_before_v2"
+    if old_schema == "etch_v2":
+        with ZipFile(source) as z:
+            if any(n.startswith(("xl/tables/", "xl/drawings/")) for n in z.namelist()):
+                return None
+        if hashlib.sha256(destination.read_bytes()).hexdigest() not in REPAIR_DB_SHA256:
+            return None
+        backup_stem = "harness_parts_db_before_repair"
+    elif old_schema != "legacy":
         return None
     # A custom environment path is handled separately by PartsDb.
     i = 0
     while True:
         suffix = "" if i == 0 else f"_{i}"
-        backup = destination.with_name("harness_parts_db_before_v2" + suffix + ".xlsx")
+        backup = destination.with_name(backup_stem + suffix + ".xlsx")
         try:
             with backup.open("xb") as out, destination.open("rb") as old:
                 shutil.copyfileobj(old, out)

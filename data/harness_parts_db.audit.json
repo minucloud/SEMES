@@ -14,5 +14,8 @@
   "approval_scope": "MECHANICAL_INTERFACE_ONLY",
   "electrical_approval": "NOT_ASSESSED",
   "company_approval": "NOT_CHANGED",
-  "formula_count": 1010
+  "formula_count": 1010,
+  "view_version": "2026-12-23.catalog-views-1",
+  "refreshed_master_records": 291,
+  "added_detail_rows": 203
 }

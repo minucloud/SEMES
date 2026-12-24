@@ -26,6 +26,8 @@ USER_FILES = ("coordinates.py", DB_REL, LEGACY_REL)
 # Exact hashes of the two previously distributed workbooks with Excel repair warnings.
 # Never replace a user-edited v2 workbook just because its sheet names match.
 REPAIR_DB_SHA256 = frozenset({
+    # Exact unedited pass3 distribution; preserve a backup on upgrade.
+    "f4dede874fef302cb79e61955e3c7a5f5e24d61f4854180283f5a8dc52ab2366",
     # Exact unedited v4 distribution; retain backup.
     "4b7968f5f9755e6f86932676edf5b886af4ae882de0a6b60ba57191d3e4a81b5",
     # Exact unedited v3 distribution only; edited user files are preserved.

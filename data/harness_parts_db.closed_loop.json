@@ -5,9 +5,9 @@
   "registry_nodes": 1280,
   "staged_candidates": 275,
   "added_parts": 577,
-  "facts": 8796,
-  "new_relationships": 948,
-  "relationships": 1673,
+  "facts": 8834,
+  "new_relationships": 999,
+  "relationships": 1724,
   "fetched_urls": 1456,
   "fetch_statuses": {
     "HTML_FETCHED": 884,
@@ -20,15 +20,18 @@
   "pending_urls": 587,
   "parts_with_conflicting_facts": 59,
   "queue_states": {
-    "SOURCE_REQUIRED": 341,
+    "SOURCE_REQUIRED": 339,
     "CONFLICT_REVIEW": 59,
-    "PARTIAL_SPECS": 668,
-    "SPEC_FIELDS_PRESENT": 212
+    "PARTIAL_SPECS": 667,
+    "SPEC_FIELDS_PRESENT": 215
   },
   "global_closure": "OPEN",
   "approved_relation_dangling_endpoints": 0,
-  "formula_count": 1587,
+  "formula_count": 1578,
   "normalized_added_facts": 2822,
   "corrected_categories": 251,
-  "affected_parts": 428
+  "affected_parts": 428,
+  "hmn_added_facts": 38,
+  "hmn_added_relationships": 51,
+  "hmn_assembly_version": "2026-12-24.hmn-assembly-1"
 }

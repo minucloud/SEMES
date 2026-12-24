@@ -1,7 +1,8 @@
 """Source-backed interface checks, not electrical or production approval."""
 import json
+import re
 from catalog_rules_v3 import _identity
-FIELDS={'CONTACT_FIT':('contact_gender',),'CONTACT_ELIGIBILITY':('contact_gender',),'MATING_INTERFACE':('positions','contact_gender'),'MATING_DECLARED':('shell_size','positions','contact_gender'),'FRAME_HOOD':('shell_size',),'BACKSHELL_FIT':('shell_size','rear_thread'),'MODULE_FRAME':('contact_gender',),'TOOL_SELECTION':()}
+FIELDS={'CONTACT_FIT':('contact_gender',),'CONTACT_ELIGIBILITY':('contact_gender',),'MATING_INTERFACE':('positions','contact_gender'),'MATING_DECLARED':('shell_size','positions','contact_gender'),'FRAME_HOOD':('shell_size',),'BACKSHELL_FIT':('shell_size','rear_thread'),'MODULE_FRAME':('contact_gender',),'TOOL_SELECTION':(),'DUMMY_FRAME':(),'GLAND_HOOD':()}
 LIMIT='이 판정은 지정 기구 접속부/적용 접점만 확인합니다. 실제 캐비티 배치, 전선·압착, 전압·전류·온도, 핀맵, 사내 승인은 별도입니다.'
 
 def evaluate_pair(cat,a,b,context=None):
@@ -22,6 +23,41 @@ def evaluate_pair(cat,a,b,context=None):
             if x is None or y is None:missing.append('필수 사양 없음: '+field);continue
             bad=x==y if scope in ('MATING_INTERFACE','MATING_DECLARED') and field=='contact_gender' else x!=y
             if bad:return 'ng',['접속부 사양 불일치: %s=%s / %s'%(field,x,y),why(r)]
+        if scope=='DUMMY_FRAME':
+            if {a.get('category'),b.get('category')}!={'INSERT','FRAME'}:
+                return 'unknown',['더미 모듈/프레임 분류 확인 필요',why(r)]
+            module,frame=(a,b) if a.get('category')=='INSERT' else (b,a)
+            role,rc=_identity(cat,module,'module_role')
+            slots,sc=_identity(cat,module,'module_slots')
+            cap,cc=_identity(cat,frame,'module_capacity')
+            if rc or sc or cc or role!='DUMMY' or slots is None or cap is None:
+                missing.append('더미 모듈/프레임 슬롯 사양 미확인')
+            elif not isinstance(slots,(int,float)) or not isinstance(cap,(int,float)) or slots<=0 or cap<=0:
+                missing.append('슬롯 수 사양 오류')
+            elif slots>cap:return 'ng',['프레임 슬롯 수 부족',why(r)]
+        if scope=='GLAND_HOOD':
+            if {a.get('category'),b.get('category')}!={'GLAND','HOOD'}:
+                return 'unknown',['글랜드/후드 분류 확인 필요',why(r)]
+            dimensions=[]
+            for p in (a,b):
+                nom=set();pitches=set();invalid=False
+                for field in ('thread','thread_nominal'):
+                    for fact in cat.facts.get((p.pn,field),()):
+                        if fact.get('evidence_scope') not in {'EXACT_PRODUCT','CATALOG_TABLE'} or not fact.get('source_url'):continue
+                        val=str(fact.get('value') or '').strip().upper()
+                        if not val:continue
+                        m=re.fullmatch(r'(M|PG)\s*(\d+(?:\.\d+)?)(?:\s*[X×*]\s*(\d+(?:\.\d+)?))?',val)
+                        if not m:invalid=True;continue
+                        nom.add((m[1],float(m[2])))
+                        if m[3]:pitches.add(float(m[3]))
+                if invalid or len(nom)!=1 or len(pitches)>1:
+                    missing.append('나사 사양 누락/충돌: '+p.part_number)
+                dimensions.append((next(iter(nom),None) if len(nom)==1 else None,next(iter(pitches),None) if len(pitches)==1 else None))
+            (x,xp),(y,yp)=dimensions
+            if x and y and x!=y:return 'ng',['글랜드/후드 나사 호칭 불일치',why(r)]
+            if xp is not None and yp is not None and xp!=yp:return 'ng',['글랜드/후드 나사 피치 불일치',why(r)]
+            # Exact manufacturer compatible-parts listing supports this interface.
+            # Do not infer an unprinted hood thread pitch from the gland alone.
         if scope=='BACKSHELL_FIT':
             x,xc=_identity(cat,a,'rear_thread_gender');y,yc=_identity(cat,b,'rear_thread_gender')
             if xc or yc or x is None or y is None:missing.append('후면 나사 암수 미확인')

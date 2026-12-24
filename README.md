@@ -216,3 +216,6 @@ def check_revision(ctx):
 
 Part list는 PDF의 벡터 선으로 찾고, 선이 이미지뿐인 스캔 도면이면 렌더링한 그림의 검은 픽셀 줄로 찾습니다
 (스캔 도면은 글자 레이어가 없어 칸 내용은 비어 나옵니다). 감지 기준값은 `partlist.py` 맨 위 상수로 조정합니다.
+
+### HMN assembly patch (2026-12-24)
+H6B-TG-M20, HMN-DM and DLX-20-M exact catalogue evidence and their frame/hood/gland interfaces are recorded in the workbook. Existing conventional HMN 004/012/017 modules and verified HD frames are linked by TE's compatibility note. A verified single-frame HMN group uses only documented direct interfaces, includes dummy slots, and preserves all unresolved or ambiguous interfaces. The displayed slot count is not a substitute for actual BOM quantities, mating layout or cable clearance. Mechanical OK is not electrical/process approval. Research closure remains OPEN.

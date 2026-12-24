@@ -592,7 +592,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     # 도면 묶음은 기존 그대로 유지한다. 묶음 내부의 인접 관계 및
     # 검증된 제조사 지정 접속 관계를 확인한다 (전이 호환 추정 금지).
     pair_results = {g: [] for g in range(1, len(groups) + 1)}
-    from assembly_catalog_graph import select_pairs
+    from assembly_catalog_graph import select_pairs, hmn_topology
     evaluated_pairs = select_pairs(getattr(pdb, "etch", None), refs, groups, pairs)
     for i, j in sorted(evaluated_pairs, key=lambda p: (group_of[p[0]], p)):
         a, b = refs[i], refs[j]
@@ -608,6 +608,9 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     for g, members in enumerate(groups, 1):
         checks = pair_results[g]
         st = max((x[2] for x in checks), key=severity.get, default="unknown")
+        topology = hmn_topology(getattr(pdb, "etch", None), refs, members)
+        if topology:
+            st = max((st, topology[1]), key=severity.get)
         group_counts[st] += 1
         names = [_assembly_part_name(refs[i]) for i in members]
         slots = {i: _assembly_column_name(k) for k, i in enumerate(members)}
@@ -626,6 +629,9 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
             group_details.append(title)
             group_details.extend(f"  - {reason}" for reason in why)
             short_reasons.append(f"{slots[i]}↔{slots[j]} {label[pair_st]}: " + " / ".join(why))
+        if topology:
+            group_details.extend(["", "모듈 슬롯 확인", topology[2]])
+            short_reasons.append(topology[2])
         rows.append([f"묶음 {g}"] + names + [""] * (max_parts - len(names))
                     + [label[st], " | ".join(short_reasons)])
         row_details.append(group_details)
@@ -666,13 +672,13 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     for group_detail in row_details:
         details.extend(["", *group_detail])
 
-    if counts["ng"]:
+    if group_counts["ng"]:
         status, summary = "fail", f"체결 불가 묶음 {group_counts['ng']}개 (불가 {counts['ng']}쌍)"
     elif pdb.schema != "etch_v2" and need_dk and not dk.configured and counts["unknown"]:
         status, summary = "warn", f"조립 묶음 {len(groups)}개 — 내장 DB에 없는 부품이 있고 Digi-Key API 키가 없어 일부 확인 못 함"
     elif dk_error:
         status, summary = "warn", "Digi-Key 조회 오류로 사양 확인을 마치지 못했습니다."
-    elif counts["unknown"]:
+    elif group_counts["unknown"]:
         status, summary = "warn", f"확인 필요 묶음 {group_counts['unknown']}개 ({counts['unknown']}쌍) — 직접 확인 필요"
     else:
         status, summary = "ok", f"조립 묶음 {len(groups)}개, 평가한 접속부 {counts['ok']}쌍 기구호환 OK (전기/공정 별도)."

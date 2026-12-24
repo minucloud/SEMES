@@ -19,4 +19,69 @@ def select_pairs(catalog,refs,groups,geometric_pairs):
         if a is None or b is None or {a.row.get('category'),b.row.get('category')}!={'CONTACT','BACKSHELL'}:continue
         for k in neighbors.get(i,set()) & neighbors.get(j,set()):
             if refs[k].db.row.get('category') in {'CONNECTOR','INSERT'}:selected.discard((i,j));break
+    for group in groups:
+        topology=hmn_topology(catalog,refs,group)
+        if topology:
+            edges,_,_=topology
+            inside=set(group)
+            selected={pair for pair in selected if not (pair[0] in inside and pair[1] in inside) or pair in edges}
+            selected.update(edges)
     return sorted(selected)
+
+
+def hmn_topology(catalog,refs,group):
+    """Only recognize a single-frame assembly with all direct, verified edges.
+    An incidental geometric neighbor is never an independent fit approval.
+    Keep unresolved/ambiguous groups on the original pair-selection path.
+    """
+    if catalog is None or not hasattr(catalog,'fact') or not hasattr(catalog,'check_pair'):
+        return None
+    if any(refs[i].db is None for i in group):return None
+    p={i:refs[i].db for i in group}
+    if any(str(x.manufacturer).replace(' ','').upper()!='TECONNECTIVITY' for x in p.values()):return None
+    kinds={i:x.get('category') for i,x in p.items()}
+    if not set(kinds.values())<={'FRAME','HOOD','INSERT','CONTACT','GLAND'}:return None
+    frames=[i for i in group if kinds[i]=='FRAME']
+    hoods=[i for i in group if kinds[i]=='HOOD']
+    modules=[i for i in group if kinds[i]=='INSERT']
+    if len(frames)!=1 or len(hoods)>1 or not modules:return None
+    f=frames[0]
+    if p[f].get('family') not in {'HMN HD frame','HMN regular frame'}:return None
+    cap=catalog.fact(p[f],'module_capacity')
+    if not isinstance(cap,(int,float)) or cap<=0 or int(cap)!=cap:return None
+    def verified(i,j,scopes):
+        rows=catalog.pairs.get(frozenset((p[i].pn,p[j].pn)),())
+        return any(r.get('decision_scope') in scopes and r.get('rule_schema') in {'MECHANICAL_V3','MECHANICAL_V4'} and r.get('automatic_ok')==1 and r.get('mechanical_decision')=='OK' and r.get('source_url') and r.get('source_location') for r in rows) and catalog.check_pair(p[i],p[j])[0]=='ok'
+    edges=set()
+    def add(i,j):edges.add(tuple(sorted((i,j))))
+    if hoods:
+        if not verified(f,hoods[0],{'FRAME_HOOD'}):return None
+        add(f,hoods[0])
+    for i in modules:
+        if not verified(i,f,{'MODULE_FRAME','DUMMY_FRAME'}):return None
+        add(i,f)
+    for i in group:
+        if kinds[i]=='CONTACT':
+            parents=[j for j in modules if verified(i,j,{'CONTACT_FIT','CONTACT_ELIGIBILITY'})]
+            if len(parents)!=1:return None
+            add(i,parents[0])
+        if kinds[i]=='GLAND':
+            if len(hoods)!=1 or not verified(i,hoods[0],{'GLAND_HOOD'}):return None
+            add(i,hoods[0])
+    # An explicit extra interface or prohibition must not be suppressed.
+    for i,j in combinations(group,2):
+        if tuple(sorted((i,j))) in edges:continue
+        if any(r.get('rule_schema') in {'MECHANICAL_V3','MECHANICAL_V4'} and r.get('source_url') and r.get('source_location') and r.get('decision_scope')!='TOOL_SELECTION' for r in catalog.pairs.get(frozenset((p[i].pn,p[j].pn)),())):return None
+    slots=[]
+    for i in modules:
+        n=catalog.fact(p[i],'module_slots')
+        if not isinstance(n,(int,float)) or n<=0 or int(n)!=n:return None
+        slots.append(int(n))
+    # Box labels are not quantities. Report the represented minimum, not an
+    # assertion about the actual number of assemblies or filled slots.
+    minimum=sum(slots)
+    dummy=sum(catalog.fact(p[i],'module_role')=='DUMMY' for i in modules)
+    note=f'프레임 {int(cap)}슬롯 / 표시 모듈 {minimum}슬롯(더미 {dummy}개 포함). 실제 BOM 수량·장착 순서·빈 슬롯·상대 프레임 배치는 별도 확인.'
+    state='unknown' if minimum>cap else 'ok'
+    if minimum>cap:note='표시 모듈이 단일 프레임 용량을 초과 — '+note
+    return edges,state,note

@@ -10,6 +10,7 @@ from urllib.parse import urlparse, urljoin, urldefrag
 import requests
 from bs4 import BeautifulSoup
 from openpyxl import load_workbook
+from catalog_url_audit import url_key
 
 ALLOWED = ('te.com','harting.com','amphenol-sine.com','amphenol-industrial.com','amphenol.com','jst-mfg.com','molex.com','connector.fujikura.com','phoenixcontact.com','dwyeromega.com','omega.com','lapp.com','lappkabel.com','multimedia.3m.com','multicomp-pro.com','pasternack.com','murrelektronik.com','yonho.com','yeonho.com','dinkle.com','farnell.com','hcytech.com.tw','gec-tokyo.co.jp','xppower.com')
 SEEDS = [
@@ -95,9 +96,9 @@ def main():
     parts=table(book['02_품목마스터']);aliases=table(book['25_공식품번별칭']);book.close()
     queue=deque();seen=set();records=[];seed_map={}
     def enqueue(url,parent,depth):
-        url=urldefrag(url)[0]
-        if not allowed(url) or url in seen:return
-        seen.add(url);queue.append((url,parent,depth))
+        url=urldefrag(url)[0]; key=url_key(url)
+        if not allowed(url) or key in seen:return
+        seen.add(key);queue.append((url,parent,depth))
     for url in SEEDS:enqueue(url,'USER_REPORTED',0)
     for p in parts:
         pid=p['part_id'];maker=p['manufacturer'];pn=str(p['part_number'])

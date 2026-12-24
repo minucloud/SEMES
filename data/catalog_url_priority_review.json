@@ -1,0 +1,62 @@
+[
+  {
+    "part_number": "RT0W7106SNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W7106SNH-Receptacle-Jam-Nut-6-Position-Female-Shell-Size-10-Compatible-to-part-UT0W7106SH_p_714.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "EXACT_PRODUCT_PAGE_READ",
+    "note": "Exact product page confirms 6 positions, shell 10, socket, size 20, and opposite plug base RT0W6106PNH*. Page title and specification voltage disagree (150/250 V); verify drawing/revision before merge."
+  },
+  {
+    "part_number": "RT0W71419PNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W71419PNH-Receptacle-Jam-Nut-19-Position-Male-Shell-Size-14-Compatible-to-part-UT0W71419PH_p_729.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "MANUFACTURER_SEARCH_EXCERPT",
+    "note": "Manufacturer search excerpt confirms exact 19-position shell-14 identity, contact sex and opposite plug base. Direct page access failed; full source verification and DB merge pending."
+  },
+  {
+    "part_number": "RT0W71419SNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W71419SNH-Receptacle-Jam-Nut-19-Position-Female-Shell-Size-14-Compatible-to-part-UT0W71419SH_p_734.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "MANUFACTURER_SEARCH_EXCERPT",
+    "note": "Manufacturer search excerpt confirms exact 19-position shell-14 identity, contact sex and opposite plug base. Direct page access failed; full source verification and DB merge pending."
+  },
+  {
+    "part_number": "RT0W71626PNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W71626PNH-Receptacle-Jam-Nut-26-Position-Male-Shell-Size-16-Compatible-to-part-UT0W71626PH_p_739.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "REVIEW_LEAD_ONLY",
+    "note": "Exact page could not be opened. Manufacturer catalogue text confirms exact part identity, but page-image verification failed; no DB values or approval added.",
+    "catalogue_url": "https://www.amphenol-sine.com/share/CAT-ECOMATE-RM-2022.pdf#page=151"
+  },
+  {
+    "part_number": "RT0W71626SNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W71626SNH-Receptacle-Jam-Nut-26-Position-Female-Shell-Size-16-Compatible-to-part-UT0W71626SH_p_744.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "REVIEW_LEAD_ONLY",
+    "note": "Exact page could not be opened. Manufacturer catalogue text confirms exact part identity, but page-image verification failed; no DB values or approval added.",
+    "catalogue_url": "https://www.amphenol-sine.com/share/CAT-ECOMATE-RM-2022.pdf#page=151"
+  },
+  {
+    "part_number": "RT0W71832PNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W71832PNH-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-Compatible-to-part-UT0W71832PH_p_749.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "REVIEW_LEAD_ONLY",
+    "note": "Exact page could not be opened. Manufacturer catalogue text confirms exact part identity, but page-image verification failed; no DB values or approval added.",
+    "catalogue_url": "https://www.amphenol-sine.com/share/CAT-ECOMATE-RM-2022.pdf#page=167"
+  },
+  {
+    "part_number": "RT0W71832SNH",
+    "product_url": "https://www.amphenol-sine.com/RT0W71832SNH-Receptacle-Jam-Nut-32-Position-Female-Shell-Size-18-Compatible-to-part-UT0W71832SH_p_754.html",
+    "reviewed_on": "2026-12-24",
+    "automatic_ok": 0,
+    "status": "REVIEW_LEAD_ONLY",
+    "note": "Exact page could not be opened. Manufacturer catalogue text confirms exact part identity, but page-image verification failed; no DB values or approval added.",
+    "catalogue_url": "https://www.amphenol-sine.com/share/CAT-ECOMATE-RM-2022.pdf#page=167"
+  }
+]

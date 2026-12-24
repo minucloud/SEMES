@@ -1,0 +1,46 @@
+{
+  "version": "2026-12-24.url-audit-1",
+  "original_pending": 705,
+  "original_frontier_sha256": "11c48989cf8ad19a3b03d9b85f93fa72edf8a28ccb8c0f9b0b6b8e00d3de279d",
+  "duplicate_catalogue": 119,
+  "remaining_unique_retrieval_targets": 586,
+  "status_counts": {
+    "DUPLICATE_CATALOGUE": 119,
+    "ACTIVE_PART_EVIDENCE": 111,
+    "CANDIDATE_REVIEW": 367,
+    "DECLARED_MATE_PRIORITY": 7,
+    "DIRECT_PART_PRIORITY": 35,
+    "TOOL_MANUAL_PRIORITY": 1,
+    "SUPPLEMENTAL_3D": 65
+  },
+  "kind_counts": {
+    "CATALOG_PDF": 119,
+    "PART_DATASHEET": 75,
+    "PRODUCT_PAGE": 371,
+    "TOOL_MANUAL_LINK": 1,
+    "2D_DRAWING_LINK": 74,
+    "3D_DRAWING_LINK": 65
+  },
+  "priority_counts": {
+    "0": 119,
+    "2": 111,
+    "3": 367,
+    "1": 43,
+    "4": 65
+  },
+  "alternate_gate_links": 48,
+  "declared_mate_parts": [
+    "RT0W7106SNH",
+    "RT0W71419PNH",
+    "RT0W71419SNH",
+    "RT0W71626PNH",
+    "RT0W71626SNH",
+    "RT0W71832PNH",
+    "RT0W71832SNH"
+  ],
+  "prior_fetch_count": 870,
+  "prior_unique_pdf_hashes": 126,
+  "new_documents_verified": 0,
+  "global_closure": "OPEN",
+  "note": "Audit of historical frontier, not new document downloads or new compatibility approvals. Unique targets are not unique document contents. Existing workbook counts remain the v4 collection snapshot."
+}

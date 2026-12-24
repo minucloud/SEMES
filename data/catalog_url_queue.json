@@ -1,0 +1,3646 @@
+{
+  "version": "2026-12-24.url-audit-1",
+  "original_frontier_sha256": "11c48989cf8ad19a3b03d9b85f93fa72edf8a28ccb8c0f9b0b6b8e00d3de279d",
+  "pending": [
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=11&filename=CHM-1-2715.pdf|CHM-1-2054.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-01V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-01V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-02V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-02V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-03V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-03V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-04V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-06V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-06V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-02V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-02V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-03V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-02V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-02V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-03V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-002GF-P2.0.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-01GF-P2.0.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-41GF-P2.0.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-71GF-P2.0.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20W23F-Size-20-Socket-Contact-Machined-Gold-Flash-75A-Wire-Range-34-50mm%C2%B2-20-22-AWG_p_941.html",
+      "c580c053e8446bfe",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20W23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_942.html",
+      "80d8e9781f99d2e4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20W23G15-Size-20-Socket-Contact-Machined-Gold-15%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_943.html",
+      "f1c5900ba72fd71b",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20W23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_781.html",
+      "cf1051d6c8390450",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20W23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_782.html",
+      "624f405197571835",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24W23F-Size-20-Socket-Contact-Machined-Gold-Flash-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_788.html",
+      "1bf410a08078461b",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24W23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B575A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_789.html",
+      "a5e18def83c3e531",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24W23G15-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_790.html",
+      "3ca4c3df4767fcc4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24W23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_791.html",
+      "b327f226e371c65d",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24W23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_792.html",
+      "8bb78b358bd4bc4f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS28W23F-Size-20-Socket-Contact-Machined-Gold-Flash-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_793.html",
+      "3bdb18e8f71969d4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS28W23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_794.html",
+      "904bea9650353b4b",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS28W23G15-Size-20-Socket-Contact-Machined-Gold-15%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_795.html",
+      "24e011d46020e268",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS28W23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_796.html",
+      "1969ab69dd303dd4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS28W23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_797.html",
+      "1c00e4de259583bf",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106SNH-Receptacle-Jam-Nut-6-Position-Female-Shell-Size-10-Compatible-to-part-UT0W7106SH_p_714.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419PNH-Receptacle-Jam-Nut-19-Position-Male-Shell-Size-14-Compatible-to-part-UT0W71419PH_p_729.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419SNH-Receptacle-Jam-Nut-19-Position-Female-Shell-Size-14-Compatible-to-part-UT0W71419SH_p_734.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626PNH-Receptacle-Jam-Nut-26-Position-Male-Shell-Size-16-Compatible-to-part-UT0W71626PH_p_739.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626SNH-Receptacle-Jam-Nut-26-Position-Female-Shell-Size-16-Compatible-to-part-UT0W71626SH_p_744.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832PNH-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-Compatible-to-part-UT0W71832PH_p_749.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832SNH-Receptacle-Jam-Nut-32-Position-Female-Shell-Size-18-Compatible-to-part-UT0W71832SH_p_754.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-01V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-01V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-03V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-04V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-01V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-01V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-03V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-04V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-002GF-M2.0N.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-01GF-M2.0N.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-41GF-M2.0N.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-71GF-M2.0N.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20W23F-Size-20-Pin-Contact-Machined-Gold-Flash-75A-Wire-Range-34-50mm²-22-20-AWG_p_875.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20W23G10-Size-20-Pin-Contact-Machined-Gold-10µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_876.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20W23G15-Size-20-Pin-Contact-Machined-Gold-15µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_877.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20W23G30-Size-20-Pin-Contact-Machined-Gold-30µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_878.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20W23G5-Size-20-Pin-Contact-Machined-Gold-5µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_879.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24W23F-Size-20-Pin-Contact-Machined-Gold-Flash-75A-Wire-Range-13-25mm²-26-24-AWG_p_885.html",
+      "1bf410a08078461b",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24W23G10-Size-20-Pin-Contact-Machined-Gold-10µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_886.html",
+      "a5e18def83c3e531",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24W23G15-Size-20-Pin-Contact-Machined-Gold-15µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_887.html",
+      "3ca4c3df4767fcc4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24W23G30-Size-20-Pin-Contact-Machined-Gold-30µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_888.html",
+      "b327f226e371c65d",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24W23G5-Size-20-Pin-Contact-Machined-Gold-5µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_889.html",
+      "8bb78b358bd4bc4f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP28W23F-Size-20-Pin-Contact-Machined-Gold-Flash-75A-Wire-Range-05-08mm²-30-28-AWG_p_890.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP28W23G10-Size-20-Pin-Contact-Machined-Gold-10µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_891.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP28W23G15-Size-20-Pin-Contact-Machined-Gold-15µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_892.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP28W23G30-Size-20-Pin-Contact-Machined-Gold-30µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_893.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP28W23G5-Size-20-Pin-Contact-Machined-Gold-5µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_894.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/QXRT20-Contact-Extraction-Tool-20-%C3%98-10-Contact-Comparable-to-PN-RX20D44_p_10630.html",
+      "1f05a2c5649e246d",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0B-12CG-S2-Backshell-90%C2%B0-Shell-Size-12-Cable-Range-85-125mm_p_8267.html",
+      "35ed6557fcf7ad7f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-12CG-NS1-Long-Backshell-Straight-Shell-Size-12-65-100mm_p_8301.html",
+      "f8d7146f8c531ee4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-12CG-NS2-Long-Backshell-Straight-Shell-Size-12-90-125mm_p_8300.html",
+      "f8d7146f8c531ee4",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RTFD12B-Shell-Size-12-Square-Flange-Receptacle-Gaskets-Thickness-08mm-%C2%B102-Compatible-to-part-UTFD13B_p_1381.html",
+      "92fd77e8ea5e1e32",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP12A1T-25mm-Stamped-Formed-Pin-Contact-Tin-Plating-23A-Wire-Range-14-12-AWG_p_1387.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W2F-Size-20-Stamped-Formed-Pin-Contact-Gold-Flash-Plating-5A-Wire-Range-18-22AWG-3-Tangs-3000-pcs-Reel_p_8553.html",
+      "c8977797f127aa3f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106PNH-K.pdf",
+      "e74b787a33990c2b",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106PNH.pdf",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106PNH03.pdf",
+      "74af112f0bb11f4d",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNH-K.pdf",
+      "f30f38703e4e9ffa",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNH.pdf",
+      "1e42d67065ae82e9",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNH03.pdf",
+      "3cf64c4c109f8724",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNHEC.pdf",
+      "5598d3f653e15da9",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNHEC03.pdf",
+      "5743ea856d6d5d0f",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNH-K.pdf",
+      "f5c70ec33e54ed3d",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNH.pdf",
+      "bd710fe83da44f01",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNH03.pdf",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNHEC.pdf",
+      "c9cf119e645b86e9",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNHEC03.pdf",
+      "551ed97eaf91093d",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNH-K.pdf",
+      "0937c15fc77616a9",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNH.pdf",
+      "acb2bc560ddf080e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNH03.pdf",
+      "3339312f1340fcec",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNHEC.pdf",
+      "2d32761ec6ee536d",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNHEC03.pdf",
+      "1d99bb62b0f115ba",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNH-K.pdf",
+      "e1a04158888609b8",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNH.pdf",
+      "f3f5693fee2b6aaf",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNH03.pdf",
+      "6e11cef1a6e3760a",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNHEC.pdf",
+      "022fd96e175b3437",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNHEC03.pdf",
+      "630aa4803314bdd0",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNH-K.pdf",
+      "8993c63605eaa589",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNH.pdf",
+      "b9b0587092895566",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNH03.pdf",
+      "fadc355cb6b39d5f",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNHEC.pdf",
+      "aa00ab5b7fcd43e0",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNHEC03.pdf",
+      "428e30eee91199d4",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNH-K.pdf",
+      "48647911a298b103",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNH.pdf",
+      "aadd3775b962a6ec",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNH03.pdf",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNHEC.pdf",
+      "f4b646f51abb8f6c",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNHEC03.pdf",
+      "6dcfa7deeff858ec",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNH-K.pdf",
+      "7c1d633e70ea983e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNH.pdf",
+      "7a4b6252939af616",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNH03.pdf",
+      "51979a4058632da1",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNHEC.pdf",
+      "49d65dcf39f16b77",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNHEC03.pdf",
+      "7676a191ef7204b1",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNH-K.pdf",
+      "23b277802b3efd42",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNH.pdf",
+      "a2815de0d64f1841",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNH03.pdf",
+      "8275ba923d42a0e2",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNHEC.pdf",
+      "3ffe1528336f2482",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNHEC03.pdf",
+      "f9cd2f85b514d9e1",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106SNH.pdf",
+      "269c5e25c23d9705",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106SNH03.pdf",
+      "c2ffce0210bba987",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNH-K.pdf",
+      "4438566a19f2e470",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNH.pdf",
+      "2181cbb49fe6dfd8",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNH03.pdf",
+      "f8be0369439d1944",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNHEC.pdf",
+      "58f625ed0f22e981",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNHEC03.pdf",
+      "3c05c7eb9cdbc191",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNH-K.pdf",
+      "eed3e56098b81c67",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNH.pdf",
+      "cfc1e036e8c0813d",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNH03.pdf",
+      "ed2b719b54f27d71",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNHEC.pdf",
+      "9f348ad2c0b32a7b",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNHEC03.pdf",
+      "e10dd4f1e3dd1957",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNH-K.pdf",
+      "6a6ba4fb620033d6",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNH.pdf",
+      "e4e0781908b10ac6",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNH03.pdf",
+      "8dac738adaab290e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNHEC.pdf",
+      "38184fb5f3f705f8",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNHEC03.pdf",
+      "a290c6cc2d6b3710",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNH-K.pdf",
+      "78af1b5ebe674d2a",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNH.pdf",
+      "ebf7960217ddf9fc",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNH03.pdf",
+      "1e5ef966903d17be",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNHEC.pdf",
+      "a8beba317524bd67",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNHEC03.pdf",
+      "5ba0236e881e6d92",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNH-K.pdf",
+      "877ad35db05c4ae2",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNH.pdf",
+      "77e3292aa27d1b2e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNH03.pdf",
+      "f0ec9021650be666",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNHEC.pdf",
+      "7a73c67d90a3e6cc",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNHEC03.pdf",
+      "77b802c33eb5dcb9",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNH.pdf",
+      "551b61c5065fdb42",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNH03.pdf",
+      "8d960df3a775cdef",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNHEC.pdf",
+      "19c8de20320742be",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNHEC03.pdf",
+      "b68a3b9901309080",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/pdf/datasheet/RT0W7106PNH.pdf",
+      "a98a1120ed634a39",
+      3
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-06V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-06V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-06V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-12V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-12V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-12V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-20V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-06V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-06V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-06V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-12V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-12V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-12V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-06V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-06V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-06V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-12V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-12V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-12V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-20V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSPL-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-00(2-A1D)V-EC.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-02V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-04V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-06V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-10V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35MDF-12V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35MDP-12V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-03V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-09V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-18V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-21(24-C8T)V-KC.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-24V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=J3KP-VS.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P09B-F36TK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P09B-F36TK-GFR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P12B-F35DK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P18B-F36TK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P18B-F36TK-GFR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P24B-F36TK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.amphenol-sine.com/108039110-Locking-Clip-with-Lanyard-Shell-Size-10_p_770.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/108039114-Locking-Clip-with-Lanyard-Shell-Size-14_p_772.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/108039116-Locking-Clip-with-Lanyard-Shell-Size-16_p_773.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/108039118-Locking-Clip-with-Lanyard-Shell-Size-18_p_774.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/108039120-Locking-Clip-with-Lanyard-Shell-Size-20_p_775.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/108039122-Locking-Clip-with-Lanyard-Shell-Size-22_p_776.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/CA-4012-59-Sealing-Plug-White-Size-12-25mm-Size-8-36mm_p_778.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP14M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-20-25mm²-14-AWG_p_840.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP14M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-20-25mm²-14-AWG_p_841.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP14M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-20-25mm²-14-AWG_p_842.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP14M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-20-25mm²-14-AWG_p_843.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP14M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-20-25mm²-14-AWG_p_844.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP16M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-75-15mm²-18-16-AWG_p_855.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP16M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_856.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP16M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_857.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP16M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_858.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP16M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_859.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-34-50mm²-22-20-AWG_p_860.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_861.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_862.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_863.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP20M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_864.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-14-25mm²-24-26-AWG_p_880.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_881.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_882.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_883.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MP24M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_884.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS14M23F-Size-16-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-20-25mm²-14-AWG_p_906.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS14M23G10-Size-16-Socket-Contact-Machined-Gold-10µ-13A-Wire-Range-20-25mm²-14-AWG_p_907.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS14M23G15-Size-16-Socket-Contact-Machined-Gold-15µ-13A-Wire-Range-20-25mm²-14-AWG_p_908.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS14M23G30-Size-16-Socket-Contact-Machined-Gold-30µ-Wire-Range-20-25mm²-14-AWG_p_909.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS14M23G5-Size-16-Socket-Contact-Machined-Gold-5µ-13A-Wire-Range-20-25mm²-14-AWG_p_910.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS16M23F-Size-16-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-75-15mm²-16-18-AWG_p_921.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS16M23G10-Size-16-Socket-Contact-Machined-Gold-10µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_922.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS16M23G15-Size-16-Socket-Contact-Machined-Gold-15µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_923.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS16M23G30-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_924.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS16M23G5-Size-16-Socket-Contact-Machined-Gold-5µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_925.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20M23F-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-34-50mm²-20-22-AWG_p_926.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20M23G10-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_927.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20M23G15-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_928.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20M23G30-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_929.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS20M23G5-Size-16-Socket-Contact-Machined-Gold-5µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_930.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24M23F-Size-20-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-14-25mm%C2%B2-24-26-AWG_p_8878.html",
+      "928feb8f16a7d325",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24M23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8880.html",
+      "ff8c655bb5359f97",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24M23G15-Size-20-Socket-Contact-Machined-Gold-15%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8881.html",
+      "cc42154dc3ad4b09",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24M23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8882.html",
+      "ad07428d74e4658d",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/MS24M23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8879.html",
+      "8cba4f8c7a1084da",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/QXRT16-Contact-Extraction-Tool-16-Ø-16-Contact-Compatible-to-part-RX2025GE1_p_817.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RB00011910-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-10_p_819.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RB00011914-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-14_p_821.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RB00011916-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-16_p_822.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RB00011918-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-18_p_944.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RB00011920-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-20_p_945.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00102PNH-Square-Flange-Receptacle-Male-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_946.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00102PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_947.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00102PNHEC03-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V_p_1454.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00102SNH-Square-Flange-Receptacle-Female-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_948.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00102SNHEC-Square-Flange-Receptacle-Female-4-Contacts-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_949.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00102SNHEC03-4-22-Position-Square-Flange-Receptacle-Female-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1455.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00104PNH-K-Receptacle-Kit-Square-Flange-4-Position-Male-Shell-Size-10-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT06104PH_p_952.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00104PNH-Receptacle-Square-Flange-4-Position-Male-Shell-Size-10-Compatible-to-part-UT00104PH-192990-1760G2B104PN_p_950.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00104PNHEC-Receptacle-Square-Flange-4-Position-Male-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0071_p_951.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00104SNH-K-Receptacle-Kit-Square-Flange-4-Position-Female-Shell-Size-10-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT00104SH_p_955.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00104SNH-Receptacle-Square-Flange-4-Position-Female-Shell-Size-10-Compatible-to-part-UT00104SH192990-1660_p_953.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00104SNHEC-Receptacle-Square-Flange-4-Position-Female-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0031_p_954.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001412PNH-K-Receptacle-Kit-Square-Flange-12-Position-Male-Shell-Size-14-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001412PH_p_985.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001412PNH-Receptacle-Square-Flange-12-Position-Male-Shell-Size-14-Compatible-to-part-UT001412PH-192990-1780-G2B1492PN_p_983.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001412PNHEC-Receptacle-Square-Flange-12-Position-Male-Shell-Size-14-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0256_p_984.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001412SNH-K-Receptacle-Kit-Square-Flange-12-Position-Female-Shell-Size-14-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001412SH_p_988.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001412SNH-Square-Flange-Receptacle-Female-16AWG-13A500V-Compatible-to-part-UT001412SH-192990-1680-G2B1288SN_p_986.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001412SNHEC-Receptacle-Square-Flange-12-Position-Female-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0306_p_987.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00142PNH-Square-Flange-Receptacle-Male-4-Contacts-Contact-Sizes-25mm-1623A-13A350V-Shell-Size-14_p_989.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00142PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Sizes-25mm-16AWG-23A-13A500V-Shell-Size-14_p_990.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00142SNH-Square-Flange-Receptacle-Female-4-Contacts-Contact-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_991.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00142SNHEC-Square-Flange-Receptacle-4-ContactsFemale-with-O-ring-Seal-and-Endcap-with-Individual-Rear-Wire-Seal-Contact-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_992.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00148PNH-Square-Flange-Receptacle-Male-with-O-ring-Seal-8-Contacts-14-26AWG-13A500V-Shell-Size-14_p_997.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00148PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-8-Contacts-14-26AWG-13A500V-Shell-Size-14_p_998.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00148SNH-Square-Flange-Receptacle-Female-with-O-ring-Seal-8-Contacts-14-26AWG-13A500V-Shell-Size-14_p_999.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00148SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-8-Contacts-16AWG-13A500V-Shell-Size-14_p_1000.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001619PNH-K-Receptacle-Kit-Square-Flange-19-Position-Male-Shell-Size-16-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001619PH_p_1003.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001619PNH-Receptacle-Square-Flange-19-Position-Male-Shell-Size-16-Compatible-to-part-UT001619PH-192990-1790-G2B1619PN_p_1001.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001619PNHEC-Receptacle-Square-Flange-19-Position-Male-Shell-Size-16-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0078_p_1002.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001619SNH-K-Receptacle-Kit-Square-Flange-19-Position-Female-Shell-Size-16-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001619SH_p_1006.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001619SNH-Receptacle-Square-Flange-19-Position-Female-Shell-Size-16-Compatible-to-part-UT001619SH-192990-1690-G2B1492SN_p_1004.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001619SNHEC-Receptacle-Square-Flange-19-Position-Female-Shell-Size-16-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0039_p_1005.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169PNH-Square-Flange-Receptacle-Male-with-O-ring-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1011.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1012.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169PNHEC03-Square-Flange-Receptacle-Male-with-Silicone-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A350V-Shell-Size-16_p_1013.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169SNH-Square-Flange-Receptacle-Female-with-O-ring-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1014.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169SNH03-Square-Flange-Receptacle-Female-with-Silicone-O-ring-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1015.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1016.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT00169SNHEC03-Square-Flange-Receptacle-Female-with-Silicone-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1017.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823PNH-K-Receptacle-Kit-Square-Flange-23-Position-Male-Shell-Size-18-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001823PH_p_1022.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823PNH-Receptacle-Square-Flange-23-Position-Male-Shell-Size-18-Compatible-to-part-UT01823PH-192990-1810_p_1018.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823PNH03-Receptacle-Square-Flange-23-Position-Male-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT001823PH_p_1019.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Contact-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1020.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823PNHEC03-23-Position-Square-Flange-Receptacle-Male-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1021.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823SNH-K-Receptacle-Kit-Square-Flange-23-Position-Female-Shell-Size-18-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001823SH_p_1027.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823SNH-Receptacle-Square-Flange-23-Position-Female-Shell-Size-18-Compatible-to-part-UT001823SH-192990-1710-G2B1619SN_p_1023.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823SNH03-Receptacle-Square-Flange-23-Position-Female-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT001823SH_p_1024.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1025.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT001823SNHEC03-23-Position-Square-Flange-Receptacle-Female-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1026.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028PNH-K-Receptacle-Kit-Square-Flange-28-Position-Male-Shell-Size-20-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT002028PH_p_1040.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028PNH-Receptacle-Square-Flange-28-Position-Male-Shell-Size-20-Compatible-to-part-UT002028PH-192990-1820-G2B2028PN_p_1036.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028PNH03-Receptacle-Square-Flange-28-Position-Male-Shell-Size-20-with-Silicone-Seal-Compatible-to-part-UT002028PH_p_1037.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-28-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-20_p_1038.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028PNHEC03-28-Position-Square-Flange-Receptacle-Male-Shell-Size-20-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1039.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028SNH-K-Receptacle-Kit-Square-Flange-28-Position-Female-Shell-Size-20-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT002028SH_p_1045.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028SNH-Receptacle-Square-Flange-28-Position-Female-Shell-Size-20-Compatible-to-part-UT002028SH-192990-1720-G2B2028SN_p_1041.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028SNH03-Receptacle-Square-Flange-28-Position-Female-Shell-Size-20-with-Silicone-Seal-Compatible-to-part-UT002028SH_p_1042.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-28-Contacts-Size-16-14-26AWG-13A300V-Shell-Size-20_p_1043.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002028SNHEC03-28-Position-Square-Flange-Receptacle-Female-Shell-Size-20-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1044.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002448PNH-Receptacle-Square-Flange-48-Position-Male-Shell-Size-24-Compatible-to-part-UT002448PH-192990-1840-G2B2448PN_p_1046.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002448PNH03-Receptacle-Square-Flange-48-Position-Male-Shell-Size-24-with-Silicone-Seal-Compatible-to-part-UT002448PH_p_1047.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002448SNH-Receptacle-Square-Flange-48-Position-Female-Shell-Size-24-Compatible-to-part-UT002448SH-192990-1740-G2B2448SN_p_1048.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT002448SNH03-Receptacle-Square-Flange-48-Position-Female-Shell-Size-24-with-Silicone-Seal-Compatible-to-part-UT002028SH_p_1049.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT010DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT010DCG_p_1051.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT010RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-10_p_1052.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT014DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT014DCG_p_962.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT014RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-14_p_963.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT016DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT016DCG_p_965.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT016RL-Receptacle-Dustcap-with-Nylon-Cord-Made-of-Rubber-Shell-Size-16_p_966.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT018DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT018DCG_p_968.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT018RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-18_p_969.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT020DCG-Receptacle-Dust-Cap-with-Chain-Shell-Size-20-Compatible-to-part-UT020DCG_p_971.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT020RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-20_p_972.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102PNH-Plug-Male-16AWG-20AWG-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_973.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102PNH03-Plug-Male-with-Silicone-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_974.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102PNHEC-Plug-Male-with-O-ring-seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A500V-Shell-Size-10_p_975.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102PNHEC03-4-22-Position-Plug-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1055.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102SNH-Plug-Female-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1056.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102SNH03-Plug-Female-with-Silicone-SealPlug-Female-with-Silicone-Seal-4-Contacts-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1057.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1058.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06102SNHEC03-Plug-Female-with-Silicone-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1059.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104PNH-K-Plug-Kit-4-Position-Male-Shell-Size-10-with-Machined-Contacts-Compatible-to-part-UT06104PH_p_1080.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104PNH-Plug-4-Position-Male-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT06104PH-192922-1250-G6B104PN_p_1060.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104PNH03-Plug-4-Position-Male-Shell-Size-10-Compatible-to-part-UT06104PH_p_1061.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104PNHEC-Plug-4-Position-Male-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0011_p_1062.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104PNHEC03-4-Position-Plug-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing-Comparable-to-PN-192993-0011_p_1063.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104SNH-K-Plug-Kit-4-Position-Female-Shell-Size-10-with-Machined-Contacts-Compatible-to-part-UT06104SH_p_1085.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104SNH-Plug-4-Position-Female-Shell-Size-10-Compatible-to-part-UT06104SH_p_1081.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104SNH03-Plug-4-Position-Female-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT06104SH_p_1082.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104SNHEC-Plug-4-Position-Female-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0051_p_1083.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06104SNHEC03-Plug-4-Position-Female-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Indivual-Wire-Sealing-Compatible-to-part-192993-0051_p_1084.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412PNH-K-Plug-Kit-12-Position-Male-Shell-Size-14-with-Machined-Contacts-Compatible-to-part-UT061412PH_p_1110.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412PNH-Plug-12-Position-Male-Shell-Size-14-Compatible-to-part-UT061412PH-192922-1270-G6B1492PN_p_1106.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412PNH03-Plug-12-Position-Male-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT061412PH_p_1107.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412PNHEC-Plug-14-Position-Male-Shell-Size-12-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0309_p_1108.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412PNHEC03-14-Position-Plug-Male-Shell-Size-12-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing-Comparable-to-PN-192993-0013_p_1109.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412SNH-K-Plug-Kit-12-Position-Female-Shell-Size-14-with-Machined-Contacts-Compatible-to-part-UT061412SH_p_1115.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412SNH-Plug-12-Position-Female-Shell-Size-14-Compatible-to-part-UT061412SH-192900-0236-G6B1492SN_p_1111.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412SNH03-Plug-12-Position-Female-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT061412SH_p_1112.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061412SNHEC-Plug-14-Position-Female-Shell-Size-12-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0053_p_1113.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142PNH-Plug-Male-with-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1116.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142PNH03-Plug-Male-with-Silicone-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1117.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1118.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142PNHEC03-4-22-Position-Plug-Male-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1119.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142SNH-Plug-Female-with-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1120.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142SNH03-Plug-Female-with-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1121.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1122.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06142SNHEC03-4-22-Position-Plug-Female-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1123.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06148PNH-Plug-Male-with-O-ring-Seal-8-Contacts-Contact-Size-16-14-26AWG-13A500V-Shell-Size-14_p_1132.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06148PNH03-8-Position-Plug-Male-Shell-Size-14-with-Silicone-Seal_p_1133.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06148PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-8-Contacts-Contact-Size-16-14-26AWG-13A500V-Shell-Size-14_p_1134.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT06148PNHEC03-8-Position-Plug-Male-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1135.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609PNH-Plug-Male-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1158.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609PNH03-Plug-Male-with-Silicone-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1159.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-Sizes-25mm-16-23A-13A500V_p_1160.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609PNHEC03-9-45-Position-Plug-Male-Shell-Size-16-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1064.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609SNH-Plug-Female-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1065.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609SNH03-Plug-Female-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1066.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1067.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061609SNHEC03-9-45-Position-Plug-Female-Shell-Size-16-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1068.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823PNH-K-Plug-Kit-23-Position-Male-Shell-Size-18-with-Machined-Contacts-Compatible-to-part-UT061823PH_p_1073.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823PNH-Plug-23-Position-Male-Shell-Size-18-Compatible-to-part-UT061823PH-192990-1320_p_1069.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823PNH03-Plug-23-Position-Male-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT061823PH_p_1070.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1071.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823PNHEC03-23-Position-Plug-Male-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1072.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823SNH-K-Plug-Kit-23-Position-Female-Shell-Size-18-with-Machined-Contacts-Compatible-to-part-UT061823SH_p_1078.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823SNH-Plug-23-Position-Female-Shell-Size-18-Compatible-to-part-UT061823SH-192990-1380_p_1074.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823SNH03-Plug-23-Position-Female-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT061823SH_p_1075.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1076.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT061823SNHEC03-23-Position-Plug-Female-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1077.html",
+      "ba7ad26f070dd5fa",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT07102PNH-Jam-Nut-Receptacle-Male-4-Contacts-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1182.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT07102PNH03-Jam-Nut-Receptacle-Male-with-Silicone-Seal-4-Contacts-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1183.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT07102PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-16AWG-20AWG-Mixed-13A-5A500V-Shell-Size-10_p_1184.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT07102PNHEC03-4-22-Position-Jam-Nut-Receptacle-Male-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1185.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT07102SNH-Jam-Nut-Receptacle-Female-4-Contacts-16AWG-20AWG-Mixed-13A-5A350V-Shell-Size-10_p_1186.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT07102SNH03-Jam-Nut-Receptacle-Female-with-Silicone-Seal-4-Contacts-16AWG-20AWG-Mixed-13A-5A350V-Shell-Size-10_p_1187.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT071609PNH-Jam-Nut-Receptacle-Male-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1291.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT071609PNH03-9-45-Position-Jam-Nut-Receptacle-Male-Shell-Size-16-with-Silicone-Seal_p_1292.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT071609SNH-Jam-Nut-Receptacle-Female-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1295.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT071609SNH03-9-45-Position-Jam-Nut-Receptacle-Female-Shell-Size-16-with-Silicone-Seal_p_3567.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0B-16CG-NS1-Backshell-90°-Shell-Size-16-100-140mm_p_1335.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0B-16CG-NS2-Backshell-90°-Shell-Size-16-135-170mm_p_1336.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-16CG-S1-Long-Backshell-straight-Shell-Size-16-Cable-Range-90-145mm_p_1351.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-16CG-S2-Long-Backshell-straight-Shell-Size-16-Cable-Range-135-170mm_p_1352.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-16CG-NS1-Short-Backshell-straight-Shell-Size-16-100-140mm_p_1358.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-16CG-NS2-Short-Backshell-straight-Shell-Size-16-135-170mm_p_1359.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W0106PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-6-Contacts-20AWG-5A-75A-machined250V-Shell-Size-10_p_1366.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W0106PNHEC03-6-Position-Square-Flange-Receptacle-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1367.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W6106SNH-K-Plug-Kit-6-Position-Female-Shell-Size-10-with-Machined-Contacts-Compatible-to-part-UT0W6106SH_p_674.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W6106SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-6-Contacts-20AWG-5A-75A-machined250V-Shell-Size-10_p_672.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W6106SNHEC03-6-Position-Plug-Female-Shell-Size-10-Silicone-Seal-with-End-Cap-and-Individual-Wire-Sealing_p_673.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106PNH-K-Receptacle-Kit-Jam-Nut-6-Position-Male-Shell-Size-10-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W7106PH_p_713.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106PNH03-Receptacle-Jam-Nut-6-Position-Male-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT0W7106PH_p_710.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-6-Contacts-Size-20-20-30AWG-5A-75A-machined250V-Shell-Size-10_p_711.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106PNHEC03-6-Position-Jam-Nut-Receptacle-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_712.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106SNH-K-Receptacle-Kit-Jam-Nut-6-Position-Female-Shell-Size-10-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W7106SH_p_718.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W7106SNH03-Receptacle-Jam-Nut-6-Position-Female-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT0W7106SH_p_715.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419PNH-K-Receptacle-Kit-Jam-Nut-19-Position-Male-Shell-Size-14-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71419PH_p_733.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419PNH03-Receptacle-Jam-Nut-19-Position-Male-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT0W71419PH_p_730.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-19-Contacts-Size-20-20-30AWG-5A-75machined150V-Shell-Size-14_p_731.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419PNHEC03-19-Position-Jam-Nut-Receptacle-Male-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_732.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419SNH-K-Receptacle-Kit-Jam-Nut-19-Position-Female-Shell-Size-14-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71419SH_p_738.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71419SNH03-Receptacle-Jam-Nut-19-Position-Female-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT0W71419SH_p_735.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626PNH-K-Receptacle-Kit-Jam-Nut-26-Position-Male-Shell-Size-16-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71626PH_p_743.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626PNH03-Receptacle-Jam-Nut-26-Position-Male-Shell-Size-16-with-Silicone-Seal-Compatible-to-part-UT0W71626PH_p_740.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-26-Contacts-Size-20-20-30AWG-5A150V-Shell-Size-16_p_741.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626PNHEC03-26-Position-Jam-Nut-Receptacle-Male-Shell-Size-16-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_742.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626SNH-K-Receptacle-Kit-Jam-Nut-26-Position-Female-Shell-Size-16-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71626SH_p_748.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71626SNH03-Receptacle-Jam-Nut-26-Position-Female-Shell-Size-16-with-Silicone-Seal-Compatible-to-part-UT0W71626SH_p_745.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832PNH-K-Receptacle-Kit-Jam-Nut-32-Position-Male-Shell-Size-18-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71832PH_p_753.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832PNH03-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT0W71832PH_p_750.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-32-Contacts-Size-20-20-30AWG-5A250V-Shell-Size-18_p_751.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832PNHEC03-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_752.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832SNH-K-Receptacle-Kit-Jam-Nut-32-Position-Female-Shell-Size-18-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71832SH_p_758.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0W71832SNH03-Receptacle-Jam-Nut-32-Position-Female-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT0W71832SH_p_755.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT616DCG-Plug-Dust-Cap-with-Chain-Shell-Size-16-Compatible-to-part-UTG616DCG_p_1375.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RTFD16B-Shell-Size-16-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD15B_p_1383.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP14M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-20-25mm²-14AWG-13A-Compatible-to-part-SM14M1D70-192990-2620_p_1388.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP14M1G10-Pin-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-20-25mm²-14AWG-13A_p_1389.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP14M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-20-25mm²-14AWG-13A_p_1390.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP14M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-20-25mm²-14AWG-13A_p_1391.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP14M1G5-Pin-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-20-25mm²-14AWG-13A_p_1392.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP16M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-75-15mm²-18-16AWG-13A-Compatible-to-part-SM16M11D70-192990-2630_p_1393.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP16M1G10-Pin-Contact-Size-16-Stamped-Gold-10µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1394.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP16M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1395.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP16M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1396.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP16M1G5-Pin-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1397.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-34-50mm²-22-20AWG-13A-Compatible-to-part-SM20M1D70-192990-2640_p_1398.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20M1G10-Pin-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1399.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1400.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1401.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20M1G5-Pin-Contact-Size-16-Stamped-Gold-5µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1402.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W1F-Pin-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-34-50mm²-22-20AWG-5A-Compatible-to-part-SM20W3J_p_1403.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1404.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1405.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1406.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1407.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP20W2T-Size-20-Pin-Contact-Stamped-Tin-over-Nickel-5A-Wire-Range-34-50mm²-20-22-AWGwith-3-Tangs_p_8727.html",
+      "c8977797f127aa3f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-14-25mm²-14-25mm²-26-24AWG-13A-Compatible-to-part-SM24M1D70-192990-2650_p_1408.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24M1G10-Pin-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1409.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1410.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1411.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24M1G5-Pin-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1412.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24W1F-Pin-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-14-25mm²-26-24AWG-5A-Compatible-to-part-SM24W3J_p_1413.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1414.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1415.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1416.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP24W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1417.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP28W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-05-08mm²-30-28AWG-5A_p_760.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP28W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-05-08mm²-30-28AWG-5A_p_761.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP28W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-05-08mm²-30-28AWG-5A_p_762.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SP28W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-05-08mm²-30-28AWG-5A_p_763.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1F-10-25mm-Stamped-Formed-Socket-Contact-Gold-Fash-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8872.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1F-25mm-Stamped-Formed-Socket-Contact-Gold-Flash-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8831.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1G10-10-25mm-Stamped-Formed-Socket-Contact-10µ-Gold-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8873.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1G10-25mm-Stamped-Formed-Socket-Contact-10-Gold-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8832.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1G15-10-25mm-Stamped-Formed-Socket-Contact-15µ-Gold-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8874.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1G15-25mm-Stamped-Formed-Socket-Contact-15-Gold-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8833.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1G30-10-25mm-Stamped-Formed-Socket-Contact-30µ-Gold-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8875.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1G30-25mm-Stamped-Formed-Socket-Contact-30-Gold-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8834.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS12A1T-10-25mm-Stamped-Formed-Socket-Contact-Tin-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8813.html",
+      "27332743c138eb9f",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS14M1F-Socket-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-20-25mm²-14-AWG-13A-Compatible-to-part-SC14M1D70-192990-2660-Comparable-to-PN-SC14M1D70_p_1419.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS14M1G10-Size-16-Stamped-Formed-Socket-Contact-10-Gold-Plating-13A-Wire-Range-14-16AWG-Reel-of-3000_p_1420.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS14M1G15-Size-16-Stamped-Formed-Socket-Contact-15-Gold-Plating-13A-Wire-Range-14-16AWG-Reel-of-3000_p_1421.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS14M1G30-Size-16-Stamped-Formed-Socket-Contact-30-Gold-Plating-13A-Wire-Range-14-16AWG-Reel-of-3000_p_1422.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS14M1G5-Socket-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-20-25mm²-14AWG-13A_p_1423.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS16M1F-Socket-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-75-15mm²-18-16AWG-13A-Compatible-to-part-SC16M11D70_p_1424.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS16M1G10-Socket-Contact-Contact-Size-16-Stamped-10µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1425.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS16M1G15-Socket-Contact-Size-16-Stamped-Gold-15µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1426.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS16M1G30-Socket-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1427.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS16M1G5-Socket-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1428.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20M1F-Socket-Contact-Size-16-Stamped-Gold-Flash-Wire-Range-34-50mm²-20-22AWG-13A-Compatible-to-part-SC20M1D70_p_1429.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20M1G10-Socket-Contact-Size-16-Stamped-Gold-10µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1430.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20M1G15-Socket-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1431.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20M1G30-Socket-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1432.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20M1G5-Socket-Contact-Size-16-Stamped-Gold-5µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1433.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20W1F-Socket-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-34-50mm%C2%B2-20-22AWG-5A-Compatible-to-part-SC20W3J_p_1434.html",
+      "30be0765bf8b0bb7",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20W1G15-Socket-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1436.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20W1G30-Socket-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1437.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS20W1G5-Socket-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-34-50mm²-22-20-AWG-5A_p_1438.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24M1F-Socket-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-14-25mm²-26-24AWG-13A-Compatible-to-part-SC24M1D70_p_1439.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24M1G10-Socket-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1440.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24M1G15-Socket-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1441.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24M1G30-Socket-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1442.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24M1G5-Socket-Contact-Stamped-Size-16Gold-5µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1443.html",
+      "d458cc1125f0f6eb",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24W1F-Socket-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-14-25mm²-26-24AWG-5A-Compatible-to-part-SC24W3J_p_1444.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24W1G10-Socket-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1445.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24W1G15-Socket-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1446.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24W1G30-Socket-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-14-25mm²-26-24-AWG-5A_p_1447.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS24W1G5-Socket-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1448.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS28W1F-Socket-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-05-08mm²-30-28AWG-5A_p_764.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS28W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-05-08mm²-30-28AWG-5A_p_765.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS28W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-05-08mm²-30-28AWG-5A_p_766.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS28W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-05-08mm²-30-28AWG-5A_p_767.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/SS28W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-05-08mm²-30-28AWG-5A_p_768.html",
+      "688266dd2aa6f070",
+      2
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0B-14CG-NS1-Backshell-90°-Shell-Size-14-65-100mm_p_1331.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0B-14CG-NS2-Backshell-90°-Shell-Size-14-90-125mm_p_1332.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-10CG-S1-Long-Backshell-straight-Shell-Size-10-Cable-Range-30-65mm_p_1339.html",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-10CG-S2-Long-Backshell-straight-Shell-Size-10-Cable-Range-50-85mm_p_1340.html",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-14CG-S1-Long-Backshell-straight-Shell-Size-14-Cable-Range-60-105mm_p_1347.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-14CG-S2-Long-Backshell-straight-Shell-Size-14-Cable-Range-85-125mm_p_1348.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-18CG-S1-Long-Backshell-straight-Shell-Size-18-Cable-Range-90-145mm_p_1253.html",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0L-18CG-S2-Long-Backshell-straight-Shell-Size-18-Cable-Range-135-170mm_p_1254.html",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-10CG-NS1-Short-Backshell-straight-Cable-Range-3-65mm_p_1261.html",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-10CG-NS2-Short-Backshell-straight-Cable-Range-5-85mm_p_1262.html",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-14CG-NS1-Short-Backshell-Straight-Shell-Size-14-65-105mm_p_1354.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-18CG-NS1-Short-Backshell-straight-Shell-Size-18-100-140mm_p_1362.html",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT0S-18CG-NS2-Short-Backshell-Straight-Shell-Size-18-135-170mm_p_1363.html",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT610DCG-Plug-Dust-Cap-with-Chain-Shell-Size-10-Compatible-to-part-UTG610DCG_p_1369.html",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT614DCG-Plug-Dust-Cap-with-Chain-Shell-Size-14-Compatible-to-part-UTG614DCG_p_1373.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RT618DCG-Plug-Dust-Cap-with-Chain-Shell-Size-18-Compatible-to-part-UTG618DCG_p_1377.html",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RTFD10B-Shell-Size-10-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD12B_p_1380.html",
+      "375293bc4c69e03e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RTFD14B-Shell-Size-14-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD14B_p_1382.html",
+      "cd643cae9ceaee6e",
+      3
+    ],
+    [
+      "https://www.amphenol-sine.com/RTFD18B-Shell-Size-18-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD16B_p_1384.html",
+      "f1310f951ffe6a07",
+      3
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-06V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-06V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-06V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-12V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-12V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-12V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-20V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-01V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-01V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-02V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-02V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-03V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-03V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-04V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-06V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-06V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-06V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-06V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-06V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-12V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-12V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-12V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-06V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-06V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-06V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-12V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-12V-KXY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-12V-KYY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-20V-KXX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-01V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-01V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-02V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-02V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-03V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-03V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-04V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-01V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-01V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-02V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-02V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-03V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-03V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-04V-KY.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSPL-04V-KX.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-00(2-A1D)V-EC.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-02V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-04V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-06V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-10V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35MDF-12V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35MDP-12V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-03V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-09V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-18V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-21(24-C8T)V-KC.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-24V-K.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P09B-F36TK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P09B-F36TK-GFR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P12B-F35DK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P18B-F36TK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P18B-F36TK-GFR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ],
+    [
+      "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P24B-F36TK-GFAR.pdf",
+      "a2fe0c482abc3176",
+      1
+    ]
+  ],
+  "priority_by_url": {
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419SNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61419SNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01419PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01626SNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W01832SNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W0106SNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W6106SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61626SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832PNH-K.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNH.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNH03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNHEC.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W61832SNHEC03.pdf": 2,
+    "https://www.amphenol-sine.com/pdf/datasheet/RT0W7106PNH.pdf": 2,
+    "https://www.amphenol-sine.com/RT0W7106PNH03-Receptacle-Jam-Nut-6-Position-Male-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT0W7106PH_p_710.html": 3,
+    "https://www.amphenol-sine.com/RT0W7106PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-6-Contacts-Size-20-20-30AWG-5A-75A-machined250V-Shell-Size-10_p_711.html": 3,
+    "https://www.amphenol-sine.com/RT0W7106PNHEC03-6-Position-Jam-Nut-Receptacle-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_712.html": 3,
+    "https://www.amphenol-sine.com/RT0W7106PNH-K-Receptacle-Kit-Jam-Nut-6-Position-Male-Shell-Size-10-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W7106PH_p_713.html": 3,
+    "https://www.amphenol-sine.com/RT0W7106SNH-Receptacle-Jam-Nut-6-Position-Female-Shell-Size-10-Compatible-to-part-UT0W7106SH_p_714.html": 1,
+    "https://www.amphenol-sine.com/RT0W7106SNH03-Receptacle-Jam-Nut-6-Position-Female-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT0W7106SH_p_715.html": 3,
+    "https://www.amphenol-sine.com/RT0W71419PNH-Receptacle-Jam-Nut-19-Position-Male-Shell-Size-14-Compatible-to-part-UT0W71419PH_p_729.html": 1,
+    "https://www.amphenol-sine.com/RT0W71419PNH03-Receptacle-Jam-Nut-19-Position-Male-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT0W71419PH_p_730.html": 3,
+    "https://www.amphenol-sine.com/RT0W71419PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-19-Contacts-Size-20-20-30AWG-5A-75machined150V-Shell-Size-14_p_731.html": 3,
+    "https://www.amphenol-sine.com/RT0W71419PNHEC03-19-Position-Jam-Nut-Receptacle-Male-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_732.html": 3,
+    "https://www.amphenol-sine.com/RT0W71419PNH-K-Receptacle-Kit-Jam-Nut-19-Position-Male-Shell-Size-14-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71419PH_p_733.html": 3,
+    "https://www.amphenol-sine.com/RT0W71419SNH-Receptacle-Jam-Nut-19-Position-Female-Shell-Size-14-Compatible-to-part-UT0W71419SH_p_734.html": 1,
+    "https://www.amphenol-sine.com/RT0W71419SNH03-Receptacle-Jam-Nut-19-Position-Female-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT0W71419SH_p_735.html": 3,
+    "https://www.amphenol-sine.com/RT0W71419SNH-K-Receptacle-Kit-Jam-Nut-19-Position-Female-Shell-Size-14-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71419SH_p_738.html": 3,
+    "https://www.amphenol-sine.com/RT0W71626PNH-Receptacle-Jam-Nut-26-Position-Male-Shell-Size-16-Compatible-to-part-UT0W71626PH_p_739.html": 1,
+    "https://www.amphenol-sine.com/RT0W71626PNH03-Receptacle-Jam-Nut-26-Position-Male-Shell-Size-16-with-Silicone-Seal-Compatible-to-part-UT0W71626PH_p_740.html": 3,
+    "https://www.amphenol-sine.com/RT0W71626PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-26-Contacts-Size-20-20-30AWG-5A150V-Shell-Size-16_p_741.html": 3,
+    "https://www.amphenol-sine.com/RT0W71626PNHEC03-26-Position-Jam-Nut-Receptacle-Male-Shell-Size-16-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_742.html": 3,
+    "https://www.amphenol-sine.com/RT0W71626PNH-K-Receptacle-Kit-Jam-Nut-26-Position-Male-Shell-Size-16-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71626PH_p_743.html": 3,
+    "https://www.amphenol-sine.com/RT0W71626SNH-Receptacle-Jam-Nut-26-Position-Female-Shell-Size-16-Compatible-to-part-UT0W71626SH_p_744.html": 1,
+    "https://www.amphenol-sine.com/RT0W71626SNH03-Receptacle-Jam-Nut-26-Position-Female-Shell-Size-16-with-Silicone-Seal-Compatible-to-part-UT0W71626SH_p_745.html": 3,
+    "https://www.amphenol-sine.com/RT0W71626SNH-K-Receptacle-Kit-Jam-Nut-26-Position-Female-Shell-Size-16-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71626SH_p_748.html": 3,
+    "https://www.amphenol-sine.com/RT0W71832PNH-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-Compatible-to-part-UT0W71832PH_p_749.html": 1,
+    "https://www.amphenol-sine.com/RT0W71832PNH03-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT0W71832PH_p_750.html": 3,
+    "https://www.amphenol-sine.com/RT0W71832PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-32-Contacts-Size-20-20-30AWG-5A250V-Shell-Size-18_p_751.html": 3,
+    "https://www.amphenol-sine.com/RT0W71832PNHEC03-Receptacle-Jam-Nut-32-Position-Male-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_752.html": 3,
+    "https://www.amphenol-sine.com/RT0W71832PNH-K-Receptacle-Kit-Jam-Nut-32-Position-Male-Shell-Size-18-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71832PH_p_753.html": 3,
+    "https://www.amphenol-sine.com/RT0W71832SNH-Receptacle-Jam-Nut-32-Position-Female-Shell-Size-18-Compatible-to-part-UT0W71832SH_p_754.html": 1,
+    "https://www.amphenol-sine.com/RT0W71832SNH03-Receptacle-Jam-Nut-32-Position-Female-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT0W71832SH_p_755.html": 3,
+    "https://www.amphenol-sine.com/RT0W71832SNH-K-Receptacle-Kit-Jam-Nut-32-Position-Female-Shell-Size-18-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W71832SH_p_758.html": 3,
+    "https://www.amphenol-sine.com/RT0W6106SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-6-Contacts-20AWG-5A-75A-machined250V-Shell-Size-10_p_672.html": 3,
+    "https://www.amphenol-sine.com/RT0W6106SNHEC03-6-Position-Plug-Female-Shell-Size-10-Silicone-Seal-with-End-Cap-and-Individual-Wire-Sealing_p_673.html": 3,
+    "https://www.amphenol-sine.com/RT0W6106SNH-K-Plug-Kit-6-Position-Female-Shell-Size-10-with-Machined-Contacts-Compatible-to-part-UT0W6106SH_p_674.html": 3,
+    "https://www.amphenol-sine.com/RT0W7106SNH-K-Receptacle-Kit-Jam-Nut-6-Position-Female-Shell-Size-10-with-Machined-Contacts-Size-20-20-30AWG-Compatible-to-part-UT0W7106SH_p_718.html": 3,
+    "https://www.amphenol-sine.com/SP28W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-05-08mm²-30-28AWG-5A_p_760.html": 3,
+    "https://www.amphenol-sine.com/SP28W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-05-08mm²-30-28AWG-5A_p_761.html": 3,
+    "https://www.amphenol-sine.com/SP28W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-05-08mm²-30-28AWG-5A_p_762.html": 3,
+    "https://www.amphenol-sine.com/SP28W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-05-08mm²-30-28AWG-5A_p_763.html": 3,
+    "https://www.amphenol-sine.com/SS28W1F-Socket-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-05-08mm²-30-28AWG-5A_p_764.html": 3,
+    "https://www.amphenol-sine.com/SS28W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-05-08mm²-30-28AWG-5A_p_765.html": 3,
+    "https://www.amphenol-sine.com/SS28W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-05-08mm²-30-28AWG-5A_p_766.html": 3,
+    "https://www.amphenol-sine.com/SS28W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-05-08mm²-30-28AWG-5A_p_767.html": 3,
+    "https://www.amphenol-sine.com/SS28W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-05-08mm²-30-28AWG-5A_p_768.html": 3,
+    "https://www.amphenol-sine.com/RT06102PNH-Plug-Male-16AWG-20AWG-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_973.html": 3,
+    "https://www.amphenol-sine.com/RT06102PNH03-Plug-Male-with-Silicone-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_974.html": 3,
+    "https://www.amphenol-sine.com/RT06102PNHEC-Plug-Male-with-O-ring-seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A500V-Shell-Size-10_p_975.html": 3,
+    "https://www.amphenol-sine.com/RT06102PNHEC03-4-22-Position-Plug-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1055.html": 3,
+    "https://www.amphenol-sine.com/RT06102SNH-Plug-Female-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1056.html": 3,
+    "https://www.amphenol-sine.com/MP20W23F-Size-20-Pin-Contact-Machined-Gold-Flash-75A-Wire-Range-34-50mm²-22-20-AWG_p_875.html": 2,
+    "https://www.amphenol-sine.com/MP20W23G10-Size-20-Pin-Contact-Machined-Gold-10µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_876.html": 2,
+    "https://www.amphenol-sine.com/MP20W23G15-Size-20-Pin-Contact-Machined-Gold-15µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_877.html": 2,
+    "https://www.amphenol-sine.com/MP20W23G30-Size-20-Pin-Contact-Machined-Gold-30µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_878.html": 2,
+    "https://www.amphenol-sine.com/MP20W23G5-Size-20-Pin-Contact-Machined-Gold-5µ-75A-Wire-Range-34-50mm²-22-20-AWG_p_879.html": 2,
+    "https://www.amphenol-sine.com/MP28W23G30-Size-20-Pin-Contact-Machined-Gold-30µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_893.html": 2,
+    "https://www.amphenol-sine.com/MP28W23G5-Size-20-Pin-Contact-Machined-Gold-5µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_894.html": 2,
+    "https://www.amphenol-sine.com/MP28W23F-Size-20-Pin-Contact-Machined-Gold-Flash-75A-Wire-Range-05-08mm²-30-28-AWG_p_890.html": 2,
+    "https://www.amphenol-sine.com/MP28W23G10-Size-20-Pin-Contact-Machined-Gold-10µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_891.html": 2,
+    "https://www.amphenol-sine.com/MP28W23G15-Size-20-Pin-Contact-Machined-Gold-15µ-75A-Wire-Range-05-08mm²-30-28-AWG_p_892.html": 2,
+    "https://www.amphenol-sine.com/RT00102SNH-Square-Flange-Receptacle-Female-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_948.html": 3,
+    "https://www.amphenol-sine.com/RT00102SNHEC-Square-Flange-Receptacle-Female-4-Contacts-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_949.html": 3,
+    "https://www.amphenol-sine.com/RT00102PNH-Square-Flange-Receptacle-Male-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_946.html": 3,
+    "https://www.amphenol-sine.com/RT00102PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V-Shell-Size-10_p_947.html": 3,
+    "https://www.amphenol-sine.com/RT06102SNH03-Plug-Female-with-Silicone-SealPlug-Female-with-Silicone-Seal-4-Contacts-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1057.html": 3,
+    "https://www.amphenol-sine.com/RT06102SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1058.html": 3,
+    "https://www.amphenol-sine.com/RT06102SNHEC03-Plug-Female-with-Silicone-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1059.html": 3,
+    "https://www.amphenol-sine.com/RT07102PNH-Jam-Nut-Receptacle-Male-4-Contacts-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1182.html": 3,
+    "https://www.amphenol-sine.com/RT07102PNH03-Jam-Nut-Receptacle-Male-with-Silicone-Seal-4-Contacts-Sizes-16-20-13A-5A350V-Shell-Size-10_p_1183.html": 3,
+    "https://www.amphenol-sine.com/RT07102PNHEC-Jam-Nut-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-16AWG-20AWG-Mixed-13A-5A500V-Shell-Size-10_p_1184.html": 3,
+    "https://www.amphenol-sine.com/RT07102PNHEC03-4-22-Position-Jam-Nut-Receptacle-Male-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1185.html": 3,
+    "https://www.amphenol-sine.com/RT07102SNH-Jam-Nut-Receptacle-Female-4-Contacts-16AWG-20AWG-Mixed-13A-5A350V-Shell-Size-10_p_1186.html": 3,
+    "https://www.amphenol-sine.com/RT07102SNH03-Jam-Nut-Receptacle-Female-with-Silicone-Seal-4-Contacts-16AWG-20AWG-Mixed-13A-5A350V-Shell-Size-10_p_1187.html": 3,
+    "https://www.amphenol-sine.com/RT0W0106PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-6-Contacts-20AWG-5A-75A-machined250V-Shell-Size-10_p_1366.html": 3,
+    "https://www.amphenol-sine.com/RT0W0106PNHEC03-6-Position-Square-Flange-Receptacle-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1367.html": 3,
+    "https://www.amphenol-sine.com/SP20W1F-Pin-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-34-50mm²-22-20AWG-5A-Compatible-to-part-SM20W3J_p_1403.html": 3,
+    "https://www.amphenol-sine.com/SP20W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1404.html": 3,
+    "https://www.amphenol-sine.com/SP20W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1405.html": 3,
+    "https://www.amphenol-sine.com/SP20W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1406.html": 3,
+    "https://www.amphenol-sine.com/SP20W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1407.html": 3,
+    "https://www.amphenol-sine.com/SP24W1F-Pin-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-14-25mm²-26-24AWG-5A-Compatible-to-part-SM24W3J_p_1413.html": 3,
+    "https://www.amphenol-sine.com/SP24W1G10-Pin-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1414.html": 3,
+    "https://www.amphenol-sine.com/SP24W1G15-Pin-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1415.html": 3,
+    "https://www.amphenol-sine.com/SS24W1G5-Socket-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1448.html": 3,
+    "https://www.amphenol-sine.com/RT00102SNHEC03-4-22-Position-Square-Flange-Receptacle-Female-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1455.html": 3,
+    "https://www.amphenol-sine.com/SP24W1G30-Pin-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1416.html": 3,
+    "https://www.amphenol-sine.com/SP24W1G5-Pin-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1417.html": 3,
+    "https://www.amphenol-sine.com/SS20W1G15-Socket-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1436.html": 3,
+    "https://www.amphenol-sine.com/SS20W1G30-Socket-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-5A_p_1437.html": 3,
+    "https://www.amphenol-sine.com/SS20W1G5-Socket-Contact-Stamped-Size-20-Gold-5µ-Wire-Range-34-50mm²-22-20-AWG-5A_p_1438.html": 3,
+    "https://www.amphenol-sine.com/SS24W1F-Socket-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-14-25mm²-26-24AWG-5A-Compatible-to-part-SC24W3J_p_1444.html": 3,
+    "https://www.amphenol-sine.com/SS24W1G10-Socket-Contact-Stamped-Size-20-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1445.html": 3,
+    "https://www.amphenol-sine.com/SS24W1G15-Socket-Contact-Stamped-Size-20-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-5A_p_1446.html": 3,
+    "https://www.amphenol-sine.com/SS24W1G30-Socket-Contact-Stamped-Size-20-Gold-30µ-Wire-Range-14-25mm²-26-24-AWG-5A_p_1447.html": 3,
+    "https://www.amphenol-sine.com/RT00102PNHEC03-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Contact-Sizes-16-20-Mixed-13A-5A350V_p_1454.html": 3,
+    "https://www.amphenol-sine.com/RT00104SNHEC-Receptacle-Square-Flange-4-Position-Female-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0031_p_954.html": 3,
+    "https://www.amphenol-sine.com/RT00104SNH-K-Receptacle-Kit-Square-Flange-4-Position-Female-Shell-Size-10-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT00104SH_p_955.html": 3,
+    "https://www.amphenol-sine.com/RT014DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT014DCG_p_962.html": 3,
+    "https://www.amphenol-sine.com/RT014RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-14_p_963.html": 3,
+    "https://www.amphenol-sine.com/RT016DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT016DCG_p_965.html": 3,
+    "https://www.amphenol-sine.com/RT016RL-Receptacle-Dustcap-with-Nylon-Cord-Made-of-Rubber-Shell-Size-16_p_966.html": 3,
+    "https://www.amphenol-sine.com/RT018DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT018DCG_p_968.html": 3,
+    "https://www.amphenol-sine.com/RT018RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-18_p_969.html": 3,
+    "https://www.amphenol-sine.com/RT020DCG-Receptacle-Dust-Cap-with-Chain-Shell-Size-20-Compatible-to-part-UT020DCG_p_971.html": 3,
+    "https://www.amphenol-sine.com/RT020RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-20_p_972.html": 3,
+    "https://www.amphenol-sine.com/RT001412PNH-Receptacle-Square-Flange-12-Position-Male-Shell-Size-14-Compatible-to-part-UT001412PH-192990-1780-G2B1492PN_p_983.html": 3,
+    "https://www.amphenol-sine.com/RT001412PNHEC-Receptacle-Square-Flange-12-Position-Male-Shell-Size-14-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0256_p_984.html": 3,
+    "https://www.amphenol-sine.com/RT001412PNH-K-Receptacle-Kit-Square-Flange-12-Position-Male-Shell-Size-14-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001412PH_p_985.html": 3,
+    "https://www.amphenol-sine.com/RT001412SNH-Square-Flange-Receptacle-Female-16AWG-13A500V-Compatible-to-part-UT001412SH-192990-1680-G2B1288SN_p_986.html": 3,
+    "https://www.amphenol-sine.com/RT001412SNHEC-Receptacle-Square-Flange-12-Position-Female-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0306_p_987.html": 3,
+    "https://www.amphenol-sine.com/RT001412SNH-K-Receptacle-Kit-Square-Flange-12-Position-Female-Shell-Size-14-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001412SH_p_988.html": 3,
+    "https://www.amphenol-sine.com/RT00142PNH-Square-Flange-Receptacle-Male-4-Contacts-Contact-Sizes-25mm-1623A-13A350V-Shell-Size-14_p_989.html": 3,
+    "https://www.amphenol-sine.com/RT00142PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Sizes-25mm-16AWG-23A-13A500V-Shell-Size-14_p_990.html": 3,
+    "https://www.amphenol-sine.com/RT00142SNH-Square-Flange-Receptacle-Female-4-Contacts-Contact-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_991.html": 3,
+    "https://www.amphenol-sine.com/RT00142SNHEC-Square-Flange-Receptacle-4-ContactsFemale-with-O-ring-Seal-and-Endcap-with-Individual-Rear-Wire-Seal-Contact-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_992.html": 3,
+    "https://www.amphenol-sine.com/RT00148PNH-Square-Flange-Receptacle-Male-with-O-ring-Seal-8-Contacts-14-26AWG-13A500V-Shell-Size-14_p_997.html": 3,
+    "https://www.amphenol-sine.com/RT00148PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-8-Contacts-14-26AWG-13A500V-Shell-Size-14_p_998.html": 3,
+    "https://www.amphenol-sine.com/RT00148SNH-Square-Flange-Receptacle-Female-with-O-ring-Seal-8-Contacts-14-26AWG-13A500V-Shell-Size-14_p_999.html": 3,
+    "https://www.amphenol-sine.com/RT00148SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-8-Contacts-16AWG-13A500V-Shell-Size-14_p_1000.html": 3,
+    "https://www.amphenol-sine.com/RT001619PNH-Receptacle-Square-Flange-19-Position-Male-Shell-Size-16-Compatible-to-part-UT001619PH-192990-1790-G2B1619PN_p_1001.html": 3,
+    "https://www.amphenol-sine.com/RT001619PNHEC-Receptacle-Square-Flange-19-Position-Male-Shell-Size-16-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0078_p_1002.html": 3,
+    "https://www.amphenol-sine.com/RT001619PNH-K-Receptacle-Kit-Square-Flange-19-Position-Male-Shell-Size-16-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001619PH_p_1003.html": 3,
+    "https://www.amphenol-sine.com/RT001619SNH-Receptacle-Square-Flange-19-Position-Female-Shell-Size-16-Compatible-to-part-UT001619SH-192990-1690-G2B1492SN_p_1004.html": 3,
+    "https://www.amphenol-sine.com/RT001619SNHEC-Receptacle-Square-Flange-19-Position-Female-Shell-Size-16-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0039_p_1005.html": 3,
+    "https://www.amphenol-sine.com/RT001619SNH-K-Receptacle-Kit-Square-Flange-19-Position-Female-Shell-Size-16-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001619SH_p_1006.html": 3,
+    "https://www.amphenol-sine.com/108039110-Locking-Clip-with-Lanyard-Shell-Size-10_p_770.html": 3,
+    "https://www.amphenol-sine.com/108039114-Locking-Clip-with-Lanyard-Shell-Size-14_p_772.html": 3,
+    "https://www.amphenol-sine.com/108039116-Locking-Clip-with-Lanyard-Shell-Size-16_p_773.html": 3,
+    "https://www.amphenol-sine.com/108039118-Locking-Clip-with-Lanyard-Shell-Size-18_p_774.html": 3,
+    "https://www.amphenol-sine.com/108039120-Locking-Clip-with-Lanyard-Shell-Size-20_p_775.html": 3,
+    "https://www.amphenol-sine.com/108039122-Locking-Clip-with-Lanyard-Shell-Size-22_p_776.html": 3,
+    "https://www.amphenol-sine.com/RT06142SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1122.html": 3,
+    "https://www.amphenol-sine.com/RT06142SNHEC03-4-22-Position-Plug-Female-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1123.html": 3,
+    "https://www.amphenol-sine.com/CA-4012-59-Sealing-Plug-White-Size-12-25mm-Size-8-36mm_p_778.html": 3,
+    "https://www.amphenol-sine.com/RB00011914-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-14_p_821.html": 3,
+    "https://www.amphenol-sine.com/RB00011916-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-16_p_822.html": 3,
+    "https://www.amphenol-sine.com/QXRT16-Contact-Extraction-Tool-16-Ø-16-Contact-Compatible-to-part-RX2025GE1_p_817.html": 3,
+    "https://www.amphenol-sine.com/RB00011910-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-10_p_819.html": 3,
+    "https://www.amphenol-sine.com/MP14M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-20-25mm²-14-AWG_p_840.html": 3,
+    "https://www.amphenol-sine.com/RT001823SNH-K-Receptacle-Kit-Square-Flange-23-Position-Female-Shell-Size-18-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001823SH_p_1027.html": 3,
+    "https://www.amphenol-sine.com/RT002028PNH-Receptacle-Square-Flange-28-Position-Male-Shell-Size-20-Compatible-to-part-UT002028PH-192990-1820-G2B2028PN_p_1036.html": 3,
+    "https://www.amphenol-sine.com/RT002028PNH03-Receptacle-Square-Flange-28-Position-Male-Shell-Size-20-with-Silicone-Seal-Compatible-to-part-UT002028PH_p_1037.html": 3,
+    "https://www.amphenol-sine.com/RT002028PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-28-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-20_p_1038.html": 3,
+    "https://www.amphenol-sine.com/RT002028PNHEC03-28-Position-Square-Flange-Receptacle-Male-Shell-Size-20-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1039.html": 3,
+    "https://www.amphenol-sine.com/RT002028PNH-K-Receptacle-Kit-Square-Flange-28-Position-Male-Shell-Size-20-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT002028PH_p_1040.html": 3,
+    "https://www.amphenol-sine.com/RT002028SNH-Receptacle-Square-Flange-28-Position-Female-Shell-Size-20-Compatible-to-part-UT002028SH-192990-1720-G2B2028SN_p_1041.html": 3,
+    "https://www.amphenol-sine.com/RT002028SNH03-Receptacle-Square-Flange-28-Position-Female-Shell-Size-20-with-Silicone-Seal-Compatible-to-part-UT002028SH_p_1042.html": 3,
+    "https://www.amphenol-sine.com/RT002028SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-28-Contacts-Size-16-14-26AWG-13A300V-Shell-Size-20_p_1043.html": 3,
+    "https://www.amphenol-sine.com/RT002028SNHEC03-28-Position-Square-Flange-Receptacle-Female-Shell-Size-20-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1044.html": 3,
+    "https://www.amphenol-sine.com/RT002028SNH-K-Receptacle-Kit-Square-Flange-28-Position-Female-Shell-Size-20-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT002028SH_p_1045.html": 3,
+    "https://www.amphenol-sine.com/RT002448PNH-Receptacle-Square-Flange-48-Position-Male-Shell-Size-24-Compatible-to-part-UT002448PH-192990-1840-G2B2448PN_p_1046.html": 3,
+    "https://www.amphenol-sine.com/RT002448PNH03-Receptacle-Square-Flange-48-Position-Male-Shell-Size-24-with-Silicone-Seal-Compatible-to-part-UT002448PH_p_1047.html": 3,
+    "https://www.amphenol-sine.com/RT002448SNH-Receptacle-Square-Flange-48-Position-Female-Shell-Size-24-Compatible-to-part-UT002448SH-192990-1740-G2B2448SN_p_1048.html": 3,
+    "https://www.amphenol-sine.com/RT002448SNH03-Receptacle-Square-Flange-48-Position-Female-Shell-Size-24-with-Silicone-Seal-Compatible-to-part-UT002028SH_p_1049.html": 3,
+    "https://www.amphenol-sine.com/RT010DCG-Receptacle-Dust-Cap-with-Chain-Compatible-to-part-UT010DCG_p_1051.html": 3,
+    "https://www.amphenol-sine.com/RT010RL-Receptacle-Dust-Cap-Rubber-with-Cord-Shell-Size-10_p_1052.html": 3,
+    "https://www.amphenol-sine.com/MP14M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-20-25mm²-14-AWG_p_841.html": 3,
+    "https://www.amphenol-sine.com/MP14M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-20-25mm²-14-AWG_p_842.html": 3,
+    "https://www.amphenol-sine.com/MP14M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-20-25mm²-14-AWG_p_843.html": 3,
+    "https://www.amphenol-sine.com/MP14M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-20-25mm²-14-AWG_p_844.html": 3,
+    "https://www.amphenol-sine.com/MP16M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_857.html": 3,
+    "https://www.amphenol-sine.com/MP16M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_858.html": 3,
+    "https://www.amphenol-sine.com/MP16M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_859.html": 3,
+    "https://www.amphenol-sine.com/MP20M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-34-50mm²-22-20-AWG_p_860.html": 3,
+    "https://www.amphenol-sine.com/MP24M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-14-25mm²-24-26-AWG_p_880.html": 3,
+    "https://www.amphenol-sine.com/MP16M23F-Size-16-Pin-Contact-Machined-Gold-Flash-13A-Wire-Range-75-15mm²-18-16-AWG_p_855.html": 3,
+    "https://www.amphenol-sine.com/MP16M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_856.html": 3,
+    "https://www.amphenol-sine.com/MP20M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_861.html": 3,
+    "https://www.amphenol-sine.com/MP20M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_862.html": 3,
+    "https://www.amphenol-sine.com/MP20M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_863.html": 3,
+    "https://www.amphenol-sine.com/MP20M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_864.html": 3,
+    "https://www.amphenol-sine.com/MP24M23G10-Size-16-Pin-Contact-Machined-Gold-10µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_881.html": 3,
+    "https://www.amphenol-sine.com/MP24M23G15-Size-16-Pin-Contact-Machined-Gold-15µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_882.html": 3,
+    "https://www.amphenol-sine.com/MP24M23G30-Size-16-Pin-Contact-Machined-Gold-30µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_883.html": 3,
+    "https://www.amphenol-sine.com/MP24M23G5-Size-16-Pin-Contact-Machined-Gold-5µ-13A-Wire-Range-14-25mm²-26-24-AWG_p_884.html": 3,
+    "https://www.amphenol-sine.com/MS14M23F-Size-16-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-20-25mm²-14-AWG_p_906.html": 3,
+    "https://www.amphenol-sine.com/MS14M23G10-Size-16-Socket-Contact-Machined-Gold-10µ-13A-Wire-Range-20-25mm²-14-AWG_p_907.html": 3,
+    "https://www.amphenol-sine.com/MS14M23G15-Size-16-Socket-Contact-Machined-Gold-15µ-13A-Wire-Range-20-25mm²-14-AWG_p_908.html": 3,
+    "https://www.amphenol-sine.com/RT061823SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1076.html": 3,
+    "https://www.amphenol-sine.com/RT061823SNHEC03-23-Position-Plug-Female-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1077.html": 3,
+    "https://www.amphenol-sine.com/RT061823SNH-K-Plug-Kit-23-Position-Female-Shell-Size-18-with-Machined-Contacts-Compatible-to-part-UT061823SH_p_1078.html": 3,
+    "https://www.amphenol-sine.com/RT06104PNH-K-Plug-Kit-4-Position-Male-Shell-Size-10-with-Machined-Contacts-Compatible-to-part-UT06104PH_p_1080.html": 3,
+    "https://www.amphenol-sine.com/RT06104SNH-Plug-4-Position-Female-Shell-Size-10-Compatible-to-part-UT06104SH_p_1081.html": 3,
+    "https://www.amphenol-sine.com/RT06104SNH03-Plug-4-Position-Female-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT06104SH_p_1082.html": 3,
+    "https://www.amphenol-sine.com/RT06104SNHEC-Plug-4-Position-Female-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0051_p_1083.html": 3,
+    "https://www.amphenol-sine.com/RT06104SNHEC03-Plug-4-Position-Female-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Indivual-Wire-Sealing-Compatible-to-part-192993-0051_p_1084.html": 3,
+    "https://www.amphenol-sine.com/RT06104SNH-K-Plug-Kit-4-Position-Female-Shell-Size-10-with-Machined-Contacts-Compatible-to-part-UT06104SH_p_1085.html": 3,
+    "https://www.amphenol-sine.com/MS14M23G30-Size-16-Socket-Contact-Machined-Gold-30µ-Wire-Range-20-25mm²-14-AWG_p_909.html": 3,
+    "https://www.amphenol-sine.com/MS14M23G5-Size-16-Socket-Contact-Machined-Gold-5µ-13A-Wire-Range-20-25mm²-14-AWG_p_910.html": 3,
+    "https://www.amphenol-sine.com/MS16M23G5-Size-16-Socket-Contact-Machined-Gold-5µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_925.html": 3,
+    "https://www.amphenol-sine.com/MS20M23F-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-34-50mm²-20-22-AWG_p_926.html": 3,
+    "https://www.amphenol-sine.com/MS20M23G10-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_927.html": 3,
+    "https://www.amphenol-sine.com/MS20M23G15-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_928.html": 3,
+    "https://www.amphenol-sine.com/RB00011918-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-18_p_944.html": 3,
+    "https://www.amphenol-sine.com/RT00104PNH-Receptacle-Square-Flange-4-Position-Male-Shell-Size-10-Compatible-to-part-UT00104PH-192990-1760G2B104PN_p_950.html": 3,
+    "https://www.amphenol-sine.com/RT00169PNH-Square-Flange-Receptacle-Male-with-O-ring-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1011.html": 3,
+    "https://www.amphenol-sine.com/MS16M23F-Size-16-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-75-15mm²-16-18-AWG_p_921.html": 3,
+    "https://www.amphenol-sine.com/MS16M23G10-Size-16-Socket-Contact-Machined-Gold-10µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_922.html": 3,
+    "https://www.amphenol-sine.com/MS16M23G15-Size-16-Socket-Contact-Machined-Gold-15µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_923.html": 3,
+    "https://www.amphenol-sine.com/MS16M23G30-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-75-15mm²-18-16-AWG_p_924.html": 3,
+    "https://www.amphenol-sine.com/MS20M23G30-Size-16-Socket-Contact-Machined-Gold-30µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_929.html": 3,
+    "https://www.amphenol-sine.com/MS20M23G5-Size-16-Socket-Contact-Machined-Gold-5µ-13A-Wire-Range-34-50mm²-22-20-AWG_p_930.html": 3,
+    "https://www.amphenol-sine.com/RB00011920-Receptacle-Dustcap-without-Nylon-Cord-Rubber-Material-Shell-Size-20_p_945.html": 3,
+    "https://www.amphenol-sine.com/RT00104PNHEC-Receptacle-Square-Flange-4-Position-Male-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0071_p_951.html": 3,
+    "https://www.amphenol-sine.com/RT00104PNH-K-Receptacle-Kit-Square-Flange-4-Position-Male-Shell-Size-10-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT06104PH_p_952.html": 3,
+    "https://www.amphenol-sine.com/RT00104SNH-Receptacle-Square-Flange-4-Position-Female-Shell-Size-10-Compatible-to-part-UT00104SH192990-1660_p_953.html": 3,
+    "https://www.amphenol-sine.com/RT00169PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1012.html": 3,
+    "https://www.amphenol-sine.com/RT00169PNHEC03-Square-Flange-Receptacle-Male-with-Silicone-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A350V-Shell-Size-16_p_1013.html": 3,
+    "https://www.amphenol-sine.com/RT00169SNH-Square-Flange-Receptacle-Female-with-O-ring-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1014.html": 3,
+    "https://www.amphenol-sine.com/RT001823PNH-Receptacle-Square-Flange-23-Position-Male-Shell-Size-18-Compatible-to-part-UT01823PH-192990-1810_p_1018.html": 3,
+    "https://www.amphenol-sine.com/RT001823PNH03-Receptacle-Square-Flange-23-Position-Male-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT001823PH_p_1019.html": 3,
+    "https://www.amphenol-sine.com/RT001823PNHEC-Square-Flange-Receptacle-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Contact-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1020.html": 3,
+    "https://www.amphenol-sine.com/RT001823SNH03-Receptacle-Square-Flange-23-Position-Female-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT001823SH_p_1024.html": 3,
+    "https://www.amphenol-sine.com/RT001823SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1025.html": 3,
+    "https://www.amphenol-sine.com/RT001823SNHEC03-23-Position-Square-Flange-Receptacle-Female-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1026.html": 3,
+    "https://www.amphenol-sine.com/RT00169SNH03-Square-Flange-Receptacle-Female-with-Silicone-O-ring-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1015.html": 3,
+    "https://www.amphenol-sine.com/RT00169SNHEC-Square-Flange-Receptacle-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1016.html": 3,
+    "https://www.amphenol-sine.com/RT00169SNHEC03-Square-Flange-Receptacle-Female-with-Silicone-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Mixed-Contact-Sizes-25mm-16-23A-13A250V-Shell-Size-16_p_1017.html": 3,
+    "https://www.amphenol-sine.com/RT001823PNHEC03-23-Position-Square-Flange-Receptacle-Male-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1021.html": 3,
+    "https://www.amphenol-sine.com/RT001823PNH-K-Receptacle-Kit-Square-Flange-23-Position-Male-Shell-Size-18-with-Machined-Gold-Contacts-Size-16-18-16AWG-Gasket-Compatible-to-part-UT001823PH_p_1022.html": 3,
+    "https://www.amphenol-sine.com/RT001823SNH-Receptacle-Square-Flange-23-Position-Female-Shell-Size-18-Compatible-to-part-UT001823SH-192990-1710-G2B1619SN_p_1023.html": 3,
+    "https://www.amphenol-sine.com/RT06104PNH-Plug-4-Position-Male-Shell-Size-10-with-Silicone-Seal-Compatible-to-part-UT06104PH-192922-1250-G6B104PN_p_1060.html": 3,
+    "https://www.amphenol-sine.com/RT061609SNH-Plug-Female-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1065.html": 3,
+    "https://www.amphenol-sine.com/RT061609SNH03-Plug-Female-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1066.html": 3,
+    "https://www.amphenol-sine.com/RT061609SNHEC-Plug-Female-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1067.html": 3,
+    "https://www.amphenol-sine.com/RT061823PNHEC03-23-Position-Plug-Male-Shell-Size-18-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1072.html": 3,
+    "https://www.amphenol-sine.com/RT061823PNH-K-Plug-Kit-23-Position-Male-Shell-Size-18-with-Machined-Contacts-Compatible-to-part-UT061823PH_p_1073.html": 3,
+    "https://www.amphenol-sine.com/RT061823SNH-Plug-23-Position-Female-Shell-Size-18-Compatible-to-part-UT061823SH-192990-1380_p_1074.html": 3,
+    "https://www.amphenol-sine.com/RT061823SNH03-Plug-23-Position-Female-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT061823SH_p_1075.html": 3,
+    "https://www.amphenol-sine.com/RT06104PNH03-Plug-4-Position-Male-Shell-Size-10-Compatible-to-part-UT06104PH_p_1061.html": 3,
+    "https://www.amphenol-sine.com/RT06104PNHEC-Plug-4-Position-Male-Shell-Size-10-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0011_p_1062.html": 3,
+    "https://www.amphenol-sine.com/RT06104PNHEC03-4-Position-Plug-Male-Shell-Size-10-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing-Comparable-to-PN-192993-0011_p_1063.html": 3,
+    "https://www.amphenol-sine.com/RT061609PNHEC03-9-45-Position-Plug-Male-Shell-Size-16-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1064.html": 3,
+    "https://www.amphenol-sine.com/RT061609SNHEC03-9-45-Position-Plug-Female-Shell-Size-16-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1068.html": 3,
+    "https://www.amphenol-sine.com/RT061823PNH-Plug-23-Position-Male-Shell-Size-18-Compatible-to-part-UT061823PH-192990-1320_p_1069.html": 3,
+    "https://www.amphenol-sine.com/RT061823PNH03-Plug-23-Position-Male-Shell-Size-18-with-Silicone-Seal-Compatible-to-part-UT061823PH_p_1070.html": 3,
+    "https://www.amphenol-sine.com/RT061823PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-23-Contacts-Size-16-14-26AWG-13A500V-Shell-Size-18_p_1071.html": 3,
+    "https://www.amphenol-sine.com/RT061412PNH03-Plug-12-Position-Male-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT061412PH_p_1107.html": 3,
+    "https://www.amphenol-sine.com/RT061412PNHEC-Plug-14-Position-Male-Shell-Size-12-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192900-0309_p_1108.html": 3,
+    "https://www.amphenol-sine.com/RT061412PNHEC03-14-Position-Plug-Male-Shell-Size-12-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing-Comparable-to-PN-192993-0013_p_1109.html": 3,
+    "https://www.amphenol-sine.com/RT061412PNH-K-Plug-Kit-12-Position-Male-Shell-Size-14-with-Machined-Contacts-Compatible-to-part-UT061412PH_p_1110.html": 3,
+    "https://www.amphenol-sine.com/RT061412SNH-K-Plug-Kit-12-Position-Female-Shell-Size-14-with-Machined-Contacts-Compatible-to-part-UT061412SH_p_1115.html": 3,
+    "https://www.amphenol-sine.com/RT06142PNH-Plug-Male-with-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1116.html": 3,
+    "https://www.amphenol-sine.com/RT06142PNH03-Plug-Male-with-Silicone-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1117.html": 3,
+    "https://www.amphenol-sine.com/RT06148PNH-Plug-Male-with-O-ring-Seal-8-Contacts-Contact-Size-16-14-26AWG-13A500V-Shell-Size-14_p_1132.html": 3,
+    "https://www.amphenol-sine.com/RT06148PNH03-8-Position-Plug-Male-Shell-Size-14-with-Silicone-Seal_p_1133.html": 3,
+    "https://www.amphenol-sine.com/RT061412PNH-Plug-12-Position-Male-Shell-Size-14-Compatible-to-part-UT061412PH-192922-1270-G6B1492PN_p_1106.html": 3,
+    "https://www.amphenol-sine.com/RT061412SNH-Plug-12-Position-Female-Shell-Size-14-Compatible-to-part-UT061412SH-192900-0236-G6B1492SN_p_1111.html": 3,
+    "https://www.amphenol-sine.com/RT061412SNH03-Plug-12-Position-Female-Shell-Size-14-with-Silicone-Seal-Compatible-to-part-UT061412SH_p_1112.html": 3,
+    "https://www.amphenol-sine.com/RT061412SNHEC-Plug-14-Position-Female-Shell-Size-12-and-End-Cap-with-Individual-Wire-Sealing-Compatible-to-part-192993-0053_p_1113.html": 3,
+    "https://www.amphenol-sine.com/RT06142PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1118.html": 3,
+    "https://www.amphenol-sine.com/RT06142PNHEC03-4-22-Position-Plug-Male-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1119.html": 3,
+    "https://www.amphenol-sine.com/RT06142SNH-Plug-Female-with-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1120.html": 3,
+    "https://www.amphenol-sine.com/RT06142SNH03-Plug-Female-with-O-ring-Seal-4-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-14_p_1121.html": 3,
+    "https://www.amphenol-sine.com/RT06148PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-8-Contacts-Contact-Size-16-14-26AWG-13A500V-Shell-Size-14_p_1134.html": 3,
+    "https://www.amphenol-sine.com/RT06148PNHEC03-8-Position-Plug-Male-Shell-Size-14-Silicone-Seal-and-End-Cap-with-Individual-Wire-Sealing_p_1135.html": 3,
+    "https://www.amphenol-sine.com/RT061609PNH-Plug-Male-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1158.html": 3,
+    "https://www.amphenol-sine.com/RT061609PNH03-Plug-Male-with-Silicone-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1159.html": 3,
+    "https://www.amphenol-sine.com/RT061609PNHEC-Plug-Male-with-O-ring-Seal-and-End-Cap-with-Individual-Rear-Wire-Seal-Sizes-25mm-16-23A-13A500V_p_1160.html": 3,
+    "https://www.amphenol-sine.com/RT071609PNH-Jam-Nut-Receptacle-Male-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1291.html": 3,
+    "https://www.amphenol-sine.com/RT071609PNH03-9-45-Position-Jam-Nut-Receptacle-Male-Shell-Size-16-with-Silicone-Seal_p_1292.html": 3,
+    "https://www.amphenol-sine.com/RT071609SNH-Jam-Nut-Receptacle-Female-with-O-ring-Seal-9-Contacts-Sizes-25mm-16-23A-13A500V-Shell-Size-16_p_1295.html": 3,
+    "https://www.amphenol-sine.com/SS14M1G10-Size-16-Stamped-Formed-Socket-Contact-10-Gold-Plating-13A-Wire-Range-14-16AWG-Reel-of-3000_p_1420.html": 3,
+    "https://www.amphenol-sine.com/SS14M1G15-Size-16-Stamped-Formed-Socket-Contact-15-Gold-Plating-13A-Wire-Range-14-16AWG-Reel-of-3000_p_1421.html": 3,
+    "https://www.amphenol-sine.com/SS14M1G30-Size-16-Stamped-Formed-Socket-Contact-30-Gold-Plating-13A-Wire-Range-14-16AWG-Reel-of-3000_p_1422.html": 3,
+    "https://www.amphenol-sine.com/SS14M1G5-Socket-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-20-25mm²-14AWG-13A_p_1423.html": 3,
+    "https://www.amphenol-sine.com/SS16M1F-Socket-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-75-15mm²-18-16AWG-13A-Compatible-to-part-SC16M11D70_p_1424.html": 3,
+    "https://www.amphenol-sine.com/SS16M1G10-Socket-Contact-Contact-Size-16-Stamped-10µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1425.html": 3,
+    "https://www.amphenol-sine.com/SS16M1G15-Socket-Contact-Size-16-Stamped-Gold-15µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1426.html": 3,
+    "https://www.amphenol-sine.com/SS16M1G30-Socket-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1427.html": 3,
+    "https://www.amphenol-sine.com/SS16M1G5-Socket-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1428.html": 3,
+    "https://www.amphenol-sine.com/SS20M1F-Socket-Contact-Size-16-Stamped-Gold-Flash-Wire-Range-34-50mm²-20-22AWG-13A-Compatible-to-part-SC20M1D70_p_1429.html": 3,
+    "https://www.amphenol-sine.com/SS20M1G10-Socket-Contact-Size-16-Stamped-Gold-10µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1430.html": 3,
+    "https://www.amphenol-sine.com/SS20M1G15-Socket-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1431.html": 3,
+    "https://www.amphenol-sine.com/RT0B-16CG-NS1-Backshell-90°-Shell-Size-16-100-140mm_p_1335.html": 3,
+    "https://www.amphenol-sine.com/RT0B-16CG-NS2-Backshell-90°-Shell-Size-16-135-170mm_p_1336.html": 3,
+    "https://www.amphenol-sine.com/RT0L-16CG-S1-Long-Backshell-straight-Shell-Size-16-Cable-Range-90-145mm_p_1351.html": 3,
+    "https://www.amphenol-sine.com/RT0L-16CG-S2-Long-Backshell-straight-Shell-Size-16-Cable-Range-135-170mm_p_1352.html": 3,
+    "https://www.amphenol-sine.com/RT0S-16CG-NS1-Short-Backshell-straight-Shell-Size-16-100-140mm_p_1358.html": 3,
+    "https://www.amphenol-sine.com/RT0S-16CG-NS2-Short-Backshell-straight-Shell-Size-16-135-170mm_p_1359.html": 3,
+    "https://www.amphenol-sine.com/RT616DCG-Plug-Dust-Cap-with-Chain-Shell-Size-16-Compatible-to-part-UTG616DCG_p_1375.html": 3,
+    "https://www.amphenol-sine.com/RTFD16B-Shell-Size-16-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD15B_p_1383.html": 3,
+    "https://www.amphenol-sine.com/SP12A1T-25mm-Stamped-Formed-Pin-Contact-Tin-Plating-23A-Wire-Range-14-12-AWG_p_1387.html": 2,
+    "https://www.amphenol-sine.com/SP14M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-20-25mm²-14AWG-13A-Compatible-to-part-SM14M1D70-192990-2620_p_1388.html": 3,
+    "https://www.amphenol-sine.com/SP14M1G10-Pin-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-20-25mm²-14AWG-13A_p_1389.html": 3,
+    "https://www.amphenol-sine.com/SP14M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-20-25mm²-14AWG-13A_p_1390.html": 3,
+    "https://www.amphenol-sine.com/SP14M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-20-25mm²-14AWG-13A_p_1391.html": 3,
+    "https://www.amphenol-sine.com/SP14M1G5-Pin-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-20-25mm²-14AWG-13A_p_1392.html": 3,
+    "https://www.amphenol-sine.com/SP16M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-75-15mm²-18-16AWG-13A-Compatible-to-part-SM16M11D70-192990-2630_p_1393.html": 3,
+    "https://www.amphenol-sine.com/SP16M1G10-Pin-Contact-Size-16-Stamped-Gold-10µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1394.html": 3,
+    "https://www.amphenol-sine.com/SP16M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1395.html": 3,
+    "https://www.amphenol-sine.com/SP16M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1396.html": 3,
+    "https://www.amphenol-sine.com/SP16M1G5-Pin-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-75-15mm²-18-16AWG-13A_p_1397.html": 3,
+    "https://www.amphenol-sine.com/SP20M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-34-50mm²-22-20AWG-13A-Compatible-to-part-SM20M1D70-192990-2640_p_1398.html": 3,
+    "https://www.amphenol-sine.com/SP20M1G10-Pin-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1399.html": 3,
+    "https://www.amphenol-sine.com/SP20M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1400.html": 3,
+    "https://www.amphenol-sine.com/SP20M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1401.html": 3,
+    "https://www.amphenol-sine.com/SP20M1G5-Pin-Contact-Size-16-Stamped-Gold-5µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1402.html": 3,
+    "https://www.amphenol-sine.com/SP24M1F-Pin-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-14-25mm²-14-25mm²-26-24AWG-13A-Compatible-to-part-SM24M1D70-192990-2650_p_1408.html": 3,
+    "https://www.amphenol-sine.com/SP24M1G10-Pin-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1409.html": 3,
+    "https://www.amphenol-sine.com/SP24M1G15-Pin-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1410.html": 3,
+    "https://www.amphenol-sine.com/SP24M1G30-Pin-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1411.html": 3,
+    "https://www.amphenol-sine.com/SP24M1G5-Pin-Contact-Stamped-Size-16-Gold-5µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1412.html": 3,
+    "https://www.amphenol-sine.com/SS20M1G30-Socket-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1432.html": 3,
+    "https://www.amphenol-sine.com/SS20M1G5-Socket-Contact-Size-16-Stamped-Gold-5µ-Wire-Range-34-50mm²-22-20AWG-13A_p_1433.html": 3,
+    "https://www.amphenol-sine.com/SS24M1G10-Socket-Contact-Stamped-Size-16-Gold-10µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1440.html": 3,
+    "https://www.amphenol-sine.com/SS24M1G15-Socket-Contact-Stamped-Size-16-Gold-15µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1441.html": 3,
+    "https://www.amphenol-sine.com/SS24M1G30-Socket-Contact-Stamped-Size-16-Gold-30µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1442.html": 3,
+    "https://www.amphenol-sine.com/SS24M1G5-Socket-Contact-Stamped-Size-16Gold-5µ-Wire-Range-14-25mm²-26-24AWG-13A_p_1443.html": 3,
+    "https://www.amphenol-sine.com/SS14M1F-Socket-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-20-25mm²-14-AWG-13A-Compatible-to-part-SC14M1D70-192990-2660-Comparable-to-PN-SC14M1D70_p_1419.html": 3,
+    "https://www.amphenol-sine.com/SS24M1F-Socket-Contact-Stamped-Size-16-Gold-Flash-Wire-Range-14-25mm²-26-24AWG-13A-Compatible-to-part-SC24M1D70_p_1439.html": 3,
+    "https://www.amphenol-sine.com/RT071609SNH03-9-45-Position-Jam-Nut-Receptacle-Female-Shell-Size-16-with-Silicone-Seal_p_3567.html": 3,
+    "https://www.amphenol-sine.com/MS20W23F-Size-20-Socket-Contact-Machined-Gold-Flash-75A-Wire-Range-34-50mm%C2%B2-20-22-AWG_p_941.html": 1,
+    "https://www.amphenol-sine.com/MS20W23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_942.html": 1,
+    "https://www.amphenol-sine.com/MS20W23G15-Size-20-Socket-Contact-Machined-Gold-15%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_943.html": 1,
+    "https://www.amphenol-sine.com/MS20W23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_781.html": 1,
+    "https://www.amphenol-sine.com/MS20W23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-75A-Wire-Range-34-50mm%C2%B2-22-20-AWG_p_782.html": 1,
+    "https://www.amphenol-sine.com/MS24M23F-Size-20-Socket-Contact-Machined-Gold-Flash-13A-Wire-Range-14-25mm%C2%B2-24-26-AWG_p_8878.html": 3,
+    "https://www.amphenol-sine.com/MS24M23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8880.html": 3,
+    "https://www.amphenol-sine.com/MS24M23G15-Size-20-Socket-Contact-Machined-Gold-15%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8881.html": 3,
+    "https://www.amphenol-sine.com/MS24M23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8882.html": 3,
+    "https://www.amphenol-sine.com/MS24M23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-13A-Wire-Range-14-25mm%C2%B2-26-24-AWG_p_8879.html": 3,
+    "https://www.amphenol-sine.com/MS24W23F-Size-20-Socket-Contact-Machined-Gold-Flash-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_788.html": 1,
+    "https://www.amphenol-sine.com/MP24W23F-Size-20-Pin-Contact-Machined-Gold-Flash-75A-Wire-Range-13-25mm²-26-24-AWG_p_885.html": 2,
+    "https://www.amphenol-sine.com/MS24W23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B575A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_789.html": 1,
+    "https://www.amphenol-sine.com/MP24W23G10-Size-20-Pin-Contact-Machined-Gold-10µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_886.html": 2,
+    "https://www.amphenol-sine.com/MS24W23G15-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_790.html": 1,
+    "https://www.amphenol-sine.com/MP24W23G15-Size-20-Pin-Contact-Machined-Gold-15µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_887.html": 2,
+    "https://www.amphenol-sine.com/MS24W23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_791.html": 1,
+    "https://www.amphenol-sine.com/MP24W23G30-Size-20-Pin-Contact-Machined-Gold-30µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_888.html": 2,
+    "https://www.amphenol-sine.com/MS24W23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-75A-Wire-Range-13-25mm%C2%B2-26-24-AWG_p_792.html": 1,
+    "https://www.amphenol-sine.com/MP24W23G5-Size-20-Pin-Contact-Machined-Gold-5µ-75A-Wire-Range-13-25mm²-26-24-AWG_p_889.html": 2,
+    "https://www.amphenol-sine.com/MS28W23F-Size-20-Socket-Contact-Machined-Gold-Flash-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_793.html": 1,
+    "https://www.amphenol-sine.com/MS28W23G10-Size-20-Socket-Contact-Machined-Gold-10%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_794.html": 1,
+    "https://www.amphenol-sine.com/MS28W23G15-Size-20-Socket-Contact-Machined-Gold-15%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_795.html": 1,
+    "https://www.amphenol-sine.com/MS28W23G30-Size-20-Socket-Contact-Machined-Gold-30%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_796.html": 1,
+    "https://www.amphenol-sine.com/MS28W23G5-Size-20-Socket-Contact-Machined-Gold-5%C2%B5-75A-Wire-Range-05-08mm%C2%B2-30-28-AWG_p_797.html": 1,
+    "https://www.amphenol-sine.com/QXRT20-Contact-Extraction-Tool-20-%C3%98-10-Contact-Comparable-to-PN-RX20D44_p_10630.html": 2,
+    "https://www.amphenol-sine.com/SP20W2F-Size-20-Stamped-Formed-Pin-Contact-Gold-Flash-Plating-5A-Wire-Range-18-22AWG-3-Tangs-3000-pcs-Reel_p_8553.html": 2,
+    "https://www.amphenol-sine.com/SP20W2T-Size-20-Pin-Contact-Stamped-Tin-over-Nickel-5A-Wire-Range-34-50mm²-20-22-AWGwith-3-Tangs_p_8727.html": 3,
+    "https://www.amphenol-sine.com/RT0B-12CG-S2-Backshell-90%C2%B0-Shell-Size-12-Cable-Range-85-125mm_p_8267.html": 2,
+    "https://www.amphenol-sine.com/RT0L-12CG-NS1-Long-Backshell-Straight-Shell-Size-12-65-100mm_p_8301.html": 2,
+    "https://www.amphenol-sine.com/RT0L-12CG-NS2-Long-Backshell-Straight-Shell-Size-12-90-125mm_p_8300.html": 2,
+    "https://www.amphenol-sine.com/RTFD12B-Shell-Size-12-Square-Flange-Receptacle-Gaskets-Thickness-08mm-%C2%B102-Compatible-to-part-UTFD13B_p_1381.html": 2,
+    "https://www.amphenol-sine.com/SS12A1T-10-25mm-Stamped-Formed-Socket-Contact-Tin-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8813.html": 3,
+    "https://www.amphenol-sine.com/SS12A1F-25mm-Stamped-Formed-Socket-Contact-Gold-Flash-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8831.html": 3,
+    "https://www.amphenol-sine.com/SS12A1G10-25mm-Stamped-Formed-Socket-Contact-10-Gold-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8832.html": 3,
+    "https://www.amphenol-sine.com/SS12A1G15-25mm-Stamped-Formed-Socket-Contact-15-Gold-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8833.html": 3,
+    "https://www.amphenol-sine.com/SS12A1G30-25mm-Stamped-Formed-Socket-Contact-30-Gold-Plating-23A-Wire-Range-12-14AWG-Reel-of-1000_p_8834.html": 3,
+    "https://www.amphenol-sine.com/SS12A1F-10-25mm-Stamped-Formed-Socket-Contact-Gold-Fash-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8872.html": 3,
+    "https://www.amphenol-sine.com/SS12A1G10-10-25mm-Stamped-Formed-Socket-Contact-10µ-Gold-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8873.html": 3,
+    "https://www.amphenol-sine.com/SS12A1G15-10-25mm-Stamped-Formed-Socket-Contact-15µ-Gold-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8874.html": 3,
+    "https://www.amphenol-sine.com/SS12A1G30-10-25mm-Stamped-Formed-Socket-Contact-30µ-Gold-Plating-23A-Wire-Range-10AWG-Reel-of-1000_p_8875.html": 3,
+    "https://www.amphenol-sine.com/SS20W1F-Socket-Contact-Stamped-Size-20-Gold-Flash-Wire-Range-34-50mm%C2%B2-20-22AWG-5A-Compatible-to-part-SC20W3J_p_1434.html": 3,
+    "https://www.amphenol-sine.com/RT0B-14CG-NS1-Backshell-90°-Shell-Size-14-65-100mm_p_1331.html": 3,
+    "https://www.amphenol-sine.com/RT0B-14CG-NS2-Backshell-90°-Shell-Size-14-90-125mm_p_1332.html": 3,
+    "https://www.amphenol-sine.com/RT0L-14CG-S1-Long-Backshell-straight-Shell-Size-14-Cable-Range-60-105mm_p_1347.html": 3,
+    "https://www.amphenol-sine.com/RT0L-14CG-S2-Long-Backshell-straight-Shell-Size-14-Cable-Range-85-125mm_p_1348.html": 3,
+    "https://www.amphenol-sine.com/RT0S-14CG-NS1-Short-Backshell-Straight-Shell-Size-14-65-105mm_p_1354.html": 3,
+    "https://www.amphenol-sine.com/RT614DCG-Plug-Dust-Cap-with-Chain-Shell-Size-14-Compatible-to-part-UTG614DCG_p_1373.html": 3,
+    "https://www.amphenol-sine.com/RTFD14B-Shell-Size-14-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD14B_p_1382.html": 3,
+    "https://www.amphenol-sine.com/RT0L-18CG-S1-Long-Backshell-straight-Shell-Size-18-Cable-Range-90-145mm_p_1253.html": 3,
+    "https://www.amphenol-sine.com/RT0L-18CG-S2-Long-Backshell-straight-Shell-Size-18-Cable-Range-135-170mm_p_1254.html": 3,
+    "https://www.amphenol-sine.com/RT0S-18CG-NS1-Short-Backshell-straight-Shell-Size-18-100-140mm_p_1362.html": 3,
+    "https://www.amphenol-sine.com/RT0S-18CG-NS2-Short-Backshell-Straight-Shell-Size-18-135-170mm_p_1363.html": 3,
+    "https://www.amphenol-sine.com/RT618DCG-Plug-Dust-Cap-with-Chain-Shell-Size-18-Compatible-to-part-UTG618DCG_p_1377.html": 3,
+    "https://www.amphenol-sine.com/RTFD18B-Shell-Size-18-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD16B_p_1384.html": 3,
+    "https://www.amphenol-sine.com/RT0S-10CG-NS1-Short-Backshell-straight-Cable-Range-3-65mm_p_1261.html": 3,
+    "https://www.amphenol-sine.com/RT0S-10CG-NS2-Short-Backshell-straight-Cable-Range-5-85mm_p_1262.html": 3,
+    "https://www.amphenol-sine.com/RT0L-10CG-S1-Long-Backshell-straight-Shell-Size-10-Cable-Range-30-65mm_p_1339.html": 3,
+    "https://www.amphenol-sine.com/RT0L-10CG-S2-Long-Backshell-straight-Shell-Size-10-Cable-Range-50-85mm_p_1340.html": 3,
+    "https://www.amphenol-sine.com/RT610DCG-Plug-Dust-Cap-with-Chain-Shell-Size-10-Compatible-to-part-UTG610DCG_p_1369.html": 3,
+    "https://www.amphenol-sine.com/RTFD10B-Shell-Size-10-Square-Flange-Receptacle-Gaskets-Thickness-08mm-±02-Compatible-to-part-UTFD12B_p_1380.html": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=11&filename=CHM-1-2715.pdf|CHM-1-2054.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-002GF-P2.0.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-01GF-P2.0.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-41GF-P2.0.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3F-71GF-P2.0.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=J3KP-VS.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-002GF-M2.0N.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-01GF-M2.0N.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-41GF-M2.0N.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=SF3M-71GF-M2.0N.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-01V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-01V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-02V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-02V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-03V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-03V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-04V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-04V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-06V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-06V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-01V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-01V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-02V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-02V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-03V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-03V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-04V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-04V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FSS-06V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FSS-06V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-01V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-01V-KX.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-02V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-02V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-03V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-03V-KX.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-04V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-04V-KX.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-01V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-01V-KY.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-02V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-02V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-03V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-03V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSF-04V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSF-04V-KY.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-01V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-01V-KX.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-02V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-02V-KX.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-03V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-03V-KX.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-04V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-04V-KX.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-01V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-01V-KY.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-02V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-02V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-03V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-03V-KY.pdf": 1,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSP-04V-KY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSP-04V-KY.pdf": 2,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MSPL-04V-KX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MSPL-04V-KX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-06V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-06V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-12V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-12V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-20V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-20V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-06V-KYY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-06V-KYY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-12V-KYY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-12V-KYY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-06V-KXY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-06V-KXY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32FMS-12V-KXY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32FMS-12V-KXY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-06V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-06V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-12V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-12V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-06V-KYY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-06V-KYY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-12V-KYY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-12V-KYY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-06V-KXY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-06V-KXY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDF-12V-KXY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDF-12V-KXY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-06V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-06V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-12V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-12V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-20V-KXX.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-20V-KXX.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-06V-KYY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-06V-KYY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-12V-KYY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-12V-KYY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-06V-KXY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-06V-KXY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F32MDP-12V-KXY.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F32MDP-12V-KXY.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-02V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-02V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-04V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-04V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-06V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-06V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-10V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-10V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35FDC-00(2-A1D)V-EC.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35FDC-00(2-A1D)V-EC.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P12B-F35DK-GFAR.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P12B-F35DK-GFAR.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35MDF-12V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35MDF-12V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F35MDP-12V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F35MDP-12V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-03V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-03V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-09V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-09V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-18V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-18V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-24V-K.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-24V-K.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=F36FTC-21(24-C8T)V-KC.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=F36FTC-21(24-C8T)V-KC.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P09B-F36TK-GFR.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P09B-F36TK-GFR.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P18B-F36TK-GFR.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P18B-F36TK-GFR.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P09B-F36TK-GFAR.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P09B-F36TK-GFAR.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P18B-F36TK-GFAR.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P18B-F36TK-GFAR.pdf": 3,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=3&filename=P24B-F36TK-GFAR.pdf": 4,
+    "https://www.jst-mfg.com/product/index.php?type=10&series=137&doc=4&filename=P24B-F36TK-GFAR.pdf": 3
+  },
+  "removed_duplicate_urls": [
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d039d1c",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d0e9537",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d1a448a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d25e05d",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d331f09",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d47931f",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d534cc3",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d5ee138",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d7ab36a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d866d98",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d9211f1",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81d9d007c",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81da89429",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81db44eb0",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81dc1ad04",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81dccbf36",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81dd86066",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81dee41c8",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81dfa04ef",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e05a8bc",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e113c8d",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e1ce294",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e288002",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e341fde",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e419d06",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e4c7ccf",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e57fc2e",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e63b20e",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e6ea292",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e8cfabe",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81e98ba7b",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81eacb668",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81eb86605",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81ecc7529",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81ed9e2ab",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81eee347a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f08e053",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f14a35a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f202214",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f2b1850",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f36bcd8",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f423c69",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f4d20d0",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f58bb60",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f665539",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f71fb7f",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f7ccb6a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f888a1a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f944079",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81f9f3910",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81faae815",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81fb6767d",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81fc213a0",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81fcd1c5a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81fdac280",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81fe6551a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81ff1ce2d",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b81ffcccdb",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82008a10e",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820146021",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820200d06",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8202b22a5",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82036c946",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820428d41",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820503f58",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8205bd193",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82067a2eb",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82075dc56",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820816309",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8209769fd",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820a32ca2",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820b9ea39",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820c5810b",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820d125ed",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820de219b",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820ea022c",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b820f59f32",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82104b128",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821103af6",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8211b22c5",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821330b9b",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8213dd776",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821496c1d",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821552e54",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8216317af",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8216e0b62",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821832f30",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8218e1ce1",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82199d6d6",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821a58649",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821b13c39",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821bc1bf7",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821c7dc30",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821d3947b",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821e2222a",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821ed0178",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b821f89089",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8220443d4",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8220f3a38",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8221abe85",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822264324",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82231bccf",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8223c93d4",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82248400b",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82264ffa5",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8227325f3",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8227e0d5d",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8228d1240",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82298b5be",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822a46b15",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822b01b23",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822bb0236",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822d1cadc",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822e7f0c3",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b822f5f6cd",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b82301abe8",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b8230c7070",
+    "https://www.jst-mfg.com/product/pdf/eng/eJFA-J300.pdf?6b2b844821893",
+    "https://www.jst-mfg.com/product/pdf/jpn/JFA-J300.pdf?6b2b84bad2f6d"
+  ],
+  "global_closure": "OPEN"
+}

@@ -2,7 +2,7 @@
 import json
 import re
 from catalog_rules_v3 import _identity
-FIELDS={'CONTACT_FIT':('contact_gender',),'CONTACT_ELIGIBILITY':('contact_gender',),'MATING_INTERFACE':('positions','contact_gender'),'MATING_DECLARED':('shell_size','positions','contact_gender'),'FRAME_HOOD':('shell_size',),'BACKSHELL_FIT':('shell_size','rear_thread'),'MODULE_FRAME':('contact_gender',),'TOOL_SELECTION':(),'DUMMY_FRAME':(),'GLAND_HOOD':()}
+FIELDS={'CONTACT_FIT':('contact_gender',),'CONTACT_ELIGIBILITY':('contact_gender',),'MATING_INTERFACE':('positions','contact_gender'),'MATING_DECLARED':('shell_size','positions','contact_gender'),'FRAME_HOOD':('shell_size',),'BACKSHELL_FIT':('shell_size','rear_thread'),'MODULE_FRAME':('contact_gender',),'TOOL_SELECTION':(),'DUMMY_FRAME':(),'GLAND_HOOD':(),'HARTING_MODULE_FRAME':(),'INSERT_ENCLOSURE':('shell_size',)}
 LIMIT='이 판정은 지정 기구 접속부/적용 접점만 확인합니다. 실제 캐비티 배치, 전선·압착, 전압·전류·온도, 핀맵, 사내 승인은 별도입니다.'
 
 def evaluate_pair(cat,a,b,context=None):
@@ -23,6 +23,21 @@ def evaluate_pair(cat,a,b,context=None):
             if x is None or y is None:missing.append('필수 사양 없음: '+field);continue
             bad=x==y if scope in ('MATING_INTERFACE','MATING_DECLARED') and field=='contact_gender' else x!=y
             if bad:return 'ng',['접속부 사양 불일치: %s=%s / %s'%(field,x,y),why(r)]
+        if scope=='HARTING_MODULE_FRAME':
+            if {a.get('category'),b.get('category')}!={'INSERT','FRAME'}:
+                return 'unknown',['모듈/프레임 분류 확인 필요',why(r)]
+            module,frame=(a,b) if a.get('category')=='INSERT' else (b,a)
+            slots,sc=_identity(cat,module,'module_slots')
+            cap,cc=_identity(cat,frame,'module_capacity')
+            sex,xc=_identity(cat,module,'contact_gender')
+            side,yc=_identity(cat,frame,'frame_side')
+            if sc or cc or xc or yc or None in (slots,cap,sex,side):
+                missing.append('모듈 슬롯/프레임 방향 사양 미확인')
+            elif not isinstance(slots,(int,float)) or not isinstance(cap,(int,float)) or slots<=0 or cap<=0:
+                missing.append('슬롯 수 사양 오류')
+            elif slots>cap or sex!=side:return 'ng',['프레임 슬롯 또는 방향 불일치',why(r)]
+        if scope=='INSERT_ENCLOSURE' and not ({a.get('category'),b.get('category')} in ({'INSERT','HOOD'},{'INSERT','HOUSING'})):
+            return 'unknown',['인서트/후드/하우징 분류 확인 필요',why(r)]
         if scope=='DUMMY_FRAME':
             if {a.get('category'),b.get('category')}!={'INSERT','FRAME'}:
                 return 'unknown',['더미 모듈/프레임 분류 확인 필요',why(r)]

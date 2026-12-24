@@ -1,7 +1,7 @@
 """Source-backed interface checks, not electrical or production approval."""
 import json
 from catalog_rules_v3 import _identity
-FIELDS={'CONTACT_FIT':('contact_gender',),'CONTACT_ELIGIBILITY':('contact_gender',),'MATING_INTERFACE':('positions','contact_gender'),'MATING_DECLARED':('shell_size','contact_gender'),'FRAME_HOOD':('shell_size',),'BACKSHELL_FIT':('shell_size','rear_thread'),'MODULE_FRAME':('contact_gender',),'TOOL_SELECTION':()}
+FIELDS={'CONTACT_FIT':('contact_gender',),'CONTACT_ELIGIBILITY':('contact_gender',),'MATING_INTERFACE':('positions','contact_gender'),'MATING_DECLARED':('shell_size','positions','contact_gender'),'FRAME_HOOD':('shell_size',),'BACKSHELL_FIT':('shell_size','rear_thread'),'MODULE_FRAME':('contact_gender',),'TOOL_SELECTION':()}
 LIMIT='이 판정은 지정 기구 접속부/적용 접점만 확인합니다. 실제 캐비티 배치, 전선·압착, 전압·전류·온도, 핀맵, 사내 승인은 별도입니다.'
 
 def evaluate_pair(cat,a,b,context=None):

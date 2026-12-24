@@ -15,3 +15,6 @@ All 705 original URL records and provenance are preserved in `catalog_url_audit.
 `catalog_url_priority_review.json` records the limited targeted web-source check of seven declared mate leads, including access failures and a voltage conflict. It is review material, not new validated database facts. No compatibility, part records or executable files were modified by this audit. All remaining retrieval targets stay OPEN; new URL identity does not prove new content or compatibility.
 
 Reproduce using `python tools/catalog_url_audit.py --index <pass2-evidence.zip> --workbook data/harness_parts_db.xlsx --output data`. Tests: `python -m unittest discover -s tests -p test_catalog_url_audit.py -v`.
+
+## Pass 3
+The 705-link v4 audit and its 586-target queue are historical snapshots. The live queue is `harness_parts_db.frontier.json`. See `catalog_pass3_summary.json`. HTTP responses and downloaded PDFs do not alone prove compatibility. New leads and failed retrievals remain open.

@@ -18,7 +18,7 @@ class URLAuditTests(unittest.TestCase):
         self.assertNotEqual(url_key(v),url_key(v.replace('KX','KY')))
     def test_real_audit_conservation(self):
         data=ROOT/'data'
-        original=json.loads((data/'harness_parts_db.frontier.json').read_text(encoding='utf-8'))['pending_urls']
+        original=json.loads((data/'catalog_url_frontier_v4.json').read_text(encoding='utf-8'))['pending_urls']
         clean=json.loads((data/'catalog_url_queue.json').read_text(encoding='utf-8'))
         summary=json.loads((data/'catalog_url_summary.json').read_text(encoding='utf-8'))
         self.assertEqual(frontier_digest(original),clean['original_frontier_sha256'])

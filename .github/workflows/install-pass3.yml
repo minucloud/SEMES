@@ -1,0 +1,44 @@
+name: Install validated pass 3 database
+on:
+  push:
+    branches: [catalog-pass3-20261224]
+    paths: ['.github/workflows/install-pass3.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt beautifulsoup4 lxml
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalogue-pass3-results
+          run-id: 51475796412
+          github-token: ${{ github.token }}
+          path: pass3
+      - run: python tools/install_pass3.py
+      - run: python -m unittest discover -s tests -p 'test_catalog*.py' -v
+      - run: python -m unittest discover -s tests -p 'test_closed_loop.py' -v
+      - run: python -m unittest discover -s tests -p 'test_pass3.py' -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pass3-installed-database
+          path: |
+            data/harness_parts_db.xlsx
+            data/harness_parts_db.closed_loop.json
+            data/harness_parts_db.frontier.json
+            data/catalog_pass3_summary.json
+      - name: Commit validated dataset
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/harness_parts_db.xlsx data/harness_parts_db.closed_loop.json data/harness_parts_db.frontier.json data/catalog_pass3_summary.json data/catalog_pass3_results.json data/catalog_url_frontier_v4.json
+          git commit -m 'Install pass 3 manufacturer records with open research frontier'
+          git push origin HEAD:catalog-pass3-20261224

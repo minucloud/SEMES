@@ -539,6 +539,9 @@ class DbLookup(tk.Toplevel):
         ttk.Button(frm, text="조회", command=self.lookup).grid(row=1, column=2, padx=6)
         self.out = tk.Text(frm, wrap="word", font=("Consolas", 10), background="#f8f9fa", relief=tk.FLAT)
         self.out.grid(row=2, column=0, columnspan=3, sticky="nsew", pady=(8, 0))
+        scroll = ttk.Scrollbar(frm, orient=tk.VERTICAL, command=self.out.yview)
+        scroll.grid(row=2, column=3, sticky="ns", pady=(8, 0))
+        self.out.configure(yscrollcommand=scroll.set)
         frm.columnconfigure(0, weight=1)
         frm.columnconfigure(1, weight=1)
         frm.rowconfigure(2, weight=1)
@@ -548,7 +551,7 @@ class DbLookup(tk.Toplevel):
         d = partsdb.db()
         d.load()
         n_w = sum(len(v) for v in d.wires.values())
-        self._write(d.error or f"내장 DB ({d.schema}): 부품 {len(d.parts)}개, 전선 본 DB {n_w}개\n{d.path}\nEtch v2에서는 구 전선 DB는 참고 조회 전용입니다.")
+        self._write(d.error or f"활성 DB: {d.dataset_summary}\n전선 본 DB {n_w}개\n{d.path}\nEtch DB에서는 구 전선 DB는 참고 조회 전용입니다.")
 
     def _write(self, text):
         self.out.configure(state="normal")
@@ -562,23 +565,31 @@ class DbLookup(tk.Toplevel):
         ref = PartRef(no, spec, None)
         ref.db = d.find(spec)
         if not ref.db:
-            ref.wire = d.find_wire(spec)
+            state, reason = d.lookup_issue(spec)
+            ref.error = state + ": " + reason
+            if state == "미등록 / 확인 필요":
+                ref.wire = d.find_wire(spec)
         return ref
 
     @staticmethod
     def _describe(ref):
         if ref.db:
+            d = partsdb.db()
+            if d.etch is not None:
+                return "\n".join(d.etch.part_details(ref.db))
             return f"{ref.db.label} — {ref.db.summary}"
         if ref.wire:
             return f"[전선] {ref.wire.label} — {ref.wire.summary}"
-        return "내장 DB에 없음"
+        return ref.error or "내장 DB에 없음"
 
     def lookup(self):
         a, b = self.a.get().strip(), self.b.get().strip()
         if not a:
             return
         ra = self._ref("A", a)
-        lines = [f"A: {a}\n   → {self._describe(ra)}"]
+        d = partsdb.db()
+        lines = [f"활성 DB: {d.dataset_summary}", f"DB 파일: {d.path}", "",
+                 f"A: {a}\n   → {self._describe(ra)}"]
         if b:
             rb = self._ref("B", b)
             lines.append(f"B: {b}\n   → {self._describe(rb)}")

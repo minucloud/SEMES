@@ -173,14 +173,26 @@ class DbPart:
         if r.get("_etch_v2"):
             bits.extend(f"{label}={r[k]}" for k, label in (
                 ("positions", "극수"), ("pitch_mm", "피치 mm"), ("contact_gender", "접점"),
+                ("shell_size", "셸 크기"), ("contact_size", "접점 크기 코드"),
+                ("contact_size_mm", "접점 mm"), ("keying", "키"), ("module_capacity", "모듈 수"),
                 ("wire_awg_set", "AWG"), ("wire_min_mm2", "최소 mm²"), ("wire_max_mm2", "최대 mm²"),
                 ("insulation_min_mm", "최소 피복 OD mm"), ("insulation_max_mm", "최대 피복 OD mm"),
-                ("thread", "나사"), ("clamp_min_mm", "최소 케이블 OD mm"), ("clamp_max_mm", "최대 케이블 OD mm"),
+                ("thread", "나사"), ("thread_nominal", "나사 호칭"), ("rear_thread", "후면 나사"),
+                ("rear_thread_gender", "후면 나사 암수"), ("clamp_min_mm", "최소 케이블 OD mm"), ("clamp_max_mm", "최대 케이블 OD mm"),
+                ("conductor_mm2", "실제 도체 mm²"), ("cable_od_mm", "완성 외경 mm"),
                 ("catalog_current_A", "카탈로그 전류 A"), ("catalog_voltage_V", "카탈로그 전압 V"),
                 ("temp_max_C", "온도 상한 ℃"), ("plating", "도금"), ("evidence_status", "근거"),
+                ("catalog_current_conditions", "전류 조건"), ("catalog_awg_conditions", "AWG 참고 조건"),
+                ("manufacturer_mating_note", "제조사 상대품 표기"),
                 ("engineering_approval", "사내 승인"), ("catalog_url", "제조사 자료"),
                 ("application_catalog_url", "적용 카탈로그"), ("mandatory_missing", "미확인 사양"),
                 ("remarks", "주의")) if r.get(k) not in (None, ""))
+            if r.get("_conflicting_fields"):
+                bits.append("상충 사양(판정값 미선택)=" + ", ".join(r["_conflicting_fields"]))
+            if r.get("_unverified_fields"):
+                bits.append("정확한 근거 미확인=" + ", ".join(r["_unverified_fields"]))
+            if "_exact_field_count" in r:
+                bits.append(f"확인된 사양 필드 {r['_exact_field_count']}개")
             return ", ".join(str(v) for v in bits if v)
         for k in ("name", "size", "gender", "contact_series", "thread", "locking_system", "description"):
             if r.get(k):
@@ -313,6 +325,13 @@ class PartsDb:
         self._patterns = [(k, _key_pattern(k)) for k in sorted(parts, key=lambda k: len(re.sub(r"[^0-9A-Z]", "", k)), reverse=True)
                           if len(re.sub(r"[^0-9A-Z]", "", k)) >= 3]
         self._mtime, self.error = mtime, ""
+
+    @property
+    def dataset_summary(self):
+        return self.etch.dataset_summary if self.etch is not None else f"{self.schema} | 부품 {len(self.parts)}개"
+
+    def lookup_issue(self, spec, manufacturer=""):
+        return self.etch.lookup_issue(spec, manufacturer) if self.etch is not None else ("미등록 / 확인 필요", self.error or "정확한 품번 확인 필요")
 
     # ---------------- 부품 찾기 ----------------
     def find(self, spec: str, manufacturer: str = "") -> DbPart | None:

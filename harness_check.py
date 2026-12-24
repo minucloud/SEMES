@@ -26,19 +26,22 @@ def db_cli(specs):
     d.load()
     if d.error:
         sys.exit(d.error)
-    print(f"{d.path}: schema={d.schema}, 부품 {len(d.parts)}개, 전선 {sum(len(v) for v in d.wires.values())}개")
+    print(f"{d.path}: schema={d.schema}, {d.dataset_summary}, 전선 {sum(len(v) for v in d.wires.values())}개")
     refs = []
     for i, spec in enumerate(specs[:2]):
         ref = PartRef("AB"[i], spec, None, db=d.find(spec))
         if not ref.db:
-            ref.wire = d.find_wire(spec)
+            state, reason = d.lookup_issue(spec)
+            ref.error = state + ": " + reason
+            if state == "미등록 / 확인 필요":
+                ref.wire = d.find_wire(spec)
         refs.append(ref)
         if ref.db:
             print(f"  {spec!r} → {ref.db.label} — {ref.db.summary}")
         elif ref.wire:
             print(f"  {spec!r} → [전선] {ref.wire.label} — {ref.wire.summary}")
         else:
-            print(f"  {spec!r} → 내장 DB에 없음")
+            print(f"  {spec!r} → {ref.error or '내장 DB에 없음'}")
     if len(refs) == 2:
         r = check_pair_offline(*refs)
         if r:
@@ -92,6 +95,8 @@ def main(argv=None):
         if d.error or not d.parts:
             sys.exit(d.error or "부품 DB 비어 있음")
         print(f"selftest: excel=ok dnd={dnd} schema={d.schema} parts={len(d.parts)} wires={sum(len(v) for v in d.wires.values())}")
+        if d.etch is not None:
+            print(f"dataset={d.etch.dataset_version} facts={d.etch.fact_count} relations={len(d.etch.relations)} staged={len(d.etch.staged_rows)}")
         return
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)

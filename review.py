@@ -558,11 +558,19 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         if i in group_of and spec:
             ref.db = pdb.find(spec, ref.maker)
             if not ref.db:
-                ref.wire = pdb.find_wire(spec, ref.part_type)          # 'UL1007 AWG22' 같은 전선 표기
+                if getattr(pdb, "etch", None) is not None:
+                    state, reason = pdb.lookup_issue(spec, ref.maker)
+                    if state != "미등록 / 확인 필요":
+                        ref.error = reason
+                    else:
+                        ref.wire = pdb.find_wire(spec, ref.part_type)
+                else:
+                    ref.wire = pdb.find_wire(spec, ref.part_type)
         if ref.db or ref.wire or i not in group_of or not spec:
             pass
         elif pdb.schema == "etch_v2" or pdb.error:
-            ref.error = "Etch DB에 품번 없음 또는 DB 오류 — 제조사 확인 필요 (오프라인 모드)"
+            ref.error = (pdb.error or ref.error or (pdb.lookup_issue(spec, ref.maker)[1]
+                         if getattr(pdb, "etch", None) is not None else "정확한 품번·제조사 확인 필요"))
         elif dk.configured and not dk_error:
             try:
                 ref.part = dk.find_part(spec)
@@ -581,8 +589,8 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     color = {"ok": "#2f9e44", "ng": "#e03131", "unknown": "#e67700"}
     severity = {"ok": 0, "unknown": 1, "ng": 2}
 
-    # 판정 대상은 기존과 동일하게 실제 맞닿은 네모 쌍만 사용한다.
-    # 화면/표의 행 단위만 연결된 전체 묶음으로 통일한다.
+    # 도면 묶음은 기존 그대로 유지한다. 묶음 내부의 인접 관계 및
+    # 검증된 제조사 지정 접속 관계를 확인한다 (전이 호환 추정 금지).
     pair_results = {g: [] for g in range(1, len(groups) + 1)}
     from assembly_catalog_graph import select_pairs
     evaluated_pairs = select_pairs(getattr(pdb, "etch", None), refs, groups, pairs)
@@ -642,6 +650,9 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         details.append(f"내장 부품 DB({os.path.basename(pdb.path)}, {pdb.schema}, 부품 {len(pdb.parts)}개·전선 {sum(len(v) for v in pdb.wires.values())}개)에서 "
                        f"찾은 부품 {len(in_db)}개, 전선 참고 {len(in_wire)}개, 미등록 {len(need_dk)}개")
     if pdb.schema == "etch_v2":
+        if getattr(pdb, "etch", None) is not None:
+            details.append("활성 DB: " + pdb.dataset_summary)
+            details.append("활성 DB 파일: " + pdb.path)
         details.append("Etch DB: 검증된 제조사 조합은 해당 기구 접속부에 한해 OK; 금지는 NG; 누락 조건은 확인 필요. 전선/압착, 전기 부하, 핀맵과 사내 승인은 별도 검토입니다.")
     elif need_dk and not dk.configured and counts["unknown"]:
         details.append("내장 DB에 없는 부품은 Digi-Key API 키가 없어 조회하지 않았습니다. "
@@ -693,35 +704,52 @@ def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
                       if name.strip().upper() in ("MAKER", "MANUFACTURER", "제조사")), None)
     type_col = next((i for i, name in enumerate(table.header)
                      if name.strip().upper() in ("TYPE", "종류")), None)
-    rows, overlays = [], []
+    rows, overlays, row_details = [], [], []
     page = ctx.page(PART_LIST_KEY).number
-    found = 0
+    found, complete, candidates, wires, unresolved, conflicts = 0, 0, 0, 0, 0, 0
     for index, row in enumerate(table.rows):
         cells = list(row.values())
         get = lambda i: str(cells[i] or "") if i is not None and i < len(cells) else ""
         code, maker, kind, no = get(spec_col), get(maker_col), get(type_col), get(no_col)
-        if not code.strip():
+        if not code.strip() and not any((no, kind, maker)):
             continue
         part = pdb.find(code, maker)
+        prefix = [f"도면 No.{no}: {code} / {maker}", "활성 DB: " + pdb.dataset_summary, ""]
         if part:
             found += 1
             conflict = pdb.etch.check_thread_annotation(part, code)
-            state = "표기 충돌" if conflict else "DB 등록"
-            research_state = part.get("research_state_v4", "")
-            if not conflict and research_state:
-                state = {"SOURCE_REQUIRED": "등록 / 사양 미확인", "CONFLICT_REVIEW": "등록 / 사양 충돌", "PARTIAL_SPECS": "등록 / 사양 일부 확인", "SPEC_FIELDS_PRESENT": "등록 / 필수 필드 확인"}.get(research_state, state)
-            reason = conflict or part.summary
+            state = "표기 충돌" if conflict else pdb.etch.part_status(part)
+            reason = (conflict + " / " if conflict else "") + part.summary
+            if conflict or part.get("research_state_v4") == "CONFLICT_REVIEW":
+                conflicts += 1
+            if state == "등록 / 필수 사양 확인":
+                complete += 1
+            detail = prefix + ([conflict] if conflict else []) + pdb.etch.part_details(part)
         else:
-            wire = pdb.find_wire(code, kind)
-            state = "전선 참고" if wire else "미등록 / 확인 필요"
-            reason = wire.summary if wire else "정확한 품번·제조사/별칭 확인 필요"
+            state, reason = pdb.lookup_issue(code, maker)
+            # A known unverified candidate or manufacturer mismatch must not
+            # be hidden by a legacy wire-reference lookup.
+            wire = pdb.find_wire(code, kind) if code and state == "미등록 / 확인 필요" else None
+            if wire:
+                wires += 1
+                state, reason = "전선 참고", wire.summary
+            elif state == "조사 후보 / 사양 미확인":
+                candidates += 1
+            else:
+                unresolved += 1
+            detail = prefix + [state, reason]
         rows.append([no, kind, code, maker, state, reason])
-        overlays.append(Overlay(page, table.row_rects[index], "#e67700", 1, state)
+        row_details.append(detail)
+        color = "#2f9e44" if state == "등록 / 필수 사양 확인" else "#e67700"
+        overlays.append(Overlay(page, table.row_rects[index], color, 1, state)
                         if index < len(table.row_rects) else None)
-    return CheckResult("warn", f"DB 식별 {found}/{len(rows)}행 — 미확인 사양·사내 승인 확인 필요",
-                       details=["품목 식별과 카탈로그 참고값은 최종 체결/전기적 합격 판정이 아닙니다.",
-                                "제조사 자료와 적용조건을 각 행에서 확인하세요."],
-                       table=TableData(["No.", "TYPE", "SPECIFICATION", "MAKER", "상태", "사양/근거"], rows, overlays))
+    status = "ok" if rows and complete == len(rows) else "warn"
+    return CheckResult(status, f"DB 등록 {found}/{len(rows)}행 · 필수 사양 확인 {complete} · 사양/표기 충돌 {conflicts} · 조사 후보 {candidates} · 전선 참고 {wires} · 기타 미확인 {unresolved}",
+                       details=["활성 DB: " + pdb.dataset_summary, "활성 DB 파일: " + pdb.path,
+                                "품목 등록 및 필수 사양 확인은 최종 체결/전기적 합격 판정이나 사내 승인이 아닙니다.",
+                                "조사 후보는 검도 DB에 미등록된 품목입니다. 임의 승인하지 않습니다.",
+                                "상세 표에서 품목을 선택하면 제조사 원문 사양값·출처·상충 근거를 확인할 수 있습니다."],
+                       table=TableData(["No.", "TYPE", "SPECIFICATION", "MAKER", "상태", "사양/근거"], rows, overlays, row_details))
 
 
 # ---------------------------------------------------------------------

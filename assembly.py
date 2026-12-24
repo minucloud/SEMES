@@ -189,29 +189,18 @@ def check_pair_offline(a: PartRef, b: PartRef) -> tuple[str, list[str]] | None:
     if d.error:
         return "unknown", [d.error]
     if d.etch is not None:
-        from etch_db import wire_inputs
         rejected = d.etch.exclusions(a.db, b.db, a.spec, b.spec, a.maker, b.maker)
         if rejected:
             return rejected
+        for x, y in ((a, b), (b, a)):
+            if x.db is not None:
+                result = d.etch.check_wire_pair(x.db, y.db, y.spec, y.part_type)
+                if result is not None:
+                    return result
         if a.db and b.db:
             return d.check_pair(a.db, b.db)
-        for x, y in ((a, b), (b, a)):
-            if x.db is None:
-                continue
-            values = wire_inputs(y.spec, y.part_type)
-            if values is None:
-                continue
-            if x.db.kind == "글랜드":
-                od = values["cable_od"]
-                if od is not None:
-                    return d.etch.check_cable_od(x.db, od)
-                return "unknown", ["글랜드는 실제 케이블 완성 외경이 필요합니다. AWG·도체 단면적·개별 피복 외경과 다릅니다."]
-            if any(values[k] is not None for k in ("awg", "sq", "insulation")):
-                result = d.etch.check_wire(x.db, awg=values["awg"], sq=values["sq"],
-                                           insulation=values["insulation"], source=y.spec)
-                if result:
-                    return result
-        return "unknown", ["Etch DB에 정확한 품번 또는 판정 근거 없음. Digi-Key 자동 추정/같은 시리즈 OK 사용 안 함."]
+        issues = [f"{r.spec}: {d.lookup_issue(r.spec, r.maker)[1]}" for r in (a, b) if r.db is None]
+        return "unknown", issues + ["Etch DB에 정확한 품번 또는 판정 근거 없음. Digi-Key 자동 추정/같은 시리즈 OK 사용 안 함."]
     if a.db and b.db:
         return d.check_pair(a.db, b.db)
     for x, y in ((a, b), (b, a)):

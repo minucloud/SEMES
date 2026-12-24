@@ -1,0 +1,15 @@
+{
+  "original_targets": 586,
+  "attempted": 586,
+  "not_yet_attempted": 0,
+  "statuses": {
+    "HTML_FETCHED": 430,
+    "PDF_FETCHED": 75,
+    "HTTP_ERROR": 1,
+    "ERROR": 80
+  },
+  "new_leads": 506,
+  "remaining": 587,
+  "global_closure": "OPEN",
+  "new_unique_pdf_hashes": 75
+}

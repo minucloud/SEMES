@@ -1,31 +1,34 @@
 {
   "version": "2026-12-23.closed-loop-v4",
   "seed_parts": 428,
-  "parts": 774,
-  "registry_nodes": 1112,
-  "staged_candidates": 338,
-  "added_parts": 346,
-  "facts": 5369,
-  "new_relationships": 778,
-  "relationships": 1503,
-  "fetched_urls": 870,
+  "parts": 1005,
+  "registry_nodes": 1280,
+  "staged_candidates": 275,
+  "added_parts": 577,
+  "facts": 8796,
+  "new_relationships": 948,
+  "relationships": 1673,
+  "fetched_urls": 1456,
   "fetch_statuses": {
-    "HTML_FETCHED": 454,
-    "HTTP_ERROR": 208,
-    "PDF_FETCHED": 181,
-    "ERROR": 27
+    "HTML_FETCHED": 884,
+    "HTTP_ERROR": 209,
+    "PDF_FETCHED": 256,
+    "ERROR": 107
   },
-  "structured_product_pages": 291,
-  "candidate_relationships": 21000,
-  "pending_urls": 705,
-  "parts_with_conflicting_facts": 54,
+  "structured_product_pages": 619,
+  "candidate_relationships": 60582,
+  "pending_urls": 587,
+  "parts_with_conflicting_facts": 59,
   "queue_states": {
-    "SOURCE_REQUIRED": 404,
-    "CONFLICT_REVIEW": 54,
-    "PARTIAL_SPECS": 461,
-    "SPEC_FIELDS_PRESENT": 193
+    "SOURCE_REQUIRED": 341,
+    "CONFLICT_REVIEW": 59,
+    "PARTIAL_SPECS": 668,
+    "SPEC_FIELDS_PRESENT": 212
   },
   "global_closure": "OPEN",
   "approved_relation_dangling_endpoints": 0,
-  "formula_count": 1356
+  "formula_count": 1587,
+  "normalized_added_facts": 2822,
+  "corrected_categories": 251,
+  "affected_parts": 428
 }

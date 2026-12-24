@@ -390,11 +390,24 @@ class ReviewApp(_Base):
         if not r or not r.table:
             return
         if not sel:
+            # 선택을 해제하거나 상세 표를 바꾸면 이전 묶음의 Part List 강조를 제거한다.
+            self.viewer.set_highlights([], scroll=False)
             if r.table.row_details:
                 self._write_details([r.summary, "", *r.details])
             return
         idx = sorted(int(s) for s in sel)
         ovs = [r.table.row_overlays[i] for i in idx if i < len(r.table.row_overlays)]
+        # 기존 도면 묶음으로 스크롤하는 동작을 유지하면서 해당 Part List 행들을
+        # 같은 선택 강조 레이어(주황색)에 함께 그린다. 중복 No. 행은 한 번만 그린다.
+        seen = set()
+        for i in idx:
+            if i >= len(r.table.row_extra_overlays):
+                continue
+            for overlay in r.table.row_extra_overlays[i]:
+                key = (overlay.page, tuple(overlay.rect))
+                if key not in seen:
+                    ovs.append(overlay)
+                    seen.add(key)
         self.viewer.set_highlights(ovs)
         if r.table.row_details:
             lines = [r.summary, ""]

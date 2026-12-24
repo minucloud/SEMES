@@ -36,6 +36,7 @@ import glob
 import os
 import sys
 import traceback
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -92,6 +93,7 @@ class TableData:
     rows: list[list[str]]
     row_overlays: list[Overlay | None] = field(default_factory=list)   # rows 와 같은 순서
     row_details: list[list[str]] = field(default_factory=list)        # 선택한 행의 전체 판정 근거 (선택 사항)
+    row_extra_overlays: list[list[Overlay]] = field(default_factory=list)  # 행 선택 시 함께 강조할 Part List 행들
 
 
 @dataclass
@@ -534,10 +536,15 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
     spec_by_no, maker_by_no, type_by_no = {}, {}, {}
     maker_col = next((i for i, name in enumerate(table.header) if name.strip().upper() in ("MAKER", "MANUFACTURER", "제조사")), None)
     type_col = next((i for i, name in enumerate(table.header) if name.strip().upper() in ("TYPE", "종류")), None)
-    for row in table.rows:
+    # 같은 품번이 여러 번호에 있어도 실제 No.와 대응하는 표 행만 강조한다.
+    partlist_rows = []
+    partlist_rects = getattr(table, "row_rects", ())
+    for row_index, row in enumerate(table.rows):
         cells = list(row.values())
         no = norm_no(cells[no_col]) if no_col < len(cells) else ""
         if no:
+            if row_index < len(partlist_rects) and partlist_rects[row_index] is not None:
+                partlist_rows.append((no, partlist_rects[row_index]))
             spec_by_no[no] = cells[spec_col] if spec_col is not None and spec_col < len(cells) else " ".join(cells)
             maker_by_no[no] = cells[maker_col] if maker_col is not None and maker_col < len(cells) else ""
             type_by_no[no] = cells[type_col] if type_col is not None and type_col < len(cells) else ""
@@ -582,7 +589,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
             ref.error = "내장 DB에 없고 Digi-Key API 키 없음"
         refs.append(ref)
 
-    rows, row_ovs, overlays, row_details = [], [], [], []
+    rows, row_ovs, overlays, row_details, row_extra_overlays = [], [], [], [], []
     counts = {"ok": 0, "ng": 0, "unknown": 0}
     group_counts = {"ok": 0, "ng": 0, "unknown": 0}
     label = {"ok": "기구호환 OK", "ng": "체결 불가", "unknown": "확인 필요"}
@@ -638,6 +645,11 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         rect = union_rect([boxes[i].rect for i in members]) + (-4, -4, 4, 4)
         overlays.append(Overlay(pn, rect, color[st], 2, f"묶음 {g}"))
         row_ovs.append(Overlay(pn, rect, color[st], 3, f"묶음 {g}: {label[st]}"))
+        member_numbers = {refs[i].no for i in members}
+        row_extra_overlays.append([
+            Overlay(pn, rr, "#f08c00", 2)
+            for no, rr in partlist_rows if no in member_numbers
+        ])
 
     not_found = sorted({r.no for i, r in enumerate(refs) if i in group_of and r.part is None and r.db is None and r.wire is None},
                        key=lambda s: (len(s), s))
@@ -648,7 +660,7 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         f"붙어 있는 네모 묶음 {len(groups)}개, 도면 인접 쌍 {len(pairs)}개, 실제 평가 관계 {len(evaluated_pairs)}개",
         f"묶음 판정: 체결 가능 {group_counts['ok']} / 체결 불가 {group_counts['ng']} / 확인 필요 {group_counts['unknown']}",
         f"쌍별 판정: 체결 가능 {counts['ok']} / 체결 불가 {counts['ng']} / 확인 필요 {counts['unknown']}",
-        "상세 표에서 묶음 행을 선택하면 전체 부품과 맞닿은 쌍의 판정 근거가 표시됩니다.",
+        "묶음 행을 선택하면 도면의 묶음과 Part List의 해당 No. 행들을 주황색으로 강조하고 판정 근거를 표시합니다.",
     ]
     if pdb.error:
         details.append(pdb.error)
@@ -684,13 +696,50 @@ def check_assembly(ctx: ReviewContext) -> CheckResult:
         status, summary = "ok", f"조립 묶음 {len(groups)}개, 평가한 접속부 {counts['ok']}쌍 기구호환 OK (전기/공정 별도)."
 
     return CheckResult(status, summary, details=details, overlays=overlays,
-                       table=TableData(columns, rows, row_ovs, row_details),
+                       table=TableData(columns, rows, row_ovs, row_details, row_extra_overlays),
                        data={"groups": groups, "pairs": pairs, "refs": refs, "pair_results": pair_results, "evaluated_pairs": evaluated_pairs})
+
+
+# DB 품번 검색 화면에서만 제외할 품목. TYPE 전체를 정규화해 비교하고
+# 품번에 CABLE 글자가 있다는 이유로 커넥터/글랜드까지 제외하지 않는다.
+_DB_SKIP_TYPES = {
+    "NAMEPLATE", "IDENTIFICATIONPLATE", "명판", "네임플레이트",
+    "LABEL", "IDENTIFICATIONLABEL", "WIRELABEL", "CABLELABEL", "라벨", "레이블",
+    "TAG", "NAMETAG", "CABLETAG", "WIRETAG", "태그",
+    "CABLE", "WIRE", "LANCABLE", "RFCABLE", "COAXCABLE", "COAXIALCABLE",
+    "POWERCABLE", "SIGNALCABLE", "CONTROLCABLE", "SHIELDEDCABLE",
+    "FLATCABLE", "RIBBONCABLE", "ETHERNETCABLE", "OPTICALCABLE",
+    "FIBEROPTICCABLE", "MULTICORECABLE", "SINGLECORECABLE",
+    "GROUNDWIRE", "LEADWIRE", "케이블", "전선", "동축케이블",
+    "전원케이블", "신호케이블", "통신케이블", "접지선",
+    "SHRINKTUBE", "SHRINKTUBING", "SHRINKAGETUBE",
+    "HEATSHRINKTUBE", "HEATSHRINKTUBING", "HEATSHRINKABLETUBE",
+    "HEATSHRINKABLETUBING", "HEATSHRINK", "HEATSHRINKSLEEVE",
+    "THERMALSHRINKTUBE", "수축튜브", "수축튜빙", "열수축튜브", "열수축튜빙",
+    "NUMBERING", "NUMBERINGTUBE", "NUMBERINGTUBING", "NUMBERINGLABEL",
+    "NUMBERINGMARKER", "NUMBERINGTAG", "MARKINGTUBE", "MARKERTUBE",
+    "MARKER", "WIREMARKER", "CABLEMARKER", "WIRENUMBERING", "CABLENUMBERING",
+    "넘버링", "넘버링튜브", "넘버링라벨", "넘버링태그", "넘버링마커",
+    "번호표", "번호튜브", "마킹튜브", "마커튜브",
+    "CABLETIE", "TIEWRAP", "WIRETIE", "케이블타이", "타이랩",
+}
+
+
+def _catalog_skip_reason(kind, maker):
+    """Return exclusion reason for the DB listing only (not assembly checks)."""
+    maker_text = unicodedata.normalize("NFKC", str(maker or "")).strip()
+    # Plain blank or dash-only manufacturer cells (including PDF dash variants).
+    if not maker_text or all(c.isspace() or c in "-‐‑‒–—―−" for c in maker_text):
+        return "MAKER 공란"
+    kind_key = "".join(c for c in unicodedata.normalize("NFKC", str(kind or "")).upper() if c.isalnum())
+    if kind_key in _DB_SKIP_TYPES:
+        return "TYPE 제외"
+    return ""
 
 
 @check("부품 DB 품번·사양 확인")
 def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
-    """Part List 전체에서 품번/제조사/사양 주석을 확인 (조립 묶음과 별개)."""
+    """Part List 중 지정 TYPE 및 제조사 공란을 제외한 부품을 조회한다."""
     pdb = partsdb.db()
     pdb.load()
     if pdb.error:
@@ -710,14 +759,22 @@ def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
                       if name.strip().upper() in ("MAKER", "MANUFACTURER", "제조사")), None)
     type_col = next((i for i, name in enumerate(table.header)
                      if name.strip().upper() in ("TYPE", "종류")), None)
+    if maker_col is None:
+        return CheckResult("warn", "MAKER 열을 찾지 못해 부품 DB 검색을 실행하지 않았습니다.",
+                           details=["제조사 공란 제외 조건을 확인할 수 없습니다. Part List 읽기 결과는 유지합니다."])
     rows, overlays, row_details = [], [], []
     page = ctx.page(PART_LIST_KEY).number
     found, complete, candidates, wires, unresolved, conflicts = 0, 0, 0, 0, 0, 0
+    excluded = {"TYPE 제외": 0, "MAKER 공란": 0}
     for index, row in enumerate(table.rows):
         cells = list(row.values())
         get = lambda i: str(cells[i] or "") if i is not None and i < len(cells) else ""
         code, maker, kind, no = get(spec_col), get(maker_col), get(type_col), get(no_col)
-        if not code.strip() and not any((no, kind, maker)):
+        if not any(v.strip() for v in (no, kind, code, maker)):
+            continue
+        skip = _catalog_skip_reason(kind, maker)
+        if skip:
+            excluded[skip] += 1
             continue
         part = pdb.find(code, maker)
         prefix = [f"도면 No.{no}: {code} / {maker}", "활성 DB: " + pdb.dataset_summary, ""]
@@ -750,8 +807,14 @@ def check_catalog_parts(ctx: ReviewContext) -> CheckResult:
         overlays.append(Overlay(page, table.row_rects[index], color, 1, state)
                         if index < len(table.row_rects) else None)
     status = "ok" if rows and complete == len(rows) else "warn"
-    return CheckResult(status, f"DB 등록 {found}/{len(rows)}행 · 필수 사양 확인 {complete} · 사양/표기 충돌 {conflicts} · 조사 후보 {candidates} · 전선 참고 {wires} · 기타 미확인 {unresolved}",
+    excluded_count = sum(excluded.values())
+    summary = (f"DB 등록 {found}/{len(rows)}행 · 필수 사양 확인 {complete} · 사양/표기 충돌 {conflicts} · 조사 후보 {candidates} · 전선 참고 {wires} · 기타 미확인 {unresolved}"
+               if rows else "DB 검색 대상 없음")
+    summary += f" · 검색 제외 {excluded_count}행"
+    return CheckResult(status, summary,
                        details=["활성 DB: " + pdb.dataset_summary, "활성 DB 파일: " + pdb.path,
+                                f"검색 제외 {excluded_count}행 (TYPE {excluded['TYPE 제외']}행 / MAKER 공란 {excluded['MAKER 공란']}행). Part List 원본 및 조립 검토는 유지합니다.",
+                                "명판·라벨, 케이블·전선, 수축튜브, 넘버링 및 케이블타이 등 지정 TYPE과 제조사 공란/하이픈은 DB 검색 대상에서 제외합니다.",
                                 "품목 등록 및 필수 사양 확인은 최종 체결/전기적 합격 판정이나 사내 승인이 아닙니다.",
                                 "조사 후보는 검도 DB에 미등록된 품목입니다. 임의 승인하지 않습니다.",
                                 "상세 표에서 품목을 선택하면 제조사 원문 사양값·출처·상충 근거를 확인할 수 있습니다."],

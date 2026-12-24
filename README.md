@@ -160,7 +160,7 @@ python review.py 도면폴더            # 폴더 안 PDF 전부
 | Part list 읽기 | 제목 줄부터 위로 표를 찾아 품목 행을 읽음 | `part list` |
 | Part list 번호 ↔ 도면 번호 네모 | part list 위쪽(도면 영역)에서 숫자가 든 네모 칸을 찾아 part list No.와 양방향 대조 (도면에 없는 번호 / part list에 없는 번호) | `part list` (도면 영역은 자동) |
 | 부품 조립/체결 사양 | 맞닿은 번호 네모의 품번·제조사 및 도면 기재 사양을 v2 호환관계/제조사 근거로 검토. 금지·확인된 불일치는 NG, 조건부/미확인은 확인 필요 | 자동 |
-| 부품 DB 품번·사양 확인 | Part List 전체 품목 조회·미등록·주석 충돌·출처 확인 | `part list` |
+| 부품 DB 품번·사양 확인 | 지정 소모품 TYPE(명판·케이블·수축튜브·넘버링 등) 및 MAKER 공란/하이픈 제외 후 품목 조회·미등록·주석 충돌·출처 확인 | `part list` |
 
 ### 구 DB 설명 (legacy 참고 / 별도 지정 시에만 기존 판정 사용)
 
@@ -219,3 +219,8 @@ Part list는 PDF의 벡터 선으로 찾고, 선이 이미지뿐인 스캔 도�
 
 ### HMN assembly patch (2026-12-24)
 H6B-TG-M20, HMN-DM and DLX-20-M exact catalogue evidence and their frame/hood/gland interfaces are recorded in the workbook. Existing conventional HMN 004/012/017 modules and verified HD frames are linked by TE's compatibility note. A verified single-frame HMN group uses only documented direct interfaces, includes dummy slots, and preserves all unresolved or ambiguous interfaces. The displayed slot count is not a substitute for actual BOM quantities, mating layout or cable clearance. Mechanical OK is not electrical/process approval. Research closure remains OPEN.
+
+### Part List 검색 제외 및 묶음 선택 표시
+
+- `Part list 읽기`와 번호 대조에는 모든 품목을 그대로 유지합니다. 부품 DB 품번·사양 확인 표에서만 명판/라벨·케이블/전선·수축튜브·넘버링·케이블타이 등 지정 TYPE 및 MAKER 공란(하이픈 포함)을 조회 전에 제외합니다. `CABLE GLAND`, `CABLE CONNECTOR` 등은 TYPE 전체 비교로 제외하지 않습니다. 조립 및 전선 규격 판정은 기존과 동일합니다.
+- 조립/체결 사양 표에서 묶음을 선택하면 기존 도면 묶음과 해당 No.의 Part List 전체 행을 주황색으로 강조합니다. 같은 품번이라도 다른 No.는 함께 선택하지 않습니다. 다른 묶음을 선택하면 강조를 교체합니다.

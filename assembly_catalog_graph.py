@@ -38,7 +38,9 @@ def hmn_topology(catalog,refs,group):
         return None
     if any(refs[i].db is None for i in group):return None
     p={i:refs[i].db for i in group}
-    if any(str(x.manufacturer).replace(' ','').upper()!='TECONNECTIVITY' for x in p.values()):return None
+    makers={str(x.manufacturer).replace(' ','').upper() for x in p.values()}
+    if makers not in ({'TECONNECTIVITY'},{'HARTING'}):return None
+    harting=makers=={'HARTING'}
     kinds={i:x.get('category') for i,x in p.items()}
     if not set(kinds.values())<={'FRAME','HOOD','INSERT','CONTACT','GLAND'}:return None
     frames=[i for i in group if kinds[i]=='FRAME']
@@ -46,7 +48,7 @@ def hmn_topology(catalog,refs,group):
     modules=[i for i in group if kinds[i]=='INSERT']
     if len(frames)!=1 or len(hoods)>1 or not modules:return None
     f=frames[0]
-    if p[f].get('family') not in {'HMN HD frame','HMN regular frame'}:return None
+    if p[f].get('family') not in ({'Han-Modular hinged frame','Han-Modular hinged frame plus'} if harting else {'HMN HD frame','HMN regular frame'}):return None
     cap=catalog.fact(p[f],'module_capacity')
     if not isinstance(cap,(int,float)) or cap<=0 or int(cap)!=cap:return None
     def verified(i,j,scopes):
@@ -58,7 +60,7 @@ def hmn_topology(catalog,refs,group):
         if not verified(f,hoods[0],{'FRAME_HOOD'}):return None
         add(f,hoods[0])
     for i in modules:
-        if not verified(i,f,{'MODULE_FRAME','DUMMY_FRAME'}):return None
+        if not verified(i,f,{'HARTING_MODULE_FRAME','DUMMY_FRAME'} if harting else {'MODULE_FRAME','DUMMY_FRAME'}):return None
         add(i,f)
     for i in group:
         if kinds[i]=='CONTACT':

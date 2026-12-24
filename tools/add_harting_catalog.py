@@ -23,9 +23,12 @@ sources={
 'C40':('Han 40 A module and Han C contacts',M+'#page=37','Han 06.35-37 contact roster'),
 'CD':('Han CD module and contacts',M+'#page=44','Han 06.43-45 exact contact roster'),
 '3A':('Han 3 A insert selection',A+'11.pdf','Exact male/female insert table'),
-'Q':('Han Q insert selection',A+'12.pdf','Exact male/female insert table'),
+'Q':('Han Q insert selection',A+'livebook.pdf#page=12','Page 12: exact male/female insert table'),
+'Q7':('Han Q 7/0 crimp and Han D contacts','https://b2b.harting.com/files/livebooks/en/PRD0200000100031/downloads/livebook.pdf#page=28','Page 28: exact male/female insert and silver contact roster'),
+'EE':('Han EE module and Han E contacts',M+'#page=60','Han 06.60: exact 8-position insert and silver contact roster'),
+'SHELL3':('Han 3 A metal hoods/housings','https://b2b.harting.com/files/livebooks/en/PRD0200000100163/downloads/livebook.pdf#page=35','Page 35: exact 3 A metal enclosure roster'),
 'HOOD3A':('Han A hoods',H+'5.pdf','Han 3 A standard hoods, shell size'),
-'HSB':('Han HsB 6 insert','https://www.harting.com/en-US/p/09310062701','Exact product and 16 B insert size'),
+'HSB':('Han HsB 6 screw inserts','https://b2b.harting.com/files/livebooks/en/PRD0200000100025/downloads/livebook.pdf#page=4','Han 07.4: male/female screw inserts, size 16 B, 1.5-6 mm2, 1.2 Nm'),
 'GLAND':('Han CGM-M cable glands','https://b2b.harting.com/files/livebooks/en/PRD0200000100038/downloads/19.pdf','Metric gland article and clamping table'),
 'RJ45':('Han 3 A RJ45 preLink assembly','https://b2b.harting.com/files/livebooks/en/PRD0200000100137/downloads/77.pdf','Component 2 housing and component 3 gland list')}
 def sid(k):return 'HRT_'+k
@@ -124,15 +127,16 @@ def main():
     for male,female,fam,n,slots,k,contact in [
         ('09140023002','09140023102','Han 40 A',2,1,'C40','C10'),
         ('09140033001','09140033101','Han C',3,1,'MODULE','C6'),
-        ('09140043041','09140043141','Han CC Protected',4,1,'MODULE','C6'),
+        ('09140043041','09140043141','Han CC',4,1,'MODULE','C6'),
         ('09140073001','09140073101','Han CD',7,1,'CD','CD'),
         ('09140063001','09140063101','Han E',6,1,'MODULE','E'),
         ('09140063041','09140063141','Han E Protected',6,1,'MODULE','E'),
+        ('09140083001','09140083101','Han EE',8,1,'EE','E'),
         ('09140203001','09140203101','Han EEE',20,2,'MODULE','E'),
         ('09140123002','09140123102','Han DD',12,1,'MODULE','D'),
         ('09140173001','09140173101','Han DDD',17,1,'MODULE','D'),
         ('09140363002','09140363102','Han DD double',36,2,'MODULE','D'),
-        ('09140423001','09140423101','Han DD 42',42,2,'MODULE','D')]:
+        ('09140423001','09140423101','Han DD Quad',42,2,'MODULE','D')]:
         for pn,sex in ((male,'PIN'),(female,'SOCKET')):
             part(pn,'INSERT',fam,k,positions=n,contact_gender=sex,module_slots=slots,module_role='ACTIVE',termination='CRIMP')
             modules.append((pn,sex,slots,contact,k))
@@ -152,12 +156,17 @@ def main():
             part('0932000'+stem+suffix,'CONTACT','Han C','C40',contact_gender=sex,termination='CRIMP',plating='SILVER',wire_nominal_mm2=mm,wire_awg_set=str(awg),strip_length_mm=strip)
     c={'PIN':['093200061'+s for s in ('04','05','07','08','09')],'SOCKET':['093200062'+s for s in ('04','05','07','08','09')]}
     d={'PIN':['091500061'+s for s in ('04','03','05','02','01','06')],'SOCKET':['091500062'+s for s in ('04','03','05','02','01','06')]}
-    e={'PIN':['093300061'+s for s in ('27','21','14','05','04','02')],'SOCKET':['093300062'+s for s in ('27','20','14','05','04','02')]}
+    for sex,stem in [('PIN','61'),('SOCKET','62')]:
+        for suffix,mm in [('06',3),('07',4)]:
+            part('0933000'+stem+suffix,'CONTACT','Han E','EE',contact_gender=sex,termination='CRIMP',plating='SILVER',wire_nominal_mm2=mm,wire_awg_set='12',strip_length_mm=7.5)
+    e={'PIN':['093300061'+s for s in ('27','21','14','05','04','02','06','07')],'SOCKET':['093300062'+s for s in ('27','20','14','05','04','02','06','07')]}
     for pn,sex,_,fam,k in modules:
         choices={'C10':c[sex],'C6':c[sex][:-1],'CD':c[sex][:-1]+d[sex],'E':e[sex],'D':d[sex]}.get(fam,[])
         for contact in choices:
             note='Exact manufacturer contact system and size table; contact retention only; wire, insulation and tool separate.'
             if fam=='CD':note+=' Han C: 3 power positions; Han D: 4 signal positions.'
+            if fam=='E':note+=' Exact silver contact roster: '+url('EE')+'.'
+            if fam=='C6':note+=' Han C contact table: '+url('C40')+'.'
             relation(pn,contact,'CONTACT_FIT',k,note)
     monobloc=[]
     for male,female,fam,n,term,k in [
@@ -174,19 +183,28 @@ def main():
         ('09120052634','09120052734','Han Q 5/0 quick lock',5,'QUICK LOCK','Q'),
         ('09120073001','09120073101','Han Q 7/0',7,'CRIMP','Q'),
         ('09120123001','09120123101','Han Q 12/0',12,'CRIMP','Q'),
-        ('09120213001','09120213101','Han Q 21/0',21,'CRIMP','Q')]:
+        ('09120213001','09120213101','Han Q High Density',21,'CRIMP','Q')]:
         for pn,sex in ((male,'PIN'),(female,'SOCKET')):
             part(pn,'INSERT',fam,k,positions=n,contact_gender=sex,shell_size='3 A',termination=term)
             monobloc.append(pn)
         relation(male,female,'MATING_INTERFACE',k,'Exact male/female row; installed coding, PE and pin assignments separately verified.')
+    for pn,sex in [('09120073001','PIN'),('09120073101','SOCKET')]:
+        for contact in d[sex]:relation(pn,contact,'CONTACT_FIT','Q7','Exact Han Q 7/0 silver Han D contact table. Check actual wire and crimp separately.')
     monobloc+=['09120053004','09120053104']
+    part('09200030301','HOUSING','Han 3 A metal bulkhead','SHELL3',shell_size='3 A')
+    for pn in monobloc:
+        for enc in ['09200030301','19200031750']:
+            relation(pn,enc,'INSERT_ENCLOSURE','SHELL3','Standard 3 A insert mounting interface; enclosure table and insert sizes; verify actual orientation, PE, clearance and sealing.')
     for pn in monobloc:
         for enc in ['19200031440','19200031445','19200031640','19200031645','09200030420','09200030427']:
             relation(pn,enc,'INSERT_ENCLOSURE','HOOD3A','Standard 3 A insert mounting interface; special Han-Brid hood excluded. Insert table: '+url('3A')+'. Verify PE, clearance and sealing.')
     for fr,side,cap,size in frames:
         for enc in {'6 B':['09300060442','09300060443','09300060543'],'16 B':['09300160520']}.get(size,[]):
             relation(fr,enc,'FRAME_HOOD','FRAME','Standard Han B '+size+' frame mounting selection. Actual module clearance, locking and PE separate.')
-    relation('09310062701','09300160520','INSERT_ENCLOSURE','HSB','Exact Han HsB 6 product size 16 B and standard Han B 16 B hood; mounting interface only.')
+    for pn,sex in [('09310062601','PIN'),('09310062701','SOCKET')]:
+        part(pn,'INSERT','Han HsB 6 screw','HSB',positions=6,contact_gender=sex,shell_size='16 B',termination='SCREW',plating='SILVER',wire_min_mm2=1.5,wire_max_mm2=6,clamping_screw_torque_Nm=1.2)
+        relation(pn,'09300160520','INSERT_ENCLOSURE','HSB','Han HsB 6 size 16 B and standard Han B 16 B hood; mounting interface only.')
+    relation('09310062601','09310062701','MATING_INTERFACE','HSB','Exact Han HsB 6 screw male/female row. Coding, PE and electrical limits separately checked.')
     for suffix,nom,lo,hi in [
         ('5080',20,5,9),('5081',20,5,12),('5082',20,6,12),('5084',20,10,14),
         ('5090',25,9,16),('5091',25,9,18),('5092',25,13,18),
@@ -195,9 +213,9 @@ def main():
         facts=dict(thread_nominal='M'+str(nom),clamp_min_mm=lo,clamp_max_mm=hi)
         if nom in (20,25):facts['thread']='M'+str(nom)+' X 1.5'
         part('1900000'+suffix,'GLAND','Han CGM-M','GLAND',**facts)
-    fact(index['19200031443'],'thread','M20 X 1.5','RJ45')
+    fact(index['19200031443'],'thread_nominal','M20','RJ45')
     for suffix in ('5080','5081','5082','5084'):
-        relation('19200031443','1900000'+suffix,'GLAND_HOOD','RJ45','Explicit assembly components 2 and 3; M20 x 1.5. Actual cable OD, seal selection and torque separate.')
+        relation('19200031443','1900000'+suffix,'GLAND_HOOD','RJ45','Explicit assembly components 2 and 3; M20 entry. Actual cable OD, seal selection and torque separate.')
     # Preserve old evidence, recompute all touched display and research records.
     per=defaultdict(dict);conf=defaultdict(set)
     for (pid,field),fs in grouped.items():

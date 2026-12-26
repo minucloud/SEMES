@@ -21,7 +21,16 @@ class HartingCatalogueTests(unittest.TestCase):
         from types import SimpleNamespace
         from assembly_catalog_graph import select_pairs, hmn_topology
         db=partsdb.PartsDb(str(Path(__file__).resolve().parents[1]/'data'/'harness_parts_db.xlsx'));db.load()
-        refs=[SimpleNamespace(db=db.find(p,'HARTING')) for p in ('09300060442','09140060361','09140073001','09320006107','09140009950')]
+        refs=[SimpleNamespace(db=db.find(p,'HARTING')) for p in ('09300060442','09140060361','09140033001','09320006107','09140009950')]
         self.assertTrue(all(x.db for x in refs))
         self.assertEqual(select_pairs(db.etch,refs,[[0,1,2,3,4]],[(0,1),(1,2),(2,3),(3,4)]),[(0,1),(1,2),(1,4),(2,3)])
         self.assertEqual(hmn_topology(db.etch,refs,[0,1,2,3,4])[1],'ok')
+
+    def test_cd_cavity_condition_preserved(self):
+        db=partsdb.PartsDb(str(Path(__file__).resolve().parents[1]/'data'/'harness_parts_db.xlsx'))
+        db.load()
+        cd=db.find('09140073001','HARTING')
+        power=db.find('09320006107','HARTING')
+        self.assertEqual(db.check_pair(cd,power)[0],'unknown')
+        self.assertEqual(db.etch.check_pair(cd,power,{'cavity_group':'POWER'})[0],'ok')
+        self.assertEqual(db.etch.check_pair(cd,power,{'cavity_group':'SIGNAL'})[0],'ng')

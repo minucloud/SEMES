@@ -17,7 +17,7 @@ H='https://b2b.harting.com/files/livebooks/en/PRD0200000100037/downloads/'
 A='https://b2b.harting.com/files/livebooks/en/PRD0200000100106/downloads/'
 sources={
 'FRAME':('Han-Modular selection guide',G+'#page=3','pp.3-4: frame roster, standard Han B housing selection'),
-'OLD_FRAME':('Han-Modular hinged frames','https://b2b.harting.com/files/livebooks/en/PRD0200000100047/downloads/336.pdf','Exact standard frame table'),
+'OLD_FRAME':('Han-Modular hinged frames','https://b2b.harting.com/files/livebooks/en/PRD0200000100163/downloads/livebook.pdf#page=49','p.49 exact standard frame table (M/F columns)'),
 'MODULE':('Han-Modular selection guide',G+'#page=7','p.7 exact modules, contact systems and slots'),
 'AXIAL':('Han-Modular selection guide',G+'#page=6','p.6 axial screw module table'),
 'C40':('Han 40 A module and Han C contacts',M+'#page=37','Han 06.35-37 contact roster'),

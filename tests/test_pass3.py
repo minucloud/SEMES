@@ -17,4 +17,8 @@ class Pass3Tests(unittest.TestCase):
         pairs=[('RT0W7106SNH','RT0W6106PNH'),('RT0W71419PNH','RT0W61419SNH'),('RT0W71419SNH','RT0W61419PNH'),('RT0W71626PNH','RT0W61626SNH'),('RT0W71626SNH','RT0W61626PNH'),('RT0W71832PNH','RT0W61832SNH'),('RT0W71832SNH','RT0W61832PNH')]
         for a,b in pairs:
             x,y=db.find(a,'AMPHENOL'),db.find(b,'AMPHENOL');self.assertIsNotNone(x,a);self.assertIsNotNone(y,b)
-            self.assertEqual(db.check_pair(x,y)[0],'unknown' if a=='RT0W71626PNH' else 'ok',(a,b))
+            self.assertEqual(db.check_pair(x,y)[0],'ok',(a,b))
+            if a=='RT0W71626PNH':
+                # Round 5 workbook includes exact base-PN manufacturer mating evidence.
+                records=db.etch.pairs[frozenset((x.pn,y.pn))]
+                self.assertTrue(any(r.get('relation_id')=='V4_5C322073B8EEEE' and r.get('source_url') and r.get('basis_type')=='EXPLICIT_MANUFACTURER_MATING_FIELD' for r in records))

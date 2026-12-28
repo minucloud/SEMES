@@ -5,7 +5,7 @@
   "registry_nodes": 1359,
   "staged_candidates": 275,
   "added_parts": 656,
-  "facts": 9997,
+  "facts": 11426,
   "new_relationships": 1678,
   "relationships": 2403,
   "fetched_urls": 1456,
@@ -18,12 +18,12 @@
   "structured_product_pages": 619,
   "candidate_relationships": 60582,
   "pending_urls": 587,
-  "parts_with_conflicting_facts": 67,
+  "parts_with_conflicting_facts": 5,
   "queue_states": {
-    "SOURCE_REQUIRED": 339,
-    "CONFLICT_REVIEW": 67,
-    "SPEC_FIELDS_PRESENT": 284,
-    "PARTIAL_SPECS": 669
+    "SOURCE_REQUIRED": 312,
+    "SPEC_FIELDS_PRESENT": 875,
+    "PARTIAL_SPECS": 167,
+    "CONFLICT_REVIEW": 5
   },
   "global_closure": "OPEN",
   "approved_relation_dangling_endpoints": 0,
@@ -43,5 +43,6 @@
   "harting_relations_before": 78,
   "harting_relations_after": 757,
   "harting_added_relationships": 679,
-  "harting_archived_product_pages": 79
+  "harting_archived_product_pages": 79,
+  "label_reconciliation_version": "2026-12-28.spec-round5"
 }
